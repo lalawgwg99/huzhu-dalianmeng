@@ -40,6 +40,12 @@ h1 small{display:block;font-size:clamp(15px,3.6vw,20px);letter-spacing:.42em;mar
 .btn{border-radius:999px;padding:11px 18px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);font-size:14px;cursor:pointer;background:transparent;color:var(--ink)}
 .btn.primary{background:var(--gold);color:var(--seal-ink);border-color:transparent}
 .btn.link{border-color:transparent;background:transparent;color:var(--gold2);text-decoration:underline;text-underline-offset:5px;padding:11px 8px}
+.fee-strip{margin:0 0 4px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px 18px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.fee-strip .fee-label{font-size:13px;letter-spacing:.18em;color:var(--gold2);font-weight:900}
+.fee-strip .fee-desc{color:var(--muted);font-size:14.5px;font-weight:500;line-height:1.6;margin-top:2px}
+.fee-strip .fee-amount{font-family:"Noto Serif TC",serif;font-weight:900;line-height:1;text-align:right}
+.fee-strip .fee-amount strong{font-size:42px;color:var(--gold2);letter-spacing:.02em}
+.fee-strip .fee-amount span{display:block;font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.14em;margin-top:4px}
 .vertical{position:absolute;right:14px;top:118px;writing-mode:vertical-rl;letter-spacing:.5em;font-family:"Noto Serif TC",serif;color:var(--gold);opacity:.55;font-size:13px;display:none}
 @media(min-width:760px){.vertical{display:block}.hero{padding:38px 36px 30px}}
 /* sections */
@@ -201,6 +207,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
       <span class="pill">分會長 <strong>莊宜萱</strong></span>
       <span class="pill">會訓 <strong>忠義 · 互助 · 守時</strong></span>
       <span class="pill">現行規章 <strong>第一版</strong></span>
+      <span class="pill">會費金額 <strong>NT$ 0</strong></span>
     </div>
     <div class="hero-actions">
       <a class="btn primary" href="#charter">📜 恭讀規章</a>
@@ -210,6 +217,15 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
     </div>
     <div class="vertical">反清復明太沉重 &nbsp; 我們反拖延復熱血</div>
   </header>
+
+  <!-- 會費金額 -->
+  <div class="fee-strip" aria-label="現有組織會費金額">
+    <div>
+      <div class="fee-label">現有組織會費金額</div>
+      <div class="fee-desc">目前免收會費 · 義氣無價，先交朋友不先交錢</div>
+    </div>
+    <div class="fee-amount"><strong>NT$ 0</strong><span>每人 · 目前金額</span></div>
+  </div>
 
   <!-- 宗旨 -->
   <section>
