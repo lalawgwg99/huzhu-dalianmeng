@@ -149,6 +149,36 @@ section{margin-top:38px}
 .vrow span b{color:var(--ink)}
 .vrow .vok{color:#9ed492}
 .vrow:target{background:rgba(201,162,39,.16);outline:1.5px solid var(--gold)}
+/* 會員驗證查詢 */
+.vf-form{display:flex;gap:10px;flex-wrap:wrap}
+.vf-form input{flex:1 1 220px;min-width:0;font-size:17px;letter-spacing:.04em}
+.vf-form .btn{flex:0 0 auto}
+.vf-hint{margin:10px 0 0;color:var(--muted);font-size:14px;font-weight:500}
+.vf-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.vf-quick span{font-size:13.5px;font-weight:700;color:var(--muted)}
+.vf-chip{border:1px solid var(--line);background:transparent;color:var(--gold2);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:900;letter-spacing:.08em;cursor:pointer;min-height:44px}
+.vf-chip:active{background:rgba(201,162,39,.18)}
+.vf-result{display:none;margin-top:16px;border-radius:16px;padding:18px;position:relative;overflow:hidden}
+.vf-result.show{display:block}
+.vf-result.ok{background:var(--hero-grad);border:1.5px solid var(--gold);box-shadow:var(--shadow)}
+.vf-result.bad{background:rgba(192,57,43,.08);border:1.5px solid #c0392b}
+.vf-result .vf-top{display:flex;gap:14px;align-items:center}
+.vf-result .vf-badge{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:900;flex:0 0 auto;line-height:1}
+.vf-result.ok .vf-badge{background:#3f7d33;color:#eaf7e4;border:2px solid #9ed492}
+.vf-result.bad .vf-badge{background:#c0392b;color:#ffe9e4;border:2px solid #e08a7d}
+.vf-result .vf-verdict{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:900;line-height:1.25}
+.vf-result.ok .vf-verdict{color:#b7e3ab}
+.vf-result.bad .vf-verdict{color:#f0a196}
+.vf-result .vf-sub{color:var(--muted);font-size:14.5px;font-weight:500;line-height:1.6}
+.vf-rows{margin-top:14px;display:grid;gap:0;font-size:16px}
+@media(min-width:640px){.vf-rows{grid-template-columns:1fr 1fr;column-gap:26px}}
+.vf-row{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;border-top:1px dashed var(--line)}
+.vf-row .k{color:var(--muted);font-weight:700;font-size:14.5px;white-space:nowrap}
+.vf-row .v{font-weight:900;text-align:right}
+.vf-row .v.no{font-family:"Noto Serif TC",serif;letter-spacing:.1em;color:var(--gold2)}
+.vf-row .v.st{color:#9ed492}
+.vf-note{margin:12px 0 0;font-size:14.5px;font-weight:500;color:var(--muted);line-height:1.7}
+.vf-note b{color:var(--ink)}
 /* charter accordion */
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 details+details{margin-top:10px}
@@ -215,6 +245,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
     <div class="hero-actions">
       <a class="btn primary" href="#charter">📜 恭讀規章</a>
       <a class="btn link" href="#org">組織架構</a>
+      <a class="btn link" href="#verify">驗證查詢</a>
       <a class="btn link" href="#join">申請入會</a>
     </div>
     <div class="vertical">反清復明太沉重 &nbsp; 我們反拖延復熱血</div>
@@ -337,6 +368,24 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
       <div class="orgrow"><div class="rank">執事</div><div><b>執事（總務）<span class="badge">招募中</span></b><span>場地、器材、紀錄一把抓。會開完議程能成文、照片能成冊，全靠執事。</span></div></div>
     </div>
     <p class="notice">※ 分會之設立，由分會長莊宜萱提報、會長榮德核定後成立；分會規章不得牴觸本規章。</p>
+  </section>
+
+  <!-- 會員驗證查詢 -->
+  <section id="verify">
+    <div class="sec-head"><span class="no">驗</span><h2>會員驗證查詢</h2><p>輸入證號或姓名，即查真偽</p></div>
+    <div class="card">
+      <form class="vf-form" id="vfForm">
+        <input id="vfInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="輸入證號（如 YWZ-001）或姓名" aria-label="證號或姓名">
+        <button class="btn primary" type="submit">🔍 查詢驗證</button>
+      </form>
+      <p class="vf-hint">證號可打完整（YWZ-001）、不加連字號（YWZ001）或只打數字（001）；也可以直接輸入姓名查詢。</p>
+      <div class="vf-quick"><span>快速查詢：</span>
+        <button class="vf-chip" type="button" data-q="YWZ-001">YWZ-001 榮德</button>
+        <button class="vf-chip" type="button" data-q="YWZ-002">YWZ-002 莊宜萱</button>
+      </div>
+      <div class="vf-result" id="vfResult" role="status" aria-live="polite"></div>
+      <p class="vf-note">目前名冊登錄 <b>2</b> 人。查無此證號或姓名，即表示<b>未登錄、視同無效</b>；證件上的 QR 碼掃描後會連到上方驗證說明區，可再與本查詢結果互相核對。</p>
+    </div>
   </section>
 
   <!-- 規章 -->
@@ -508,6 +557,80 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
     oathBtn.textContent='✅ 宣誓完成，歡迎入會';
     oathBtn.disabled=true; oathBtn.style.opacity='.85';
   });
+  // member verification lookup
+  var ROSTER=[
+    {no:'YWZ-001',name:'榮德',role:'會長 · 創會會長',branch:'總會',issued:'民國 115 年 11 月 30 日',status:'有效（現任）'},
+    {no:'YWZ-002',name:'莊宜萱',role:'分會長',branch:'分會',issued:'民國 115 年 11 月 30 日',status:'有效（現任）'}
+  ];
+  var vfForm=document.getElementById('vfForm'),
+      vfInput=document.getElementById('vfInput'),
+      vfResult=document.getElementById('vfResult');
+  function vfNorm(s){ return String(s||'').trim().toUpperCase().replace(/[\s\-－ー]/g,''); }
+  function vfFind(q){
+    var n=vfNorm(q);
+    if(!n) return null;
+    for(var i=0;i<ROSTER.length;i++){
+      var m=ROSTER[i];
+      if(vfNorm(m.no)===n || m.name===String(q).trim()) return m;
+      if(/^\d+$/.test(n) && parseInt(n,10)===parseInt(m.no.split('-')[1],10)) return m;
+    }
+    return null;
+  }
+  function vfRow(k,v,cls){
+    var row=document.createElement('div'); row.className='vf-row';
+    var kk=document.createElement('span'); kk.className='k'; kk.textContent=k;
+    var vv=document.createElement('span'); vv.className='v'+(cls?' '+cls:''); vv.textContent=v;
+    row.appendChild(kk); row.appendChild(vv); return row;
+  }
+  function vfShow(q,noScroll){
+    var m=vfFind(q);
+    vfResult.innerHTML='';
+    vfResult.className='vf-result show '+(m?'ok':'bad');
+    var top=document.createElement('div'); top.className='vf-top';
+    var badge=document.createElement('div'); badge.className='vf-badge'; badge.textContent=m?'✓':'✕';
+    var head=document.createElement('div');
+    var verdict=document.createElement('div'); verdict.className='vf-verdict';
+    var sub=document.createElement('div'); sub.className='vf-sub';
+    if(m){
+      verdict.textContent='驗證通過 · 本會真證';
+      sub.textContent='此證號已登錄於本會名冊，資料如下，請與證件正面逐項核對。';
+    }else{
+      verdict.textContent='查無此證 · 視同無效';
+      sub.textContent='「'+String(q).trim()+'」未登錄於本會名冊。編號不符即無效；如有疑問，請洽會長榮德或分會長莊宜萱確認。';
+    }
+    head.appendChild(verdict); head.appendChild(sub);
+    top.appendChild(badge); top.appendChild(head);
+    vfResult.appendChild(top);
+    if(m){
+      var rows=document.createElement('div'); rows.className='vf-rows';
+      rows.appendChild(vfRow('姓名',m.name));
+      rows.appendChild(vfRow('職位',m.role));
+      rows.appendChild(vfRow('證號',m.no,'no'));
+      rows.appendChild(vfRow('所屬',m.branch));
+      rows.appendChild(vfRow('發證日期',m.issued));
+      rows.appendChild(vfRow('狀態',m.status,'st'));
+      vfResult.appendChild(rows);
+    }
+    if(!noScroll) vfResult.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  vfForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var q=vfInput.value.trim();
+    if(!q){ vfInput.focus(); return; }
+    vfShow(q);
+  });
+  document.querySelectorAll('.vf-chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      vfInput.value=chip.getAttribute('data-q');
+      vfShow(chip.getAttribute('data-q'));
+    });
+  });
+  // QR 掃描連入（#verify-ywz-001 / #verify-ywz-002）時同步顯示查詢結果
+  (function(){
+    var h=(location.hash||'').toLowerCase();
+    if(h==='#verify-ywz-001') vfShow('YWZ-001',true);
+    else if(h==='#verify-ywz-002') vfShow('YWZ-002',true);
+  })();
   // member card
   document.getElementById('joinForm').addEventListener('submit',function(e){
     e.preventDefault();
