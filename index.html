@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-Hant" data-theme="c">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>互助大聯盟 — 組織規章</title>
+<title>有我在聯盟 — 組織規章</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -13,21 +13,7 @@
 *{box-sizing:border-box} html{scroll-behavior:smooth}
 button,[role="button"],select,summary,input{ min-height:44px }
 body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .35s,color .35s;line-height:1.75}
-:root,[data-theme="a"]{
-  --bg:#150b33; --bg2:#1f1050; --card:#24145c; --card2:#2d1a6e;
-  --ink:#f5f0ff; --muted:#c9bdf5; --line:rgba(212,175,55,.35);
-  --accent:#4823FF; --accent2:#7c5cff; --gold:#d4af37; --gold2:#f3d67b;
-  --seal:#d4af37; --seal-ink:#1a0f3a; --hero-grad:linear-gradient(160deg,#12082e 0%,#2a1670 55%,#4823FF 130%);
-  --chip:#fff; --shadow:0 18px 40px rgba(0,0,0,.35); --paper:none;
-}
-[data-theme="b"]{
-  --bg:#f3ead6; --bg2:#efe3c8; --card:#fffaf0; --card2:#fdf3dd;
-  --ink:#221a14; --muted:#6b5d4f; --line:rgba(165,32,32,.22);
-  --accent:#a52020; --accent2:#c0392b; --gold:#a52020; --gold2:#7a1515;
-  --seal:#b42318; --seal-ink:#fff8ec; --hero-grad:linear-gradient(165deg,#f7efdb,#efe0bd);
-  --chip:#221a14; --shadow:0 14px 30px rgba(90,50,10,.14); --paper:radial-gradient(#00000008 1px,transparent 1px);
-}
-[data-theme="c"]{
+:root{
   --bg:#080808; --bg2:#111; --card:#161616; --card2:#1d1a14;
   --ink:#f5ecd7; --muted:#a99f8a; --line:rgba(201,162,39,.38);
   --accent:#c9a227; --accent2:#e6c65a; --gold:#c9a227; --gold2:#f0d98a;
@@ -36,20 +22,10 @@ body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--b
 }
 a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 18px 56px}
-/* switcher */
-.switcher{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 86%,transparent);border-bottom:1px solid var(--line)}
-.switcher-in{max-width:1060px;margin:0 auto;padding:10px 14px;display:flex;gap:10px;align-items:center}
-.switcher small{font-size:11px;letter-spacing:.18em;color:var(--muted);white-space:nowrap;font-weight:700}
-.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;flex:1;background:rgba(127,127,127,.14);padding:5px;border-radius:999px;border:1px solid var(--line)}
-.seg button{border:0;border-radius:999px;padding:8px 4px;font-weight:900;font-size:13px;cursor:pointer;background:transparent;color:var(--muted);line-height:1.2}
-.seg button span{display:block;font-size:10px;font-weight:500;letter-spacing:.08em;opacity:.85}
-.seg button.active{background:var(--gold);color:var(--seal-ink);box-shadow:0 4px 14px rgba(0,0,0,.25)}
 /* hero */
 .hero{margin:18px 0 16px;border:1px solid var(--line);border-radius:22px;background:var(--hero-grad);background-size:auto,18px 18px;box-shadow:var(--shadow);overflow:hidden;position:relative;padding:28px 20px 22px}
-[data-theme="b"] .hero{background-image:var(--hero-grad),var(--paper)}
 .hero-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .emblem{width:74px;height:74px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:28px;color:var(--gold2);background:rgba(0,0,0,.14);flex:0 0 auto}
-[data-theme="b"] .emblem{background:#b42318;color:#fff8ec;border-color:#b42318}
 .seal{font-family:"Noto Serif TC",serif;background:var(--seal);color:var(--seal-ink);font-weight:900;padding:8px 10px;border-radius:6px;line-height:1.15;text-align:center;font-size:13px;letter-spacing:.12em;transform:rotate(3deg);box-shadow:0 6px 16px rgba(0,0,0,.2)}
 .eyebrow{letter-spacing:.28em;font-size:11px;color:var(--gold2);font-weight:900;margin:18px 0 6px}
 h1{font-family:"Noto Serif TC",serif;font-size:clamp(44px,11vw,76px);line-height:.95;margin:0;letter-spacing:.06em;font-weight:900}
@@ -88,8 +64,7 @@ section{margin-top:26px}
 .orgrow .rank{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--gold);border:1px solid var(--line);border-radius:10px;min-width:52px;text-align:center;padding:7px 4px;font-size:13px;line-height:1.2}
 .orgrow b{display:block;font-size:15.5px}
 .orgrow span{color:var(--muted);font-size:13.5px;line-height:1.55;display:block}
-.badge{font-size:11px;background:var(--accent);color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
-[data-theme="c"] .badge,[data-theme="b"] .badge{color:var(--seal-ink);background:var(--gold)}
+.badge{font-size:11px;background:var(--gold);color:var(--seal-ink);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
 /* charter accordion */
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 details+details{margin-top:10px}
@@ -136,27 +111,16 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
 </head>
 <body>
 
-<div class="switcher">
-  <div class="switcher-in">
-    <small>版式<br>切換</small>
-    <div class="seg" role="group" aria-label="版式切換">
-      <button type="button" data-set="a">A 紫金版<span>尊貴 · 氣派</span></button>
-      <button type="button" data-set="b">B 朱砂宣紙版<span>古典 · 正統</span></button>
-      <button type="button" data-set="c" class="active">C 墨黑鎏金版<span>沉穩 · 奢華</span></button>
-    </div>
-  </div>
-</div>
-
 <div class="wrap">
 
   <!-- HERO -->
   <header class="hero">
     <div class="hero-top">
       <div class="emblem">盟</div>
-      <div class="seal">互助大聯盟<br>總會之印</div>
+      <div class="seal">有我在聯盟<br>總會之印</div>
     </div>
     <div class="eyebrow">創立於 民國 115 年 · 高雄</div>
-    <h1>互助大聯盟<small>MUTUAL AID ALLIANCE</small></h1>
+    <h1>有我在聯盟<small>COUNT ON ME ALLIANCE</small></h1>
     <p class="motto">入會結義，不在血緣，在 <b>互助</b>。<br>有福同享，有難同當；有事一呼，八方來援——<b>除了借錢，那個先寫借據。</b></p>
     <div class="hero-meta">
       <span class="pill">創會會長 <strong>榮德</strong></span>
@@ -224,7 +188,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
     <details open>
       <summary>第一章　總則 <i>＋</i></summary>
       <div class="articles">
-        <p><span class="art-no">第一條</span><b>名稱</b>　本會定名為「互助大聯盟」（以下簡稱本會），取「一人有難，眾人相助；眾人結盟，力量無限」之意。</p>
+        <p><span class="art-no">第一條</span><b>名稱</b>　本會定名為「有我在聯盟」（以下簡稱本會），取「一人有難，眾人相助；眾人結盟，力量無限」之意。</p>
         <p><span class="art-no">第二條</span><b>宗旨</b>　本會以聯絡情誼、互助合作、守信重義為宗旨。口號曰：互助同心，有難同當。</p>
         <p><span class="art-no">第三條</span><b>會址</b>　總會設於高雄市；分會依會務需要設立之。無固定會館時，聚會地點以群組公告為準，遲到者依第七章辦理。</p>
         <p><span class="art-no">第四條</span><b>會徽與會印</b>　會徽為圓形「盟」字印，象徵結盟互助、圓滿同心。會印由會長保管，蓋印文件始生效力——聊天截圖不算，蓋印才算。</p>
@@ -317,7 +281,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
     <div class="sec-head"><span class="no">伍</span><h2>入會誓詞</h2><p>新會員入會時當眾朗讀</p></div>
     <div class="oath" id="oathBox">
       <div style="letter-spacing:.3em;color:var(--gold);font-weight:900;font-size:12px">入 會 誓 詞</div>
-      <p>「我自願加入互助大聯盟，<br>遵守會規，敬重會長與分會長，<br>對會員以誠相待，有福同享，有難同當。<br>若違此誓——自罰三杯，請全會吃飯，<br>絕無怨言。」</p>
+      <p>「我自願加入有我在聯盟，<br>遵守會規，敬重會長與分會長，<br>對會員以誠相待，有福同享，有難同當。<br>若違此誓——自罰三杯，請全會吃飯，<br>絕無怨言。」</p>
       <button class="btn primary" type="button" id="oathBtn">✋ 我已朗讀，當眾宣誓</button>
       <div class="stamp">宣誓<br>生效</div>
     </div>
@@ -355,17 +319,17 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
         <button class="btn primary" type="submit" style="width:100%">產生我的會員證</button>
       </form>
       <div class="membercard" id="mcard">
-        <small>互助大聯盟 · 會員證</small>
+        <small>有我在聯盟 · 會員證</small>
         <div class="mc-name" id="mcName">—</div>
         <div id="mcInfo" style="color:var(--muted);font-size:14px;line-height:1.8"></div>
         <div class="mc-shot">📸 <b>請截圖這張會員證</b>，傳給會長榮德或分會長莊宜萱（LINE 群組亦可），即完成申請；經確認後登錄名冊。</div>
-        <div class="seal" style="position:absolute;right:14px;bottom:14px">大聯盟印</div>
+        <div class="seal" style="position:absolute;right:14px;bottom:14px">有我在印</div>
       </div>
     </div>
   </section>
 
   <footer>
-    互助大聯盟 總會 謹訂<br>
+    有我在聯盟 總會 謹訂<br>
     會長 榮德 · 分會長 莊宜萱<br>
     本規章經創會大會通過，自民國 115 年 11 月 30 日起施行
   </footer>
@@ -373,14 +337,6 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
 
 <script>
 (function(){
-  var btns=document.querySelectorAll('[data-set]');
-  btns.forEach(function(b){
-    b.addEventListener('click',function(){
-      document.documentElement.setAttribute('data-theme',b.getAttribute('data-set'));
-      btns.forEach(function(x){x.classList.toggle('active',x===b)});
-      window.scrollTo({top:0,behavior:'smooth'});
-    });
-  });
   // accordion icon toggle
   document.querySelectorAll('details').forEach(function(d){
     var icon=d.querySelector('summary i');
@@ -401,7 +357,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
     if(!name) return;
     var branch=document.getElementById('jbranch').value;
     var ref=document.getElementById('jref').value.trim()||'自薦';
-    var no='HZ-'+String(Math.floor(1000+Math.random()*9000));
+    var no='YWZ-'+String(Math.floor(1000+Math.random()*9000));
     document.getElementById('mcName').textContent=name;
     document.getElementById('mcInfo').innerHTML='會員編號：'+no+'<br>所屬：'+branch+'<br>引薦人：'+ref+'<br>申請方式：截圖本證回傳會長或分會長，確認後登錄名冊';
     var card=document.getElementById('mcard');
