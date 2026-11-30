@@ -15,7 +15,7 @@ button,[role="button"],select,summary,input{ min-height:44px }
 body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .35s,color .35s;line-height:1.75}
 :root{
   --bg:#080808; --bg2:#111; --card:#161616; --card2:#1d1a14;
-  --ink:#f5ecd7; --muted:#a99f8a; --line:rgba(201,162,39,.38);
+  --ink:#f5ecd7; --muted:#ddd2b8; --line:rgba(201,162,39,.3);
   --accent:#c9a227; --accent2:#e6c65a; --gold:#c9a227; --gold2:#f0d98a;
   --seal:#c9a227; --seal-ink:#0a0a0a; --hero-grad:linear-gradient(160deg,#050505,#171410 60%,#2a2110);
   --chip:#fff; --shadow:0 18px 40px rgba(0,0,0,.55); --paper:none;
@@ -23,7 +23,7 @@ body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--b
 a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 18px 56px}
 /* hero */
-.hero{margin:18px 0 16px;border:1px solid var(--line);border-radius:22px;background:var(--hero-grad);background-size:auto,18px 18px;box-shadow:var(--shadow);overflow:hidden;position:relative;padding:28px 20px 22px}
+.hero{margin:18px 0 16px;border:1px solid var(--line);border-radius:22px;background:var(--hero-grad);background-size:auto,18px 18px;box-shadow:var(--shadow);overflow:hidden;position:relative;padding:32px 22px 30px}
 .hero-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .emblem{width:74px;height:74px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:28px;color:var(--gold2);background:rgba(0,0,0,.14);flex:0 0 auto}
 .seal{font-family:"Noto Serif TC",serif;background:var(--seal);color:var(--seal-ink);font-weight:900;padding:8px 10px;border-radius:6px;line-height:1.15;text-align:center;font-size:13px;letter-spacing:.12em;transform:rotate(3deg);box-shadow:0 6px 16px rgba(0,0,0,.2)}
@@ -32,47 +32,131 @@ h1{font-family:"Noto Serif TC",serif;font-size:clamp(44px,11vw,76px);line-height
 h1 small{display:block;font-size:clamp(15px,3.6vw,20px);letter-spacing:.42em;margin-top:12px;color:var(--muted);font-weight:700}
 .motto{margin:16px 0 0;font-family:"Noto Serif TC",serif;font-size:18px;font-weight:700}
 .motto b{color:var(--gold2)}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12.5px;color:var(--muted);background:rgba(127,127,127,.10)}
+.hero-meta{margin-top:20px;line-height:2.05}
+.pill{font-size:14.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.pill+.pill::before{content:"·";margin:0 10px;color:var(--gold);font-weight:900}
 .pill strong{color:var(--ink)}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .btn{border-radius:999px;padding:11px 18px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);font-size:14px;cursor:pointer;background:transparent;color:var(--ink)}
 .btn.primary{background:var(--gold);color:var(--seal-ink);border-color:transparent}
+.btn.link{border-color:transparent;background:transparent;color:var(--gold2);text-decoration:underline;text-underline-offset:5px;padding:11px 8px}
 .vertical{position:absolute;right:14px;top:118px;writing-mode:vertical-rl;letter-spacing:.5em;font-family:"Noto Serif TC",serif;color:var(--gold);opacity:.55;font-size:13px;display:none}
 @media(min-width:760px){.vertical{display:block}.hero{padding:38px 36px 30px}}
 /* sections */
-section{margin-top:26px}
+section{margin-top:38px}
 .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
 .sec-head .no{font-family:"Noto Serif TC",serif;color:var(--gold);font-weight:900}
 .sec-head h2{font-family:"Noto Serif TC",serif;font-size:26px;margin:0;letter-spacing:.06em}
-.sec-head p{margin:0;color:var(--muted);font-size:13px}
+.sec-head p{margin:0;color:var(--muted);font-size:14px;font-weight:700}
 .grid{display:grid;gap:12px}
 @media(min-width:760px){.grid.cols2{grid-template-columns:1fr 1fr}.grid.cols3{grid-template-columns:1fr 1fr 1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
 .card h3{margin:0 0 6px;font-family:"Noto Serif TC",serif;font-size:18px}
-.card p,.card li{color:var(--muted);font-size:14.5px}
+.card p,.card li{color:var(--muted);font-size:16px;font-weight:500}
 .card ul{margin:8px 0 0;padding-left:19px}
 /* leaders */
 .leader{display:flex;gap:16px;align-items:center}
 .avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-size:28px;font-weight:900;background:var(--gold);color:var(--seal-ink);flex:0 0 auto;border:3px solid color-mix(in srgb,var(--gold) 55%,white)}
-.leader .role{font-size:11px;letter-spacing:.22em;color:var(--gold);font-weight:900}
+.leader .role{font-size:12px;letter-spacing:.22em;color:var(--gold);font-weight:900}
 .leader .name{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;line-height:1.1}
-.leader .title{color:var(--muted);font-size:13.5px}
+.leader .title{color:var(--muted);font-size:15px;font-weight:500}
 .orglist{display:grid;gap:10px}
 @media(min-width:760px){.orglist{grid-template-columns:1fr 1fr}}
 .orgrow{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px}
 .orgrow .rank{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--gold);border:1px solid var(--line);border-radius:10px;min-width:52px;text-align:center;padding:7px 4px;font-size:13px;line-height:1.2}
-.orgrow b{display:block;font-size:15.5px}
-.orgrow span{color:var(--muted);font-size:13.5px;line-height:1.55;display:block}
-.badge{font-size:11px;background:var(--gold);color:var(--seal-ink);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.orgrow b{display:block;font-size:17px}
+.orgrow span{color:var(--muted);font-size:15.5px;font-weight:500;line-height:1.6;display:block}
+.orgrow .badge{display:inline-block;font-size:13.5px;font-weight:900;background:var(--gold2);color:#171106;border-radius:999px;padding:3px 11px;margin-left:8px;vertical-align:3px;white-space:nowrap;letter-spacing:.05em;line-height:1.5}
+/* id cards — 會長證三版 */
+.idshow{display:grid;gap:16px;margin-top:6px}
+@media(min-width:860px){.idshow{grid-template-columns:1fr 1fr 1fr}}
+.idver{font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;margin:0 0 8px;color:var(--ink)}
+.idver small{color:var(--gold2);font-size:13.5px;font-weight:900;margin-left:7px;letter-spacing:.1em}
+.idcard{border-radius:16px;padding:18px;position:relative;overflow:hidden}
+.idcard .id-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:900;letter-spacing:.22em;padding-bottom:10px;margin-bottom:14px}
+.idcard .id-main{display:flex;gap:14px;align-items:center}
+.idphoto{width:70px;height:70px;border-radius:12px;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;flex:0 0 auto}
+.idcard .id-name{font-family:"Noto Serif TC",serif;font-size:32px;font-weight:900;line-height:1.1}
+.idcard .id-role{font-size:15px;font-weight:700;margin-top:3px}
+.idcard .id-rows{margin-top:14px;font-size:15.5px;font-weight:500;line-height:1.9;padding-right:84px}
+.idcard .id-rows b{font-weight:900}
+.idcard .id-no{font-size:19px;font-weight:900;letter-spacing:.12em}
+.id-seal{position:absolute;right:14px;top:54px;font-family:"Noto Serif TC",serif;font-weight:900;font-size:12px;letter-spacing:.12em;padding:6px 8px;border-radius:6px;line-height:1.35;text-align:center;transform:rotate(3deg)}
+.id-sub{margin-top:14px;border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.id-sub .idphoto{width:48px;height:48px;font-size:21px;border-radius:9px}
+.id-sub .id-name{font-size:22px}
+.id-sub .id-meta{font-size:13.5px;font-weight:500;line-height:1.55}
+.id-sub .id-meta b{font-weight:900;font-size:15px;letter-spacing:.06em}
+/* A 黑金版 */
+.id-a{background:linear-gradient(160deg,#050505,#171410 60%,#2a2110);border:1.5px solid var(--gold);color:var(--ink);box-shadow:var(--shadow)}
+.id-a .id-head{border-bottom:1px solid var(--line);color:var(--gold2)}
+.id-a .idphoto{background:var(--gold);color:#171106}
+.id-a .id-role{color:var(--gold2)}
+.id-a .id-rows{color:var(--muted)}
+.id-a .id-rows b,.id-a .id-no{color:var(--ink)}
+.id-a .id-seal{background:var(--gold);color:#171106}
+.id-a .id-sub{background:rgba(201,162,39,.10);border:1px solid var(--line)}
+.id-a .id-sub .id-meta{color:var(--muted)}
+.id-a .id-sub .id-meta b{color:var(--ink)}
+/* B 朱紅宣紙版 */
+.id-b{background:#f3e9d2;color:#2b2118;border:1.5px solid #a33327;box-shadow:var(--shadow)}
+.id-b .id-head{border-bottom:2px solid #a33327;color:#a33327}
+.id-b .idphoto{background:#a33327;color:#f7ecd4}
+.id-b .id-role{color:#a33327}
+.id-b .id-rows{color:#5a4632}
+.id-b .id-rows b,.id-b .id-no{color:#2b2118}
+.id-b .id-seal{background:#a33327;color:#f7ecd4}
+.id-b .id-sub{background:rgba(163,51,39,.07);border:1px solid rgba(163,51,39,.45)}
+.id-b .id-sub .id-meta{color:#5a4632}
+.id-b .id-sub .id-meta b{color:#2b2118}
+/* C 白金簡約版 */
+.id-c{background:#faf8f3;color:#1c1a16;border:1.5px solid #b08d2e;box-shadow:var(--shadow)}
+.id-c .id-head{border-bottom:1px solid #d8c98f;color:#7a5f14}
+.id-c .idphoto{background:#1c1a16;color:#f0d98a}
+.id-c .id-role{color:#7a5f14}
+.id-c .id-rows{color:#4c463c}
+.id-c .id-rows b,.id-c .id-no{color:#1c1a16}
+.id-c .id-seal{background:#fff;border:1.5px solid #b08d2e;color:#7a5f14;transform:rotate(-2deg)}
+.id-c .id-sub{background:#f1ecdd;border:1px solid #d8c98f}
+.id-c .id-sub .id-meta{color:#4c463c}
+.id-c .id-sub .id-meta b{color:#1c1a16}
+/* 防偽：迴紋底紋＋徽章浮水印（墊在文字下層，不蓋關鍵字） */
+.idcard>*{position:relative;z-index:1}
+.idcard::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.09;background:repeating-radial-gradient(circle at 16% 26%,transparent 0 6px,currentColor 6px 6.7px,transparent 6.7px 13px),repeating-radial-gradient(circle at 88% 82%,transparent 0 8px,currentColor 8px 8.7px,transparent 8.7px 17px),repeating-linear-gradient(45deg,transparent 0 9px,currentColor 9px 9.5px,transparent 9.5px 19px)}
+.id-a::before{color:#e6c65a}
+.id-b::before{color:#a33327}
+.id-c::before{color:#b08d2e}
+.idcard::after{content:"盟";position:absolute;z-index:0;right:0;top:44%;transform:translateY(-50%);font-family:"Noto Serif TC",serif;font-weight:900;font-size:168px;line-height:1;opacity:.06;pointer-events:none}
+/* QR 驗證區 */
+.id-foot{display:flex;gap:14px;align-items:flex-end;margin-top:14px}
+.id-foot .id-rows{margin-top:0;padding-right:0;flex:1;min-width:0}
+.id-qr{text-align:center;flex:0 0 auto}
+.id-qr img{width:74px;height:74px;display:block;border-radius:8px;background:#fff;padding:4px;border:1px solid rgba(0,0,0,.25)}
+.id-qr span{display:block;margin-top:5px;font-size:12.5px;font-weight:900;letter-spacing:.14em}
+.id-a .id-qr span{color:var(--gold2)}
+.id-b .id-qr span{color:#a33327}
+.id-c .id-qr span{color:#7a5f14}
+.id-sub .id-qr{margin-left:auto}
+.id-sub .id-qr img{width:46px;height:46px;padding:3px}
+.id-warn{margin:12px 0 0;font-size:14px;font-weight:900;letter-spacing:.12em;text-align:center;padding:8px 10px;border-radius:9px}
+.id-a .id-warn{background:rgba(201,162,39,.13);border:1px dashed var(--line);color:var(--gold2)}
+.id-b .id-warn{background:rgba(163,51,39,.08);border:1px dashed rgba(163,51,39,.55);color:#a33327}
+.id-c .id-warn{background:#f1ecdd;border:1px dashed #b08d2e;color:#7a5f14}
+/* 驗證說明區 */
+.vrow{display:flex;gap:12px;align-items:baseline;padding:11px 10px;border-top:1px dashed var(--line);font-size:15.5px;border-radius:10px}
+.vrow>b{font-family:"Noto Serif TC",serif;color:var(--gold2);font-size:17px;letter-spacing:.08em;white-space:nowrap}
+.vrow span{color:var(--muted);font-weight:500}
+.vrow span b{color:var(--ink)}
+.vrow .vok{color:#9ed492}
+.vrow:target{background:rgba(201,162,39,.16);outline:1.5px solid var(--gold)}
 /* charter accordion */
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 details+details{margin-top:10px}
-summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px}
+summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:18.5px}
 summary::-webkit-details-marker{display:none}
 summary i{font-style:normal;color:var(--gold);font-size:22px;line-height:1}
 .articles{padding:0 18px 16px;border-top:1px dashed var(--line)}
-.articles p{margin:12px 0;color:var(--muted);font-size:14.5px}
+.articles p{margin:12px 0;color:var(--muted);font-size:16px;font-weight:500}
 .articles p b{color:var(--ink)}
 .articles .art-no{color:var(--gold);font-weight:900;font-family:"Noto Serif TC",serif;margin-right:6px}
 /* ten rules */
@@ -80,8 +164,8 @@ summary i{font-style:normal;color:var(--gold);font-size:22px;line-height:1}
 @media(min-width:700px){.rules{grid-template-columns:1fr 1fr}}
 .rule{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .rule .n{font-family:"Noto Serif TC",serif;font-size:22px;font-weight:900;color:var(--gold);line-height:1}
-.rule b{display:block;font-size:15px}
-.rule span{color:var(--muted);font-size:13.5px}
+.rule b{display:block;font-size:16.5px}
+.rule span{color:var(--muted);font-size:15px;font-weight:500}
 /* oath */
 .oath{background:var(--card2);border:1px solid var(--gold);border-radius:18px;padding:22px 18px;text-align:center;position:relative;overflow:hidden}
 .oath p{font-family:"Noto Serif TC",serif;font-size:17px;line-height:2;max-width:640px;margin:10px auto}
@@ -89,8 +173,8 @@ summary i{font-style:normal;color:var(--gold);font-size:22px;line-height:1}
 .oath.done .stamp{display:grid}
 /* form */
 .form{display:grid;gap:10px}
-input,select{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:11px 13px;font-size:15px}
-label{font-size:13px;font-weight:700;color:var(--muted)}
+input,select{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:11px 13px;font-size:16px}
+label{font-size:14px;font-weight:700;color:var(--muted)}
 .membercard{display:none;margin-top:14px;border:1.5px solid var(--gold);border-radius:16px;padding:18px;background:var(--hero-grad);position:relative}
 .membercard.show{display:block}
 .membercard .mc-name{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900}
@@ -99,14 +183,14 @@ label{font-size:13px;font-weight:700;color:var(--muted)}
 @media(min-width:700px){.steps{grid-template-columns:1fr 1fr 1fr}}
 .step{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:rgba(127,127,127,.08)}
 .step .sn{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--seal-ink);background:var(--gold);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:14px;flex:0 0 auto;line-height:1}
-.step b{display:block;font-size:14px;line-height:1.35}
-.step span{color:var(--muted);font-size:12.5px;line-height:1.5;display:block}
-.join-note{color:var(--muted);font-size:13.5px;margin:0 0 12px;line-height:1.7}
+.step b{display:block;font-size:15px;line-height:1.35}
+.step span{color:var(--muted);font-size:13.5px;font-weight:500;line-height:1.5;display:block}
+.join-note{color:var(--muted);font-size:15px;font-weight:500;margin:0 0 12px;line-height:1.7}
 .join-note b{color:var(--ink)}
-.mc-shot{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font-size:14px;line-height:1.7;color:var(--ink);padding-right:86px}
+.mc-shot{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font-size:15px;line-height:1.7;color:var(--ink);padding-right:86px}
 .mc-shot b{color:var(--gold2)}
-footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.9}
-.notice{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13.5px;font-weight:500;text-align:center;line-height:1.9}
+.notice{font-size:13.5px;font-weight:500;color:var(--muted);text-align:center;margin-top:8px}
 </style>
 </head>
 <body>
@@ -130,8 +214,8 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
     </div>
     <div class="hero-actions">
       <a class="btn primary" href="#charter">📜 恭讀規章</a>
-      <a class="btn" href="#org">組織架構</a>
-      <a class="btn" href="#join">申請入會</a>
+      <a class="btn link" href="#org">組織架構</a>
+      <a class="btn link" href="#join">申請入會</a>
     </div>
     <div class="vertical">反清復明太沉重 &nbsp; 我們反拖延復熱血</div>
   </header>
@@ -167,6 +251,80 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
           <div class="title">本會分會最高負責人。襄助會長推動會務、主持分會例會與活動；會長公出或請假時，代理其職務，分會大小事由她一言而決。</div>
         </div>
       </div>
+    </div>
+
+    <div class="sec-head" style="margin-top:22px"><span class="no">證</span><h2 style="font-size:21px">會長證 · 設計三選一</h2><p>三版內容相同，請會長挑一版定案</p></div>
+    <div class="idshow">
+      <div>
+        <p class="idver">A 版<small>黑金版</small></p>
+        <div class="idcard id-a">
+          <div class="id-head"><span>有我在聯盟</span><span>會長證</span></div>
+          <div class="id-main">
+            <div class="idphoto">榮</div>
+            <div><div class="id-name">榮德</div><div class="id-role">會長 · 創會會長</div></div>
+          </div>
+          <div class="id-foot">
+            <div class="id-rows">證號：<span class="id-no">YWZ-001</span><br>發證：民國 115 年 11 月 30 日<br>狀態：<b>現任有效</b></div>
+            <div class="id-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACyUlEQVR4nO2cUY7rIAxFr0f9JzuY/e8OVuD3YWNM1NE8VZoi6EVVSxKOGkvoxtgmonipta/XOIAgQYIEzwcl2gURQRO7Zv04k4dtZyPBQ8Ci1qyPogDkgl+qkAtyzcO2s5HgKWBXS/jMFEETVRURm663YTvaSPAwUES0uoSKCOCK+nf/SJDga6BWoLmbqhX2+dN/JEjw/9rDfrJuSlG0SwEpKoD19T5sIxsJngGir5UA9IXVT580TOtGNhI8A3xgFlUA2mNW2kSbxNV52EY2EjwDhKprpvmltrDKQuoua1ELCPjKi7pK8N3gAwCGkF5+2CQOzWtVAE0UkGW3SvDDQaiq1qGugEeoIjXgcYDeoa4SXAQ+oqcmpKWafnoowMICMaZdcMd1IxsJngGmOEB3Uz2R2tU18qquq6rUVYJrdRW28AfE9DP6dq1UuNd6UVcJrgJ9mW/p1CahqHJBKyzTCkC+vTxg4a0S/GCwP+UrxqO/DAfAl1T9ezgJ9AEIvht0fzUV+41Jm1Naob2cqwQXgcii6sErO59SAD40UgZcWxFcGAeIZ32aq7ewQEgrdZXgwnoAj6PO6SpLYHmuqgkigbXmVgl+OIjhms6rqpT6R3YSAPoABJeAfW2VyqpvHuwYVkY2lnOV4NtBTO4oMAWsMO1e8QlcqasEl4BWZ3VNKSoAgJSaTwrg/ipzAQTXgKl+NTkDAOKJnz2BlBrYyEaCZ4CjOmUqWalz6TVGOKt7AhvZSPAM8Ml+q1FPFWPqvQqLc5XgGjAC/hi1K+NFK9WH2nbsXsqym40EtwfTjoAyB1qTBzta+APUVYLvBh+34xwNkFJRqsmoV66OLVcb2UjwDPA+V+G11pZs7XsGAbFJW9RiWVvZSPAoMPzScFwjDqD2Yqsm9lo2+97RRoKbgz++d2XErNA7rLUmuBIU/X3Ms8Z3sBMkSJDg8/YPt891rGv2Ua0AAAAASUVORK5CYII=" alt="會長證 YWZ-001 掃碼驗證 QR 碼"><span>掃碼驗證</span></div>
+          </div>
+          <p class="id-warn">掃碼驗證，編號不符即無效</p>
+          <div class="id-seal">有我在<br>聯盟印</div>
+          <div class="id-sub">
+            <div class="idphoto">萱</div>
+            <div><div class="id-name">莊宜萱</div><div class="id-meta">分會長證 · 證號 <b>YWZ-002</b><br>掃碼驗證，編號不符即無效</div></div>
+            <div class="id-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACr0lEQVR4nO2cb4okIQzFX5b+rjfY+x9rb6AnyH5I1FjVzUIvlOi8Yhgcyx/TgUfMn1ZRfPXUX99xAEGCBAmeD0p/MkQEVeydjftMXLadjQQPAZPaY1PyW1FNkEBSLZAMyZdlu9lI8BSweUuYFCVD/4iqiojJ9bJsRxsJHgZ2d4qkIuIz6Z6Brf+oBH8Y+Lr8rVW0eoCqNWvNHwoFG9lI8AzQtRoFKW1GkgqAmrUtCMs2spHgGSB6SgX41v/xJyzTspGNBM8AX5idKgBtNSuLB/rbedlGNhI8A4Sq+0xL9j3lD45UC7T4TB/TrxJ8HHxhcqQZHqN6boUWtSqAKtqi2a1sJHgG6PFq967do3oc24urbUC/SnAROMWr5kg9Rq3ZvKiErMoX/Nd/JEjwy+etRx1BrI6+qvtVVfpVgitrVi29Um0JVAgPmj7bW6VWCa7Rqslv5P5pRLDRl06ellol+DQ4dvmx9cf0yuTafnvliloluLQOEAutrtLQ0nKtAtQqwUXgFAP4AIhl/9Fd7S0D5lYE12l19pntXd/xQzDQkI1sJHgGOOdNBdGLxmqAzXTpUqsEHwen3Ooi1J5VeZ1KYw9rIxsJngEOtzmXT2dxYg5oqVWCC/3qLZOKPQKfKSO4pVYJPg7i7jxHTVVDbjVXt6hVgo+D980dISi9RgKhNbCRjQTPAG99qz5ZgFsLACMS2MhGgmeA785b9XFfU+YGK7VKcBUYglJUmfpTMZot8CuDFn5Ugj8eHPeuFABAUlTRgnGdhak0+a0sO9pIcHPwepeFHa2y7V9SQSr9ugDUrOPI1UY2EjwDvGoVJtF2mMVmFBATbVJJhWdYCC7U6nQJQDjEaj7WTrZqzSZUSWUrGwmeAX6oA6RQs0Ib8LvWBFeCov9e8+7hHewECRIk+P75Cz/wrJzkkiZIAAAAAElFTkSuQmCC" alt="分會長證 YWZ-002 掃碼驗證 QR 碼"></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="idver">B 版<small>朱紅宣紙版</small></p>
+        <div class="idcard id-b">
+          <div class="id-head"><span>有我在聯盟</span><span>會長證</span></div>
+          <div class="id-main">
+            <div class="idphoto">榮</div>
+            <div><div class="id-name">榮德</div><div class="id-role">會長 · 創會會長</div></div>
+          </div>
+          <div class="id-foot">
+            <div class="id-rows">證號：<span class="id-no">YWZ-001</span><br>發證：民國 115 年 11 月 30 日<br>狀態：<b>現任有效</b></div>
+            <div class="id-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACyUlEQVR4nO2cUY7rIAxFr0f9JzuY/e8OVuD3YWNM1NE8VZoi6EVVSxKOGkvoxtgmonipta/XOIAgQYIEzwcl2gURQRO7Zv04k4dtZyPBQ8Ci1qyPogDkgl+qkAtyzcO2s5HgKWBXS/jMFEETVRURm663YTvaSPAwUES0uoSKCOCK+nf/SJDga6BWoLmbqhX2+dN/JEjw/9rDfrJuSlG0SwEpKoD19T5sIxsJngGir5UA9IXVT580TOtGNhI8A3xgFlUA2mNW2kSbxNV52EY2EjwDhKprpvmltrDKQuoua1ELCPjKi7pK8N3gAwCGkF5+2CQOzWtVAE0UkGW3SvDDQaiq1qGugEeoIjXgcYDeoa4SXAQ+oqcmpKWafnoowMICMaZdcMd1IxsJngGmOEB3Uz2R2tU18qquq6rUVYJrdRW28AfE9DP6dq1UuNd6UVcJrgJ9mW/p1CahqHJBKyzTCkC+vTxg4a0S/GCwP+UrxqO/DAfAl1T9ezgJ9AEIvht0fzUV+41Jm1Naob2cqwQXgcii6sErO59SAD40UgZcWxFcGAeIZ32aq7ewQEgrdZXgwnoAj6PO6SpLYHmuqgkigbXmVgl+OIjhms6rqpT6R3YSAPoABJeAfW2VyqpvHuwYVkY2lnOV4NtBTO4oMAWsMO1e8QlcqasEl4BWZ3VNKSoAgJSaTwrg/ipzAQTXgKl+NTkDAOKJnz2BlBrYyEaCZ4CjOmUqWalz6TVGOKt7AhvZSPAM8Ml+q1FPFWPqvQqLc5XgGjAC/hi1K+NFK9WH2nbsXsqym40EtwfTjoAyB1qTBzta+APUVYLvBh+34xwNkFJRqsmoV66OLVcb2UjwDPA+V+G11pZs7XsGAbFJW9RiWVvZSPAoMPzScFwjDqD2Yqsm9lo2+97RRoKbgz++d2XErNA7rLUmuBIU/X3Ms8Z3sBMkSJDg8/YPt891rGv2Ua0AAAAASUVORK5CYII=" alt="會長證 YWZ-001 掃碼驗證 QR 碼"><span>掃碼驗證</span></div>
+          </div>
+          <p class="id-warn">掃碼驗證，編號不符即無效</p>
+          <div class="id-seal">有我在<br>聯盟印</div>
+          <div class="id-sub">
+            <div class="idphoto">萱</div>
+            <div><div class="id-name">莊宜萱</div><div class="id-meta">分會長證 · 證號 <b>YWZ-002</b><br>掃碼驗證，編號不符即無效</div></div>
+            <div class="id-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACr0lEQVR4nO2cb4okIQzFX5b+rjfY+x9rb6AnyH5I1FjVzUIvlOi8Yhgcyx/TgUfMn1ZRfPXUX99xAEGCBAmeD0p/MkQEVeydjftMXLadjQQPAZPaY1PyW1FNkEBSLZAMyZdlu9lI8BSweUuYFCVD/4iqiojJ9bJsRxsJHgZ2d4qkIuIz6Z6Brf+oBH8Y+Lr8rVW0eoCqNWvNHwoFG9lI8AzQtRoFKW1GkgqAmrUtCMs2spHgGSB6SgX41v/xJyzTspGNBM8AX5idKgBtNSuLB/rbedlGNhI8A4Sq+0xL9j3lD45UC7T4TB/TrxJ8HHxhcqQZHqN6boUWtSqAKtqi2a1sJHgG6PFq967do3oc24urbUC/SnAROMWr5kg9Rq3ZvKiErMoX/Nd/JEjwy+etRx1BrI6+qvtVVfpVgitrVi29Um0JVAgPmj7bW6VWCa7Rqslv5P5pRLDRl06ellol+DQ4dvmx9cf0yuTafnvliloluLQOEAutrtLQ0nKtAtQqwUXgFAP4AIhl/9Fd7S0D5lYE12l19pntXd/xQzDQkI1sJHgGOOdNBdGLxmqAzXTpUqsEHwen3Ooi1J5VeZ1KYw9rIxsJngEOtzmXT2dxYg5oqVWCC/3qLZOKPQKfKSO4pVYJPg7i7jxHTVVDbjVXt6hVgo+D980dISi9RgKhNbCRjQTPAG99qz5ZgFsLACMS2MhGgmeA785b9XFfU+YGK7VKcBUYglJUmfpTMZot8CuDFn5Ugj8eHPeuFABAUlTRgnGdhak0+a0sO9pIcHPwepeFHa2y7V9SQSr9ugDUrOPI1UY2EjwDvGoVJtF2mMVmFBATbVJJhWdYCC7U6nQJQDjEaj7WTrZqzSZUSWUrGwmeAX6oA6RQs0Ib8LvWBFeCov9e8+7hHewECRIk+P75Cz/wrJzkkiZIAAAAAElFTkSuQmCC" alt="分會長證 YWZ-002 掃碼驗證 QR 碼"></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="idver">C 版<small>白金簡約版</small></p>
+        <div class="idcard id-c">
+          <div class="id-head"><span>有我在聯盟</span><span>會長證</span></div>
+          <div class="id-main">
+            <div class="idphoto">榮</div>
+            <div><div class="id-name">榮德</div><div class="id-role">會長 · 創會會長</div></div>
+          </div>
+          <div class="id-foot">
+            <div class="id-rows">證號：<span class="id-no">YWZ-001</span><br>發證：民國 115 年 11 月 30 日<br>狀態：<b>現任有效</b></div>
+            <div class="id-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACyUlEQVR4nO2cUY7rIAxFr0f9JzuY/e8OVuD3YWNM1NE8VZoi6EVVSxKOGkvoxtgmonipta/XOIAgQYIEzwcl2gURQRO7Zv04k4dtZyPBQ8Ci1qyPogDkgl+qkAtyzcO2s5HgKWBXS/jMFEETVRURm663YTvaSPAwUES0uoSKCOCK+nf/SJDga6BWoLmbqhX2+dN/JEjw/9rDfrJuSlG0SwEpKoD19T5sIxsJngGir5UA9IXVT580TOtGNhI8A3xgFlUA2mNW2kSbxNV52EY2EjwDhKprpvmltrDKQuoua1ELCPjKi7pK8N3gAwCGkF5+2CQOzWtVAE0UkGW3SvDDQaiq1qGugEeoIjXgcYDeoa4SXAQ+oqcmpKWafnoowMICMaZdcMd1IxsJngGmOEB3Uz2R2tU18qquq6rUVYJrdRW28AfE9DP6dq1UuNd6UVcJrgJ9mW/p1CahqHJBKyzTCkC+vTxg4a0S/GCwP+UrxqO/DAfAl1T9ezgJ9AEIvht0fzUV+41Jm1Naob2cqwQXgcii6sErO59SAD40UgZcWxFcGAeIZ32aq7ewQEgrdZXgwnoAj6PO6SpLYHmuqgkigbXmVgl+OIjhms6rqpT6R3YSAPoABJeAfW2VyqpvHuwYVkY2lnOV4NtBTO4oMAWsMO1e8QlcqasEl4BWZ3VNKSoAgJSaTwrg/ipzAQTXgKl+NTkDAOKJnz2BlBrYyEaCZ4CjOmUqWalz6TVGOKt7AhvZSPAM8Ml+q1FPFWPqvQqLc5XgGjAC/hi1K+NFK9WH2nbsXsqym40EtwfTjoAyB1qTBzta+APUVYLvBh+34xwNkFJRqsmoV66OLVcb2UjwDPA+V+G11pZs7XsGAbFJW9RiWVvZSPAoMPzScFwjDqD2Yqsm9lo2+97RRoKbgz++d2XErNA7rLUmuBIU/X3Ms8Z3sBMkSJDg8/YPt891rGv2Ua0AAAAASUVORK5CYII=" alt="會長證 YWZ-001 掃碼驗證 QR 碼"><span>掃碼驗證</span></div>
+          </div>
+          <p class="id-warn">掃碼驗證，編號不符即無效</p>
+          <div class="id-seal">有我在<br>聯盟印</div>
+          <div class="id-sub">
+            <div class="idphoto">萱</div>
+            <div><div class="id-name">莊宜萱</div><div class="id-meta">分會長證 · 證號 <b>YWZ-002</b><br>掃碼驗證，編號不符即無效</div></div>
+            <div class="id-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACr0lEQVR4nO2cb4okIQzFX5b+rjfY+x9rb6AnyH5I1FjVzUIvlOi8Yhgcyx/TgUfMn1ZRfPXUX99xAEGCBAmeD0p/MkQEVeydjftMXLadjQQPAZPaY1PyW1FNkEBSLZAMyZdlu9lI8BSweUuYFCVD/4iqiojJ9bJsRxsJHgZ2d4qkIuIz6Z6Brf+oBH8Y+Lr8rVW0eoCqNWvNHwoFG9lI8AzQtRoFKW1GkgqAmrUtCMs2spHgGSB6SgX41v/xJyzTspGNBM8AX5idKgBtNSuLB/rbedlGNhI8A4Sq+0xL9j3lD45UC7T4TB/TrxJ8HHxhcqQZHqN6boUWtSqAKtqi2a1sJHgG6PFq967do3oc24urbUC/SnAROMWr5kg9Rq3ZvKiErMoX/Nd/JEjwy+etRx1BrI6+qvtVVfpVgitrVi29Um0JVAgPmj7bW6VWCa7Rqslv5P5pRLDRl06ellol+DQ4dvmx9cf0yuTafnvliloluLQOEAutrtLQ0nKtAtQqwUXgFAP4AIhl/9Fd7S0D5lYE12l19pntXd/xQzDQkI1sJHgGOOdNBdGLxmqAzXTpUqsEHwen3Ooi1J5VeZ1KYw9rIxsJngEOtzmXT2dxYg5oqVWCC/3qLZOKPQKfKSO4pVYJPg7i7jxHTVVDbjVXt6hVgo+D980dISi9RgKhNbCRjQTPAG99qz5ZgFsLACMS2MhGgmeA785b9XFfU+YGK7VKcBUYglJUmfpTMZot8CuDFn5Ugj8eHPeuFABAUlTRgnGdhak0+a0sO9pIcHPwepeFHa2y7V9SQSr9ugDUrOPI1UY2EjwDvGoVJtF2mMVmFBATbVJJhWdYCC7U6nQJQDjEaj7WTrZqzSZUSWUrGwmeAX6oA6RQs0Ib8LvWBFeCov9e8+7hHewECRIk+P75Cz/wrJzkkiZIAAAAAElFTkSuQmCC" alt="分會長證 YWZ-002 掃碼驗證 QR 碼"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>🔎 證件驗證說明</h3>
+      <p>掃描證件上的 QR 碼會連到本區。比對<b style="color:var(--ink)">姓名、職位、證號</b>三項相符，且狀態為有效，才是真證；編號不符即無效。</p>
+      <div class="vrow" id="verify-ywz-001"><b>YWZ-001</b><span>姓名 <b>榮德</b>　·　職位 <b>會長</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
+      <div class="vrow" id="verify-ywz-002"><b>YWZ-002</b><span>姓名 <b>莊宜萱</b>　·　職位 <b>分會長</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
     </div>
 
     <div style="height:12px"></div>
