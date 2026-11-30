@@ -67,11 +67,8 @@ section{margin-top:38px}
 .orgrow b{display:block;font-size:17px}
 .orgrow span{color:var(--muted);font-size:15.5px;font-weight:500;line-height:1.6;display:block}
 .orgrow .badge{display:inline-block;font-size:13.5px;font-weight:900;background:var(--gold2);color:#171106;border-radius:999px;padding:3px 11px;margin-left:8px;vertical-align:3px;white-space:nowrap;letter-spacing:.05em;line-height:1.5}
-/* id cards — 會長證三版 */
-.idshow{display:grid;gap:16px;margin-top:6px}
-@media(min-width:860px){.idshow{grid-template-columns:1fr 1fr 1fr}}
-.idver{font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;margin:0 0 8px;color:var(--ink)}
-.idver small{color:var(--gold2);font-size:13.5px;font-weight:900;margin-left:7px;letter-spacing:.1em}
+/* id cards — 會長證（B 朱紅宣紙版定版）：會長證與分會長證是兩張完全獨立的卡，上下排列、中間留空隙 */
+.idshow{max-width:580px;margin:6px auto 0;display:flex;flex-direction:column;gap:18px}
 .idcard{border-radius:16px;padding:18px;position:relative;overflow:hidden}
 .idcard .id-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:900;letter-spacing:.22em;padding-bottom:10px;margin-bottom:14px}
 .idcard .id-main{display:flex;gap:14px;align-items:center}
@@ -81,24 +78,9 @@ section{margin-top:38px}
 .idcard .id-rows{margin-top:14px;font-size:15.5px;font-weight:500;line-height:1.9;padding-right:84px}
 .idcard .id-rows b{font-weight:900}
 .idcard .id-no{font-size:19px;font-weight:900;letter-spacing:.12em}
-.id-seal{position:absolute;right:14px;top:54px;font-family:"Noto Serif TC",serif;font-weight:900;font-size:12px;letter-spacing:.12em;padding:6px 8px;border-radius:6px;line-height:1.35;text-align:center;transform:rotate(3deg)}
-.id-sub{margin-top:14px;border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center}
-.id-sub .idphoto{width:48px;height:48px;font-size:21px;border-radius:9px}
-.id-sub .id-name{font-size:22px}
-.id-sub .id-meta{font-size:13.5px;font-weight:500;line-height:1.55}
-.id-sub .id-meta b{font-weight:900;font-size:15px;letter-spacing:.06em}
-/* A 黑金版 */
-.id-a{background:linear-gradient(160deg,#050505,#171410 60%,#2a2110);border:1.5px solid var(--gold);color:var(--ink);box-shadow:var(--shadow)}
-.id-a .id-head{border-bottom:1px solid var(--line);color:var(--gold2)}
-.id-a .idphoto{background:var(--gold);color:#171106}
-.id-a .id-role{color:var(--gold2)}
-.id-a .id-rows{color:var(--muted)}
-.id-a .id-rows b,.id-a .id-no{color:var(--ink)}
-.id-a .id-seal{background:var(--gold);color:#171106}
-.id-a .id-sub{background:rgba(201,162,39,.10);border:1px solid var(--line)}
-.id-a .id-sub .id-meta{color:var(--muted)}
-.id-a .id-sub .id-meta b{color:var(--ink)}
-/* B 朱紅宣紙版 */
+.id-seal-row{display:flex;justify-content:flex-end;margin-top:12px}
+.id-seal{position:static;flex:0 0 auto;font-family:"Noto Serif TC",serif;font-weight:900;font-size:12px;letter-spacing:.12em;padding:6px 8px;border-radius:6px;line-height:1.35;text-align:center;transform:rotate(3deg)}
+/* 會長證 — 朱紅宣紙版（正式定版） */
 .id-b{background:#f3e9d2;color:#2b2118;border:1.5px solid #a33327;box-shadow:var(--shadow)}
 .id-b .id-head{border-bottom:2px solid #a33327;color:#a33327}
 .id-b .idphoto{background:#a33327;color:#f7ecd4}
@@ -106,26 +88,10 @@ section{margin-top:38px}
 .id-b .id-rows{color:#5a4632}
 .id-b .id-rows b,.id-b .id-no{color:#2b2118}
 .id-b .id-seal{background:#a33327;color:#f7ecd4}
-.id-b .id-sub{background:rgba(163,51,39,.07);border:1px solid rgba(163,51,39,.45)}
-.id-b .id-sub .id-meta{color:#5a4632}
-.id-b .id-sub .id-meta b{color:#2b2118}
-/* C 白金簡約版 */
-.id-c{background:#faf8f3;color:#1c1a16;border:1.5px solid #b08d2e;box-shadow:var(--shadow)}
-.id-c .id-head{border-bottom:1px solid #d8c98f;color:#7a5f14}
-.id-c .idphoto{background:#1c1a16;color:#f0d98a}
-.id-c .id-role{color:#7a5f14}
-.id-c .id-rows{color:#4c463c}
-.id-c .id-rows b,.id-c .id-no{color:#1c1a16}
-.id-c .id-seal{background:#fff;border:1.5px solid #b08d2e;color:#7a5f14;transform:rotate(-2deg)}
-.id-c .id-sub{background:#f1ecdd;border:1px solid #d8c98f}
-.id-c .id-sub .id-meta{color:#4c463c}
-.id-c .id-sub .id-meta b{color:#1c1a16}
 /* 防偽：迴紋底紋＋徽章浮水印（墊在文字下層，不蓋關鍵字） */
 .idcard>*{position:relative;z-index:1}
 .idcard::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.09;background:repeating-radial-gradient(circle at 16% 26%,transparent 0 6px,currentColor 6px 6.7px,transparent 6.7px 13px),repeating-radial-gradient(circle at 88% 82%,transparent 0 8px,currentColor 8px 8.7px,transparent 8.7px 17px),repeating-linear-gradient(45deg,transparent 0 9px,currentColor 9px 9.5px,transparent 9.5px 19px)}
-.id-a::before{color:#e6c65a}
 .id-b::before{color:#a33327}
-.id-c::before{color:#b08d2e}
 .idcard::after{content:"盟";position:absolute;z-index:0;right:0;top:44%;transform:translateY(-50%);font-family:"Noto Serif TC",serif;font-weight:900;font-size:168px;line-height:1;opacity:.06;pointer-events:none}
 /* QR 驗證區 */
 .id-foot{display:flex;gap:14px;align-items:flex-end;margin-top:14px}
@@ -133,15 +99,9 @@ section{margin-top:38px}
 .id-qr{text-align:center;flex:0 0 auto}
 .id-qr img{width:74px;height:74px;display:block;border-radius:8px;background:#fff;padding:4px;border:1px solid rgba(0,0,0,.25)}
 .id-qr span{display:block;margin-top:5px;font-size:12.5px;font-weight:900;letter-spacing:.14em}
-.id-a .id-qr span{color:var(--gold2)}
 .id-b .id-qr span{color:#a33327}
-.id-c .id-qr span{color:#7a5f14}
-.id-sub .id-qr{margin-left:auto}
-.id-sub .id-qr img{width:46px;height:46px;padding:3px}
 .id-warn{margin:12px 0 0;font-size:14px;font-weight:900;letter-spacing:.12em;text-align:center;padding:8px 10px;border-radius:9px}
-.id-a .id-warn{background:rgba(201,162,39,.13);border:1px dashed var(--line);color:var(--gold2)}
 .id-b .id-warn{background:rgba(163,51,39,.08);border:1px dashed rgba(163,51,39,.55);color:#a33327}
-.id-c .id-warn{background:#f1ecdd;border:1px dashed #b08d2e;color:#7a5f14}
 /* 驗證說明區 */
 .vrow{display:flex;gap:12px;align-items:baseline;padding:11px 10px;border-top:1px dashed var(--line);font-size:15.5px;border-radius:10px}
 .vrow>b{font-family:"Noto Serif TC",serif;color:var(--gold2);font-size:17px;letter-spacing:.08em;white-space:nowrap}
@@ -284,70 +244,33 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div>
 
-    <div class="sec-head" style="margin-top:22px"><span class="no">證</span><h2 style="font-size:21px">會長證 · 設計三選一</h2><p>三版內容相同，請會長挑一版定案</p></div>
+    <div class="sec-head" style="margin-top:22px"><span class="no">證</span><h2 style="font-size:21px">會長證</h2><p>朱紅宣紙版 · 正式定版</p></div>
     <div class="idshow">
-      <div>
-        <p class="idver">A 版<small>黑金版</small></p>
-        <div class="idcard id-a">
-          <div class="id-head"><span>有我在聯盟</span><span>會長證</span></div>
-          <div class="id-main">
-            <div class="idphoto">榮</div>
-            <div><div class="id-name">榮德</div><div class="id-role">會長 · 創會會長</div></div>
-          </div>
-          <div class="id-foot">
-            <div class="id-rows">證號：<span class="id-no">YWZ-001</span><br>發證：民國 115 年 11 月 30 日<br>狀態：<b>現任有效</b></div>
-            <div class="id-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACyUlEQVR4nO2cUY7rIAxFr0f9JzuY/e8OVuD3YWNM1NE8VZoi6EVVSxKOGkvoxtgmonipta/XOIAgQYIEzwcl2gURQRO7Zv04k4dtZyPBQ8Ci1qyPogDkgl+qkAtyzcO2s5HgKWBXS/jMFEETVRURm663YTvaSPAwUES0uoSKCOCK+nf/SJDga6BWoLmbqhX2+dN/JEjw/9rDfrJuSlG0SwEpKoD19T5sIxsJngGir5UA9IXVT580TOtGNhI8A3xgFlUA2mNW2kSbxNV52EY2EjwDhKprpvmltrDKQuoua1ELCPjKi7pK8N3gAwCGkF5+2CQOzWtVAE0UkGW3SvDDQaiq1qGugEeoIjXgcYDeoa4SXAQ+oqcmpKWafnoowMICMaZdcMd1IxsJngGmOEB3Uz2R2tU18qquq6rUVYJrdRW28AfE9DP6dq1UuNd6UVcJrgJ9mW/p1CahqHJBKyzTCkC+vTxg4a0S/GCwP+UrxqO/DAfAl1T9ezgJ9AEIvht0fzUV+41Jm1Naob2cqwQXgcii6sErO59SAD40UgZcWxFcGAeIZ32aq7ewQEgrdZXgwnoAj6PO6SpLYHmuqgkigbXmVgl+OIjhms6rqpT6R3YSAPoABJeAfW2VyqpvHuwYVkY2lnOV4NtBTO4oMAWsMO1e8QlcqasEl4BWZ3VNKSoAgJSaTwrg/ipzAQTXgKl+NTkDAOKJnz2BlBrYyEaCZ4CjOmUqWalz6TVGOKt7AhvZSPAM8Ml+q1FPFWPqvQqLc5XgGjAC/hi1K+NFK9WH2nbsXsqym40EtwfTjoAyB1qTBzta+APUVYLvBh+34xwNkFJRqsmoV66OLVcb2UjwDPA+V+G11pZs7XsGAbFJW9RiWVvZSPAoMPzScFwjDqD2Yqsm9lo2+97RRoKbgz++d2XErNA7rLUmuBIU/X3Ms8Z3sBMkSJDg8/YPt891rGv2Ua0AAAAASUVORK5CYII=" alt="會長證 YWZ-001 掃碼驗證 QR 碼"><span>掃碼驗證</span></div>
-          </div>
-          <p class="id-warn">掃碼驗證，編號不符即無效</p>
-          <div class="id-seal">有我在<br>聯盟印</div>
-          <div class="id-sub">
-            <div class="idphoto">萱</div>
-            <div><div class="id-name">莊宜萱</div><div class="id-meta">分會長證 · 證號 <b>YWZ-002</b><br>掃碼驗證，編號不符即無效</div></div>
-            <div class="id-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACr0lEQVR4nO2cb4okIQzFX5b+rjfY+x9rb6AnyH5I1FjVzUIvlOi8Yhgcyx/TgUfMn1ZRfPXUX99xAEGCBAmeD0p/MkQEVeydjftMXLadjQQPAZPaY1PyW1FNkEBSLZAMyZdlu9lI8BSweUuYFCVD/4iqiojJ9bJsRxsJHgZ2d4qkIuIz6Z6Brf+oBH8Y+Lr8rVW0eoCqNWvNHwoFG9lI8AzQtRoFKW1GkgqAmrUtCMs2spHgGSB6SgX41v/xJyzTspGNBM8AX5idKgBtNSuLB/rbedlGNhI8A4Sq+0xL9j3lD45UC7T4TB/TrxJ8HHxhcqQZHqN6boUWtSqAKtqi2a1sJHgG6PFq967do3oc24urbUC/SnAROMWr5kg9Rq3ZvKiErMoX/Nd/JEjwy+etRx1BrI6+qvtVVfpVgitrVi29Um0JVAgPmj7bW6VWCa7Rqslv5P5pRLDRl06ellol+DQ4dvmx9cf0yuTafnvliloluLQOEAutrtLQ0nKtAtQqwUXgFAP4AIhl/9Fd7S0D5lYE12l19pntXd/xQzDQkI1sJHgGOOdNBdGLxmqAzXTpUqsEHwen3Ooi1J5VeZ1KYw9rIxsJngEOtzmXT2dxYg5oqVWCC/3qLZOKPQKfKSO4pVYJPg7i7jxHTVVDbjVXt6hVgo+D980dISi9RgKhNbCRjQTPAG99qz5ZgFsLACMS2MhGgmeA785b9XFfU+YGK7VKcBUYglJUmfpTMZot8CuDFn5Ugj8eHPeuFABAUlTRgnGdhak0+a0sO9pIcHPwepeFHa2y7V9SQSr9ugDUrOPI1UY2EjwDvGoVJtF2mMVmFBATbVJJhWdYCC7U6nQJQDjEaj7WTrZqzSZUSWUrGwmeAX6oA6RQs0Ib8LvWBFeCov9e8+7hHewECRIk+P75Cz/wrJzkkiZIAAAAAElFTkSuQmCC" alt="分會長證 YWZ-002 掃碼驗證 QR 碼"></div>
-          </div>
+      <div class="idcard id-b">
+        <div class="id-head"><span>有我在聯盟</span><span>會長證</span></div>
+        <div class="id-main">
+          <div class="idphoto">榮</div>
+          <div><div class="id-name">榮德</div><div class="id-role">會長 · 創會會長</div></div>
         </div>
+        <div class="id-foot">
+          <div class="id-rows">證號：<span class="id-no">YWZ-001</span><br>發證：民國 115 年 11 月 30 日<br>狀態：<b>現任有效</b></div>
+          <div class="id-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACyUlEQVR4nO2cUY7rIAxFr0f9JzuY/e8OVuD3YWNM1NE8VZoi6EVVSxKOGkvoxtgmonipta/XOIAgQYIEzwcl2gURQRO7Zv04k4dtZyPBQ8Ci1qyPogDkgl+qkAtyzcO2s5HgKWBXS/jMFEETVRURm663YTvaSPAwUES0uoSKCOCK+nf/SJDga6BWoLmbqhX2+dN/JEjw/9rDfrJuSlG0SwEpKoD19T5sIxsJngGir5UA9IXVT580TOtGNhI8A3xgFlUA2mNW2kSbxNV52EY2EjwDhKprpvmltrDKQuoua1ELCPjKi7pK8N3gAwCGkF5+2CQOzWtVAE0UkGW3SvDDQaiq1qGugEeoIjXgcYDeoa4SXAQ+oqcmpKWafnoowMICMaZdcMd1IxsJngGmOEB3Uz2R2tU18qquq6rUVYJrdRW28AfE9DP6dq1UuNd6UVcJrgJ9mW/p1CahqHJBKyzTCkC+vTxg4a0S/GCwP+UrxqO/DAfAl1T9ezgJ9AEIvht0fzUV+41Jm1Naob2cqwQXgcii6sErO59SAD40UgZcWxFcGAeIZ32aq7ewQEgrdZXgwnoAj6PO6SpLYHmuqgkigbXmVgl+OIjhms6rqpT6R3YSAPoABJeAfW2VyqpvHuwYVkY2lnOV4NtBTO4oMAWsMO1e8QlcqasEl4BWZ3VNKSoAgJSaTwrg/ipzAQTXgKl+NTkDAOKJnz2BlBrYyEaCZ4CjOmUqWalz6TVGOKt7AhvZSPAM8Ml+q1FPFWPqvQqLc5XgGjAC/hi1K+NFK9WH2nbsXsqym40EtwfTjoAyB1qTBzta+APUVYLvBh+34xwNkFJRqsmoV66OLVcb2UjwDPA+V+G11pZs7XsGAbFJW9RiWVvZSPAoMPzScFwjDqD2Yqsm9lo2+97RRoKbgz++d2XErNA7rLUmuBIU/X3Ms8Z3sBMkSJDg8/YPt891rGv2Ua0AAAAASUVORK5CYII=" alt="會長證 YWZ-001 掃碼驗證 QR 碼"><span>掃碼驗證</span></div>
+        </div>
+        <p class="id-warn">掃碼驗證，編號不符即無效</p>
+        <div class="id-seal-row"><div class="id-seal">有我在<br>聯盟印</div></div>
       </div>
-      <div>
-        <p class="idver">B 版<small>朱紅宣紙版</small></p>
-        <div class="idcard id-b">
-          <div class="id-head"><span>有我在聯盟</span><span>會長證</span></div>
-          <div class="id-main">
-            <div class="idphoto">榮</div>
-            <div><div class="id-name">榮德</div><div class="id-role">會長 · 創會會長</div></div>
-          </div>
-          <div class="id-foot">
-            <div class="id-rows">證號：<span class="id-no">YWZ-001</span><br>發證：民國 115 年 11 月 30 日<br>狀態：<b>現任有效</b></div>
-            <div class="id-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACyUlEQVR4nO2cUY7rIAxFr0f9JzuY/e8OVuD3YWNM1NE8VZoi6EVVSxKOGkvoxtgmonipta/XOIAgQYIEzwcl2gURQRO7Zv04k4dtZyPBQ8Ci1qyPogDkgl+qkAtyzcO2s5HgKWBXS/jMFEETVRURm663YTvaSPAwUES0uoSKCOCK+nf/SJDga6BWoLmbqhX2+dN/JEjw/9rDfrJuSlG0SwEpKoD19T5sIxsJngGir5UA9IXVT580TOtGNhI8A3xgFlUA2mNW2kSbxNV52EY2EjwDhKprpvmltrDKQuoua1ELCPjKi7pK8N3gAwCGkF5+2CQOzWtVAE0UkGW3SvDDQaiq1qGugEeoIjXgcYDeoa4SXAQ+oqcmpKWafnoowMICMaZdcMd1IxsJngGmOEB3Uz2R2tU18qquq6rUVYJrdRW28AfE9DP6dq1UuNd6UVcJrgJ9mW/p1CahqHJBKyzTCkC+vTxg4a0S/GCwP+UrxqO/DAfAl1T9ezgJ9AEIvht0fzUV+41Jm1Naob2cqwQXgcii6sErO59SAD40UgZcWxFcGAeIZ32aq7ewQEgrdZXgwnoAj6PO6SpLYHmuqgkigbXmVgl+OIjhms6rqpT6R3YSAPoABJeAfW2VyqpvHuwYVkY2lnOV4NtBTO4oMAWsMO1e8QlcqasEl4BWZ3VNKSoAgJSaTwrg/ipzAQTXgKl+NTkDAOKJnz2BlBrYyEaCZ4CjOmUqWalz6TVGOKt7AhvZSPAM8Ml+q1FPFWPqvQqLc5XgGjAC/hi1K+NFK9WH2nbsXsqym40EtwfTjoAyB1qTBzta+APUVYLvBh+34xwNkFJRqsmoV66OLVcb2UjwDPA+V+G11pZs7XsGAbFJW9RiWVvZSPAoMPzScFwjDqD2Yqsm9lo2+97RRoKbgz++d2XErNA7rLUmuBIU/X3Ms8Z3sBMkSJDg8/YPt891rGv2Ua0AAAAASUVORK5CYII=" alt="會長證 YWZ-001 掃碼驗證 QR 碼"><span>掃碼驗證</span></div>
-          </div>
-          <p class="id-warn">掃碼驗證，編號不符即無效</p>
-          <div class="id-seal">有我在<br>聯盟印</div>
-          <div class="id-sub">
-            <div class="idphoto">萱</div>
-            <div><div class="id-name">莊宜萱</div><div class="id-meta">分會長證 · 證號 <b>YWZ-002</b><br>掃碼驗證，編號不符即無效</div></div>
-            <div class="id-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACr0lEQVR4nO2cb4okIQzFX5b+rjfY+x9rb6AnyH5I1FjVzUIvlOi8Yhgcyx/TgUfMn1ZRfPXUX99xAEGCBAmeD0p/MkQEVeydjftMXLadjQQPAZPaY1PyW1FNkEBSLZAMyZdlu9lI8BSweUuYFCVD/4iqiojJ9bJsRxsJHgZ2d4qkIuIz6Z6Brf+oBH8Y+Lr8rVW0eoCqNWvNHwoFG9lI8AzQtRoFKW1GkgqAmrUtCMs2spHgGSB6SgX41v/xJyzTspGNBM8AX5idKgBtNSuLB/rbedlGNhI8A4Sq+0xL9j3lD45UC7T4TB/TrxJ8HHxhcqQZHqN6boUWtSqAKtqi2a1sJHgG6PFq967do3oc24urbUC/SnAROMWr5kg9Rq3ZvKiErMoX/Nd/JEjwy+etRx1BrI6+qvtVVfpVgitrVi29Um0JVAgPmj7bW6VWCa7Rqslv5P5pRLDRl06ellol+DQ4dvmx9cf0yuTafnvliloluLQOEAutrtLQ0nKtAtQqwUXgFAP4AIhl/9Fd7S0D5lYE12l19pntXd/xQzDQkI1sJHgGOOdNBdGLxmqAzXTpUqsEHwen3Ooi1J5VeZ1KYw9rIxsJngEOtzmXT2dxYg5oqVWCC/3qLZOKPQKfKSO4pVYJPg7i7jxHTVVDbjVXt6hVgo+D980dISi9RgKhNbCRjQTPAG99qz5ZgFsLACMS2MhGgmeA785b9XFfU+YGK7VKcBUYglJUmfpTMZot8CuDFn5Ugj8eHPeuFABAUlTRgnGdhak0+a0sO9pIcHPwepeFHa2y7V9SQSr9ugDUrOPI1UY2EjwDvGoVJtF2mMVmFBATbVJJhWdYCC7U6nQJQDjEaj7WTrZqzSZUSWUrGwmeAX6oA6RQs0Ib8LvWBFeCov9e8+7hHewECRIk+P75Cz/wrJzkkiZIAAAAAElFTkSuQmCC" alt="分會長證 YWZ-002 掃碼驗證 QR 碼"></div>
-          </div>
+      <div class="idcard id-b">
+        <div class="id-head"><span>有我在聯盟</span><span>分會長證</span></div>
+        <div class="id-main">
+          <div class="idphoto">萱</div>
+          <div><div class="id-name">莊宜萱</div><div class="id-role">分會長</div></div>
         </div>
-      </div>
-      <div>
-        <p class="idver">C 版<small>白金簡約版</small></p>
-        <div class="idcard id-c">
-          <div class="id-head"><span>有我在聯盟</span><span>會長證</span></div>
-          <div class="id-main">
-            <div class="idphoto">榮</div>
-            <div><div class="id-name">榮德</div><div class="id-role">會長 · 創會會長</div></div>
-          </div>
-          <div class="id-foot">
-            <div class="id-rows">證號：<span class="id-no">YWZ-001</span><br>發證：民國 115 年 11 月 30 日<br>狀態：<b>現任有效</b></div>
-            <div class="id-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACyUlEQVR4nO2cUY7rIAxFr0f9JzuY/e8OVuD3YWNM1NE8VZoi6EVVSxKOGkvoxtgmonipta/XOIAgQYIEzwcl2gURQRO7Zv04k4dtZyPBQ8Ci1qyPogDkgl+qkAtyzcO2s5HgKWBXS/jMFEETVRURm663YTvaSPAwUES0uoSKCOCK+nf/SJDga6BWoLmbqhX2+dN/JEjw/9rDfrJuSlG0SwEpKoD19T5sIxsJngGir5UA9IXVT580TOtGNhI8A3xgFlUA2mNW2kSbxNV52EY2EjwDhKprpvmltrDKQuoua1ELCPjKi7pK8N3gAwCGkF5+2CQOzWtVAE0UkGW3SvDDQaiq1qGugEeoIjXgcYDeoa4SXAQ+oqcmpKWafnoowMICMaZdcMd1IxsJngGmOEB3Uz2R2tU18qquq6rUVYJrdRW28AfE9DP6dq1UuNd6UVcJrgJ9mW/p1CahqHJBKyzTCkC+vTxg4a0S/GCwP+UrxqO/DAfAl1T9ezgJ9AEIvht0fzUV+41Jm1Naob2cqwQXgcii6sErO59SAD40UgZcWxFcGAeIZ32aq7ewQEgrdZXgwnoAj6PO6SpLYHmuqgkigbXmVgl+OIjhms6rqpT6R3YSAPoABJeAfW2VyqpvHuwYVkY2lnOV4NtBTO4oMAWsMO1e8QlcqasEl4BWZ3VNKSoAgJSaTwrg/ipzAQTXgKl+NTkDAOKJnz2BlBrYyEaCZ4CjOmUqWalz6TVGOKt7AhvZSPAM8Ml+q1FPFWPqvQqLc5XgGjAC/hi1K+NFK9WH2nbsXsqym40EtwfTjoAyB1qTBzta+APUVYLvBh+34xwNkFJRqsmoV66OLVcb2UjwDPA+V+G11pZs7XsGAbFJW9RiWVvZSPAoMPzScFwjDqD2Yqsm9lo2+97RRoKbgz++d2XErNA7rLUmuBIU/X3Ms8Z3sBMkSJDg8/YPt891rGv2Ua0AAAAASUVORK5CYII=" alt="會長證 YWZ-001 掃碼驗證 QR 碼"><span>掃碼驗證</span></div>
-          </div>
-          <p class="id-warn">掃碼驗證，編號不符即無效</p>
-          <div class="id-seal">有我在<br>聯盟印</div>
-          <div class="id-sub">
-            <div class="idphoto">萱</div>
-            <div><div class="id-name">莊宜萱</div><div class="id-meta">分會長證 · 證號 <b>YWZ-002</b><br>掃碼驗證，編號不符即無效</div></div>
-            <div class="id-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACr0lEQVR4nO2cb4okIQzFX5b+rjfY+x9rb6AnyH5I1FjVzUIvlOi8Yhgcyx/TgUfMn1ZRfPXUX99xAEGCBAmeD0p/MkQEVeydjftMXLadjQQPAZPaY1PyW1FNkEBSLZAMyZdlu9lI8BSweUuYFCVD/4iqiojJ9bJsRxsJHgZ2d4qkIuIz6Z6Brf+oBH8Y+Lr8rVW0eoCqNWvNHwoFG9lI8AzQtRoFKW1GkgqAmrUtCMs2spHgGSB6SgX41v/xJyzTspGNBM8AX5idKgBtNSuLB/rbedlGNhI8A4Sq+0xL9j3lD45UC7T4TB/TrxJ8HHxhcqQZHqN6boUWtSqAKtqi2a1sJHgG6PFq967do3oc24urbUC/SnAROMWr5kg9Rq3ZvKiErMoX/Nd/JEjwy+etRx1BrI6+qvtVVfpVgitrVi29Um0JVAgPmj7bW6VWCa7Rqslv5P5pRLDRl06ellol+DQ4dvmx9cf0yuTafnvliloluLQOEAutrtLQ0nKtAtQqwUXgFAP4AIhl/9Fd7S0D5lYE12l19pntXd/xQzDQkI1sJHgGOOdNBdGLxmqAzXTpUqsEHwen3Ooi1J5VeZ1KYw9rIxsJngEOtzmXT2dxYg5oqVWCC/3qLZOKPQKfKSO4pVYJPg7i7jxHTVVDbjVXt6hVgo+D980dISi9RgKhNbCRjQTPAG99qz5ZgFsLACMS2MhGgmeA785b9XFfU+YGK7VKcBUYglJUmfpTMZot8CuDFn5Ugj8eHPeuFABAUlTRgnGdhak0+a0sO9pIcHPwepeFHa2y7V9SQSr9ugDUrOPI1UY2EjwDvGoVJtF2mMVmFBATbVJJhWdYCC7U6nQJQDjEaj7WTrZqzSZUSWUrGwmeAX6oA6RQs0Ib8LvWBFeCov9e8+7hHewECRIk+P75Cz/wrJzkkiZIAAAAAElFTkSuQmCC" alt="分會長證 YWZ-002 掃碼驗證 QR 碼"></div>
-          </div>
+        <div class="id-foot">
+          <div class="id-rows">證號：<span class="id-no">YWZ-002</span><br>發證：民國 115 年 11 月 30 日<br>狀態：<b>現任有效</b></div>
+          <div class="id-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACr0lEQVR4nO2cb4okIQzFX5b+rjfY+x9rb6AnyH5I1FjVzUIvlOi8Yhgcyx/TgUfMn1ZRfPXUX99xAEGCBAmeD0p/MkQEVeydjftMXLadjQQPAZPaY1PyW1FNkEBSLZAMyZdlu9lI8BSweUuYFCVD/4iqiojJ9bJsRxsJHgZ2d4qkIuIz6Z6Brf+oBH8Y+Lr8rVW0eoCqNWvNHwoFG9lI8AzQtRoFKW1GkgqAmrUtCMs2spHgGSB6SgX41v/xJyzTspGNBM8AX5idKgBtNSuLB/rbedlGNhI8A4Sq+0xL9j3lD45UC7T4TB/TrxJ8HHxhcqQZHqN6boUWtSqAKtqi2a1sJHgG6PFq967do3oc24urbUC/SnAROMWr5kg9Rq3ZvKiErMoX/Nd/JEjwy+etRx1BrI6+qvtVVfpVgitrVi29Um0JVAgPmj7bW6VWCa7Rqslv5P5pRLDRl06ellol+DQ4dvmx9cf0yuTafnvliloluLQOEAutrtLQ0nKtAtQqwUXgFAP4AIhl/9Fd7S0D5lYE12l19pntXd/xQzDQkI1sJHgGOOdNBdGLxmqAzXTpUqsEHwen3Ooi1J5VeZ1KYw9rIxsJngEOtzmXT2dxYg5oqVWCC/3qLZOKPQKfKSO4pVYJPg7i7jxHTVVDbjVXt6hVgo+D980dISi9RgKhNbCRjQTPAG99qz5ZgFsLACMS2MhGgmeA785b9XFfU+YGK7VKcBUYglJUmfpTMZot8CuDFn5Ugj8eHPeuFABAUlTRgnGdhak0+a0sO9pIcHPwepeFHa2y7V9SQSr9ugDUrOPI1UY2EjwDvGoVJtF2mMVmFBATbVJJhWdYCC7U6nQJQDjEaj7WTrZqzSZUSWUrGwmeAX6oA6RQs0Ib8LvWBFeCov9e8+7hHewECRIk+P75Cz/wrJzkkiZIAAAAAElFTkSuQmCC" alt="分會長證 YWZ-002 掃碼驗證 QR 碼"><span>掃碼驗證</span></div>
         </div>
+        <p class="id-warn">掃碼驗證，編號不符即無效</p>
+        <div class="id-seal-row"><div class="id-seal">有我在<br>聯盟印</div></div>
       </div>
     </div>
 
