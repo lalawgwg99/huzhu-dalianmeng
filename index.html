@@ -30,8 +30,13 @@ a{color:inherit}
 .eyebrow{letter-spacing:.28em;font-size:11px;color:var(--gold2);font-weight:900;margin:18px 0 6px}
 h1{font-family:"Noto Serif TC",serif;font-size:clamp(44px,11vw,76px);line-height:.95;margin:0;letter-spacing:.06em;font-weight:900}
 h1 small{display:block;font-size:clamp(15px,3.6vw,20px);letter-spacing:.42em;margin-top:12px;color:var(--muted);font-weight:700}
-.motto{margin:16px 0 0;font-family:"Noto Serif TC",serif;font-size:18px;font-weight:700}
+.motto{margin:22px 0 0;font-family:"Noto Serif TC",serif;font-size:clamp(23px,5.2vw,32px);font-weight:900;line-height:1.65;letter-spacing:.04em}
 .motto b{color:var(--gold2)}
+.motto .motto-punch{color:var(--gold2)}
+.charter-motto{margin:0 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--card2);padding:22px 20px;text-align:center;box-shadow:var(--shadow)}
+.charter-motto .cm-label{font-size:12px;letter-spacing:.34em;color:var(--gold);font-weight:900}
+.charter-motto .cm-text{font-family:"Noto Serif TC",serif;font-size:clamp(21px,4.6vw,27px);font-weight:900;line-height:1.8;letter-spacing:.03em;margin:10px auto 0;max-width:680px}
+.charter-motto .cm-text b{color:var(--gold2)}
 .hero-meta{margin-top:20px;line-height:2.05}
 .pill{font-size:14.5px;font-weight:500;color:var(--muted);white-space:nowrap}
 .pill+.pill::before{content:"·";margin:0 10px;color:var(--gold);font-weight:900}
@@ -203,7 +208,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
     </div>
     <div class="eyebrow">創立於 民國 115 年 · 高雄</div>
     <h1>有我在共修會<small>COUNT ON ME FELLOWSHIP</small></h1>
-    <p class="motto">入會結義，不在血緣，在 <b>互助</b>。<br>有福同享，有難同當；有事一呼，八方來援——<b>除了借錢，那個先寫借據。</b></p>
+    <p class="motto">入會結義，不在血緣，在 <b>共修</b>。<br>有福同享，有難同當；有事一呼，八方來援——<span class="motto-punch">除了借錢，那個先寫借據。</span></p>
     <div class="hero-meta">
       <span class="pill">創會會長 <strong>榮德</strong></span>
       <span class="pill">分會長 <strong>莊宜萱</strong></span>
@@ -262,7 +267,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
       </div>
     </div>
 
-    <div class="sec-head" style="margin-top:22px"><span class="no">證</span><h2 style="font-size:21px">會長證</h2><p>朱紅宣紙版 · 正式定版</p></div>
+    <div class="sec-head" style="margin-top:22px"><span class="no">證</span><h2 style="font-size:21px">幹部會證</h2><p>朱紅宣紙版 · 正式定版</p></div>
     <div class="idshow">
       <div class="idcard id-b">
         <div class="id-head"><span>有我在共修會</span><span>會長證</span></div>
@@ -290,6 +295,19 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
         <p class="id-warn">掃碼驗證，編號不符即無效</p>
         <div class="id-seal-row"><div class="id-seal">有我在<br>共修會印</div></div>
       </div>
+      <div class="idcard id-b">
+        <div class="id-head"><span>有我在共修會</span><span>軍師證</span></div>
+        <div class="id-main">
+          <div class="idphoto">芳</div>
+          <div><div class="id-name">李瑜芳</div><div class="id-role">軍師 · 智囊長</div></div>
+        </div>
+        <div class="id-foot">
+          <div class="id-rows">證號：<span class="id-no">YWZ-003</span><br>發證：民國 115 年 12 月 1 日<br>狀態：<b>現任有效</b></div>
+          <div class="id-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQAAAACNyy1yAAACvklEQVR4nO2cXW7jMAyEh4u8yzfI/Y+1N5BOMPtA/VBO0O6maFxpRwgS1dYHlwAxpkhJRrzUyq/XOECgQIEC9wettwNmhmJ+z/v9Shy2nI0CNwETvXnf7kRxhwQSmWEH7JiHLWejwF3AppZgBgA7gGIkzczd9TRsRRsFbgaaGQDXT++7on7fEwUKfA1kBnMNTb3fRfWbnihQ4N+1m/9E3bR2xRINQDnYBoRhC9kocA8Qba4EAEj86BOGMS9ko8A9wBtmUQXAlrNiMRbrd+dhC9kocA8QZNVMj0uZcRLSGrImekLA+9JVgW8HQbJ7KXMICXqqyj2Zw5/lqwIv81XP8Hch5XDO6LFReOWrAi8BW3q/veuLke0bsDuj9rbvxWwUuD4466dHpEFmh+p2RyWlqwIv9NXqqI9uieG61Y3r90I2CtwHZIbdCaCus2qKaketYflQu7PfXc5GgeuD7S3/8OrHeN2PCKFmrqSrAq+NVxkSqmS8gj7taiPlqwLfDp4lNE61hpZ6SyGyla8KfDfY6lYpTKAyEApYcW41kgPyVYHvBsN6gHKw9KkTLBHFUIy+8qoYEm2sCljIRoF7gCMNBfRYdIoBeu21VwQUAwi8MAYIidMprdoXWk8BrXxV4IU5qy6nc9oqLlvtzixfFXhhDBDn+DE3NRWzJr1dyEaBe4DnbNU5bTVHAqE0sJCNAvcAQwzQ9BPAOXOFUSzQegCBF4FP9ludSwDzZgHFAAKvBNMkqr6OZVzP9S9m1CODvv5EgQL/udU91wYgZQDsn1YFGLUAACkbYCkvZaPAPcF63toBtBNX6tlBnnr9bU1+r/9XBf5n4O3xkrVt12PzNWApG4BES5lfeqJAga+187kr3jGA5UCLBzwGYDncURUDCPwheYCRDeibrB9TAcoDCHw3aPx8zLOmM9gFChQo8Hn7AxNZtfDuZLPQAAAAAElFTkSuQmCC" alt="軍師證 YWZ-003 掃碼驗證 QR 碼"><span>掃碼驗證</span></div>
+        </div>
+        <p class="id-warn">掃碼驗證，編號不符即無效</p>
+        <div class="id-seal-row"><div class="id-seal">有我在<br>共修會印</div></div>
+      </div>
     </div>
 
     <div class="card" style="margin-top:16px">
@@ -297,11 +315,12 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
       <p>掃描證件上的 QR 碼會連到本區。比對<b style="color:var(--ink)">姓名、職位、證號</b>三項相符，且狀態為有效，才是真證；編號不符即無效。</p>
       <div class="vrow" id="verify-ywz-001"><b>YWZ-001</b><span>姓名 <b>榮德</b>　·　職位 <b>會長</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
       <div class="vrow" id="verify-ywz-002"><b>YWZ-002</b><span>姓名 <b>莊宜萱</b>　·　職位 <b>分會長</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
+      <div class="vrow" id="verify-ywz-003"><b>YWZ-003</b><span>姓名 <b>李瑜芳</b>　·　職位 <b>軍師</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
     </div>
 
     <div style="height:12px"></div>
     <div class="orglist">
-      <div class="orgrow"><div class="rank">軍師</div><div><b>軍師（智囊長）<span class="badge">虛位以待</span></b><span>出謀劃策、調解紛爭。吵架不找會長，先找軍師——軍師說誰錯，誰就請客。</span></div></div>
+      <div class="orgrow"><div class="rank">軍師</div><div><b>軍師（智囊長）<span class="badge">李瑜芳</span></b><span>由李瑜芳擔任。出謀劃策、調解紛爭。吵架不找會長，先找軍師——軍師說誰錯，誰就請客。</span></div></div>
       <div class="orgrow"><div class="rank">香主</div><div><b>香主（儀典長）<span class="badge">虛位以待</span></b><span>掌管入會宣誓、聚會儀節與茶陣暗號。新人入會過三關，皆由香主主持。</span></div></div>
       <div class="orgrow"><div class="rank">先鋒</div><div><b>先鋒官（活動長）<span class="badge">虛位以待</span></b><span>活動衝第一線：訂位、探路、試吃。先鋒踩過的雷，全會不必再踩。</span></div></div>
       <div class="orgrow"><div class="rank">草鞋</div><div><b>草鞋（聯絡長）<span class="badge">虛位以待</span></b><span>古稱草鞋，專司聯絡奔走。今職即：揪團、催人、找失蹤會員，訊息未讀者追到讀為止。</span></div></div>
@@ -323,15 +342,21 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
       <div class="vf-quick"><span>快速查詢：</span>
         <button class="vf-chip" type="button" data-q="YWZ-001">YWZ-001 榮德</button>
         <button class="vf-chip" type="button" data-q="YWZ-002">YWZ-002 莊宜萱</button>
+        <button class="vf-chip" type="button" data-q="YWZ-003">YWZ-003 李瑜芳</button>
       </div>
       <div class="vf-result" id="vfResult" role="status" aria-live="polite"></div>
-      <p class="vf-note">目前名冊登錄 <b>2</b> 人。查無此證號或姓名，即表示<b>未登錄、視同無效</b>；證件上的 QR 碼掃描後會連到上方驗證說明區，可再與本查詢結果互相核對。</p>
+      <p class="vf-note">目前名冊登錄 <b>3</b> 人。查無此證號或姓名，即表示<b>未登錄、視同無效</b>；證件上的 QR 碼掃描後會連到上方驗證說明區，可再與本查詢結果互相核對。</p>
     </div>
   </section>
 
   <!-- 規章 -->
   <section id="charter">
     <div class="sec-head"><span class="no">參</span><h2>組織規章</h2><p>全八章 · 點按展開</p></div>
+
+    <div class="charter-motto" aria-label="結義會訓">
+      <div class="cm-label">結 義 會 訓</div>
+      <p class="cm-text">入會結義，不在血緣，在 <b>共修</b>。<br>有福同享，有難同當；有事一呼，八方來援——<b>除了借錢，那個先寫借據。</b></p>
+    </div>
 
     <details open>
       <summary>第一章　總則 <i>＋</i></summary>
@@ -501,7 +526,8 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
   // member verification lookup
   var ROSTER=[
     {no:'YWZ-001',name:'榮德',role:'會長 · 創會會長',branch:'總會',issued:'民國 115 年 11 月 30 日',status:'有效（現任）'},
-    {no:'YWZ-002',name:'莊宜萱',role:'分會長',branch:'分會',issued:'民國 115 年 11 月 30 日',status:'有效（現任）'}
+    {no:'YWZ-002',name:'莊宜萱',role:'分會長',branch:'分會',issued:'民國 115 年 11 月 30 日',status:'有效（現任）'},
+    {no:'YWZ-003',name:'李瑜芳',role:'軍師 · 智囊長',branch:'總會',issued:'民國 115 年 12 月 1 日',status:'有效（現任）'}
   ];
   var vfForm=document.getElementById('vfForm'),
       vfInput=document.getElementById('vfInput'),
@@ -566,11 +592,12 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
       vfShow(chip.getAttribute('data-q'));
     });
   });
-  // QR 掃描連入（#verify-ywz-001 / #verify-ywz-002）時同步顯示查詢結果
+  // QR 掃描連入（#verify-ywz-001 / #verify-ywz-002 / #verify-ywz-003）時同步顯示查詢結果
   (function(){
     var h=(location.hash||'').toLowerCase();
     if(h==='#verify-ywz-001') vfShow('YWZ-001',true);
     else if(h==='#verify-ywz-002') vfShow('YWZ-002',true);
+    else if(h==='#verify-ywz-003') vfShow('YWZ-003',true);
   })();
   // member card
   document.getElementById('joinForm').addEventListener('submit',function(e){
