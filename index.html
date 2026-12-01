@@ -14,18 +14,26 @@
 button,[role="button"],select,summary,input{ min-height:44px }
 body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .35s,color .35s;line-height:1.75}
 :root{
-  --bg:#080808; --bg2:#111; --card:#161616; --card2:#1d1a14;
+  /* 正式背景定版：B 雲紋暗浮雕（深藍灰底＋低調雲紋） */
+  --bg:#0c1116; --bg2:#121a20; --card:#141d24; --card2:#1b2831;
   --ink:#f5ecd7; --muted:#ddd2b8; --line:rgba(201,162,39,.3);
   --accent:#c9a227; --accent2:#e6c65a; --gold:#c9a227; --gold2:#f0d98a;
-  --seal:#c9a227; --seal-ink:#0a0a0a; --hero-grad:linear-gradient(160deg,#050505,#171410 60%,#2a2110);
+  --seal:#c9a227; --seal-ink:#0a0a0a; --hero-grad:linear-gradient(160deg,#0a0f14,#16222b 55%,#233845);
+  --bg-pattern:radial-gradient(circle at 12% 22%,transparent 0 26px,rgba(180,210,225,.05) 26px 27.5px,transparent 27.5px 52px),radial-gradient(circle at 78% 68%,transparent 0 34px,rgba(180,210,225,.045) 34px 35.5px,transparent 35.5px 68px),radial-gradient(circle at 88% 12%,transparent 0 20px,rgba(180,210,225,.055) 20px 21.5px,transparent 21.5px 40px),radial-gradient(circle at 34% 86%,transparent 0 28px,rgba(180,210,225,.04) 28px 29.5px,transparent 29.5px 56px);
   --chip:#fff; --shadow:0 18px 40px rgba(0,0,0,.55); --paper:none;
 }
+body{background-image:var(--bg-pattern);background-attachment:fixed}
 a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 18px 56px}
 /* hero */
 .hero{margin:18px 0 16px;border:1px solid var(--line);border-radius:22px;background:var(--hero-grad);background-size:auto,18px 18px;box-shadow:var(--shadow);overflow:hidden;position:relative;padding:32px 22px 30px}
 .hero-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.emblem{width:74px;height:74px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:28px;color:var(--gold2);background:rgba(0,0,0,.14);flex:0 0 auto}
+.emblem{width:86px;height:86px;flex:0 0 auto}
+.emblem svg{width:100%;height:100%;display:block}
+.id-emblem{width:38px;height:38px;flex:0 0 auto}
+.id-emblem svg{width:100%;height:100%;display:block}
+.foot-emblem{width:58px;height:58px;margin:0 auto 8px}
+.foot-emblem svg{width:100%;height:100%;display:block}
 .seal{font-family:"Noto Serif TC",serif;background:var(--seal);color:var(--seal-ink);font-weight:900;padding:8px 10px;border-radius:6px;line-height:1.15;text-align:center;font-size:13px;letter-spacing:.12em;transform:rotate(3deg);box-shadow:0 6px 16px rgba(0,0,0,.2)}
 .eyebrow{letter-spacing:.28em;font-size:11px;color:var(--gold2);font-weight:900;margin:18px 0 6px}
 h1{font-family:"Noto Serif TC",serif;font-size:clamp(44px,11vw,76px);line-height:.95;margin:0;letter-spacing:.06em;font-weight:900}
@@ -51,8 +59,11 @@ h1 small{display:block;font-size:clamp(15px,3.6vw,20px);letter-spacing:.42em;mar
 .fee-strip .fee-desc{color:var(--muted);font-size:15px;font-weight:500;line-height:1.85;margin-top:6px;overflow-wrap:break-word}
 .fee-strip .fee-amount{flex:0 0 auto}
 .fee-strip .fee-amount{font-family:"Noto Serif TC",serif;font-weight:900;line-height:1;text-align:right}
-.fee-strip .fee-amount strong{font-size:42px;color:var(--gold2);letter-spacing:.02em}
-.fee-strip .fee-amount span{display:block;font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.14em;margin-top:4px}
+.fee-strip .fee-amount strong{font-size:clamp(58px,10vw,76px);color:var(--gold2);letter-spacing:.02em;text-shadow:0 2px 18px rgba(201,162,39,.28)}
+.fee-strip .fee-amount span{display:block;font-size:14px;color:var(--muted);font-weight:700;letter-spacing:.18em;margin-top:8px}
+.pill.assets{font-size:16px}
+.pill.assets strong{font-size:22px;color:var(--gold2);font-family:"Noto Serif TC",serif;letter-spacing:.04em;vertical-align:-2px}
+
 .vertical{position:absolute;right:14px;top:118px;writing-mode:vertical-rl;letter-spacing:.5em;font-family:"Noto Serif TC",serif;color:var(--gold);opacity:.55;font-size:13px;display:none}
 @media(min-width:760px){.vertical{display:block}.hero{padding:38px 36px 30px}}
 /* sections */
@@ -105,7 +116,7 @@ section{margin-top:38px}
 .idcard>*{position:relative;z-index:1}
 .idcard::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.09;background:repeating-radial-gradient(circle at 16% 26%,transparent 0 6px,currentColor 6px 6.7px,transparent 6.7px 13px),repeating-radial-gradient(circle at 88% 82%,transparent 0 8px,currentColor 8px 8.7px,transparent 8.7px 17px),repeating-linear-gradient(45deg,transparent 0 9px,currentColor 9px 9.5px,transparent 9.5px 19px)}
 .id-b::before{color:#a33327}
-.idcard::after{content:"修";position:absolute;z-index:0;right:0;top:44%;transform:translateY(-50%);font-family:"Noto Serif TC",serif;font-weight:900;font-size:168px;line-height:1;opacity:.06;pointer-events:none}
+.idcard::after{content:"";position:absolute;z-index:0;right:-6px;top:46%;transform:translateY(-50%);width:196px;height:196px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23a33327' stroke-width='6' stroke-linejoin='round'%3E%3Cpath d='M100 152 C80 120 80 84 100 50 C120 84 120 120 100 152 Z'/%3E%3Cpath d='M50 144 C54 112 72 92 94 84 C92 116 78 136 50 144 Z'/%3E%3Cpath d='M150 144 C146 112 128 92 106 84 C108 116 122 136 150 144 Z'/%3E%3Cpath d='M34 164 C66 178 134 178 166 164 C134 186 66 186 34 164 Z'/%3E%3C/g%3E%3Ctext x='100' y='130' text-anchor='middle' font-family='serif' font-weight='900' font-size='48' fill='%23a33327'%3E%E4%BF%AE%3C/text%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat;opacity:.07;pointer-events:none}
 /* QR 驗證區 */
 .id-foot{display:flex;gap:14px;align-items:flex-end;margin-top:14px}
 .id-foot .id-rows{margin-top:0;padding-right:0;flex:1;min-width:0}
@@ -203,7 +214,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
   <!-- HERO -->
   <header class="hero">
     <div class="hero-top">
-      <div class="emblem">修</div>
+      <div class="emblem" role="img" aria-label="有我在共修會盟徽：蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#c9a227" stroke-width="1.2" opacity=".7"/><g fill="none" stroke="#7fb996" stroke-width="4" stroke-linejoin="round"><path d="M100 138 C 84 116, 84 92, 100 68 C 116 92, 116 116, 100 138 Z" fill="rgba(127,185,150,.14)"/><path d="M62 132 C 62 108, 76 92, 92 84 C 92 108, 82 124, 62 132 Z" fill="rgba(127,185,150,.08)"/><path d="M138 132 C 138 108, 124 92, 108 84 C 108 108, 118 124, 138 132 Z" fill="rgba(127,185,150,.08)"/><path d="M44 148 C 66 158, 134 158, 156 148 C 134 168, 66 168, 44 148 Z" fill="rgba(201,162,39,.12)" stroke="#c9a227"/></g><text x="100" y="118" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f0d98a">修</text></svg></div>
       <div class="seal">有我在共修會<br>總會之印</div>
     </div>
     <div class="eyebrow">創立於 民國 115 年 · 高雄</div>
@@ -214,7 +225,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
       <span class="pill">分會長 <strong>莊宜萱</strong></span>
       <span class="pill">會訓 <strong>忠義 · 互助 · 守時</strong></span>
       <span class="pill">現行規章 <strong>第一版</strong></span>
-      <span class="pill">會費金額 <strong>NT$ 0</strong></span>
+      <span class="pill assets">組織總財產 <strong>NT$ 100</strong></span>
     </div>
     <div class="hero-actions">
       <a class="btn primary" href="#charter">📜 恭讀規章</a>
@@ -225,13 +236,13 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
     <div class="vertical">反清復明太沉重 &nbsp; 我們反拖延復熱血</div>
   </header>
 
-  <!-- 會費金額 -->
-  <div class="fee-strip" aria-label="現有組織會費金額">
+  <!-- 組織總財產 -->
+  <div class="fee-strip" aria-label="組織總財產">
     <div>
-      <div class="fee-label">現有組織會費金額</div>
+      <div class="fee-label">組織總財產</div>
       <div class="fee-desc">有我在，不是口號，是有人在你最難的時候，伸出一隻手。你的每一份捐獻，都是讓這隻手一直都在的理由。多少不重要，重要的是你沒有讓兄弟一個人扛。</div>
     </div>
-    <div class="fee-amount"><strong>NT$ 0</strong><span>每人 · 目前金額</span></div>
+    <div class="fee-amount"><strong>NT$ 100</strong><span>目前總財產</span></div>
   </div>
 
   <!-- 宗旨 -->
@@ -270,7 +281,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
     <div class="sec-head" style="margin-top:22px"><span class="no">證</span><h2 style="font-size:21px">幹部會證</h2><p>朱紅宣紙版 · 正式定版</p></div>
     <div class="idshow">
       <div class="idcard id-b">
-        <div class="id-head"><span>有我在共修會</span><span>會長證</span></div>
+        <div class="id-head"><span>有我在共修會</span><span class="id-emblem" role="img" aria-label="盟徽：蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="#a33327" stroke-width="6"/><g fill="none" stroke="#a33327" stroke-width="7" stroke-linejoin="round"><path d="M100 140 C 84 116 84 92 100 68 C 116 92 116 116 100 140 Z"/><path d="M60 134 C 62 108 76 92 92 84 C 92 110 82 126 60 134 Z"/><path d="M140 134 C 138 108 124 92 108 84 C 108 110 118 126 140 134 Z"/><path d="M42 150 C 66 160 134 160 158 150 C 134 170 66 170 42 150 Z"/></g><text x="100" y="120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="44" fill="#a33327">修</text></svg></span><span>會長證</span></div>
         <div class="id-main">
           <div class="idphoto">榮</div>
           <div><div class="id-name">榮德</div><div class="id-role">會長 · 創會會長</div></div>
@@ -283,7 +294,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
         <div class="id-seal-row"><div class="id-seal">有我在<br>共修會印</div></div>
       </div>
       <div class="idcard id-b">
-        <div class="id-head"><span>有我在共修會</span><span>分會長證</span></div>
+        <div class="id-head"><span>有我在共修會</span><span class="id-emblem" role="img" aria-label="盟徽：蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="#a33327" stroke-width="6"/><g fill="none" stroke="#a33327" stroke-width="7" stroke-linejoin="round"><path d="M100 140 C 84 116 84 92 100 68 C 116 92 116 116 100 140 Z"/><path d="M60 134 C 62 108 76 92 92 84 C 92 110 82 126 60 134 Z"/><path d="M140 134 C 138 108 124 92 108 84 C 108 110 118 126 140 134 Z"/><path d="M42 150 C 66 160 134 160 158 150 C 134 170 66 170 42 150 Z"/></g><text x="100" y="120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="44" fill="#a33327">修</text></svg></span><span>分會長證</span></div>
         <div class="id-main">
           <div class="idphoto">萱</div>
           <div><div class="id-name">莊宜萱</div><div class="id-role">分會長</div></div>
@@ -296,7 +307,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
         <div class="id-seal-row"><div class="id-seal">有我在<br>共修會印</div></div>
       </div>
       <div class="idcard id-b">
-        <div class="id-head"><span>有我在共修會</span><span>軍師證</span></div>
+        <div class="id-head"><span>有我在共修會</span><span class="id-emblem" role="img" aria-label="盟徽：蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="#a33327" stroke-width="6"/><g fill="none" stroke="#a33327" stroke-width="7" stroke-linejoin="round"><path d="M100 140 C 84 116 84 92 100 68 C 116 92 116 116 100 140 Z"/><path d="M60 134 C 62 108 76 92 92 84 C 92 110 82 126 60 134 Z"/><path d="M140 134 C 138 108 124 92 108 84 C 108 110 118 126 140 134 Z"/><path d="M42 150 C 66 160 134 160 158 150 C 134 170 66 170 42 150 Z"/></g><text x="100" y="120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="44" fill="#a33327">修</text></svg></span><span>軍師證</span></div>
         <div class="id-main">
           <div class="idphoto">芳</div>
           <div><div class="id-name">李瑜芳</div><div class="id-role">軍師 · 智囊長</div></div>
@@ -364,7 +375,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
         <p><span class="art-no">第一條</span><b>名稱</b>　本會定名為「有我在共修會」（以下簡稱本會），取「一人有難，眾人相助；眾人結盟，力量無限」之意。</p>
         <p><span class="art-no">第二條</span><b>宗旨</b>　本會以聯絡情誼、互助合作、守信重義為宗旨。口號曰：互助同心，有難同當。</p>
         <p><span class="art-no">第三條</span><b>會址</b>　總會設於高雄市；分會依會務需要設立之。無固定會館時，聚會地點以群組公告為準，遲到者依第七章辦理。</p>
-        <p><span class="art-no">第四條</span><b>會徽與會印</b>　會徽為圓形「修」字印，象徵共修互助、圓滿同心。會印由會長保管，蓋印文件始生效力——聊天截圖不算，蓋印才算。</p>
+        <p><span class="art-no">第四條</span><b>會徽與會印</b>　會徽為蓮花托「修」字：蓮瓣層層托起「修」字，象徵共修互助、清淨同心。會印由會長保管，蓋印文件始生效力——聊天截圖不算，蓋印才算。</p>
       </div>
     </details>
 
@@ -502,6 +513,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
   </section>
 
   <footer>
+    <div class="foot-emblem" role="img" aria-label="有我在共修會盟徽：蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#c9a227" stroke-width="1.2" opacity=".7"/><g fill="none" stroke="#7fb996" stroke-width="4" stroke-linejoin="round"><path d="M100 138 C 84 116, 84 92, 100 68 C 116 92, 116 116, 100 138 Z" fill="rgba(127,185,150,.14)"/><path d="M62 132 C 62 108, 76 92, 92 84 C 92 108, 82 124, 62 132 Z" fill="rgba(127,185,150,.08)"/><path d="M138 132 C 138 108, 124 92, 108 84 C 108 108, 118 124, 138 132 Z" fill="rgba(127,185,150,.08)"/><path d="M44 148 C 66 158, 134 158, 156 148 C 134 168, 66 168, 44 148 Z" fill="rgba(201,162,39,.12)" stroke="#c9a227"/></g><text x="100" y="118" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f0d98a">修</text></svg></div>
     有我在共修會 總會 謹訂<br>
     會長 榮德 · 分會長 莊宜萱<br>
     本規章經創會大會通過，自民國 115 年 11 月 30 日起施行
