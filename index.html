@@ -180,6 +180,16 @@ summary i{font-style:normal;color:var(--gold);font-size:22px;line-height:1}
 .rule .n{font-family:"Noto Serif TC",serif;font-size:22px;font-weight:900;color:var(--gold);line-height:1}
 .rule b{display:block;font-size:16.5px}
 .rule span{color:var(--muted);font-size:15px;font-weight:500}
+/* 最重要幫規 — 置頂金框強調 */
+.top-rule{border:2px solid var(--gold);border-radius:18px;background:linear-gradient(160deg,rgba(201,162,39,.16),rgba(201,162,39,.05) 55%,var(--card2));padding:20px 18px 18px;box-shadow:0 0 0 1px rgba(240,217,138,.25),var(--shadow);position:relative;overflow:hidden;margin-bottom:12px;text-align:center}
+.top-rule::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% -10%,rgba(240,217,138,.18),transparent 60%);pointer-events:none}
+.top-rule .tr-label{display:inline-block;background:var(--gold);color:var(--seal-ink);font-weight:900;font-size:13px;letter-spacing:.28em;padding:5px 14px 5px 17px;border-radius:999px;line-height:1.4}
+.top-rule .tr-main{font-family:"Noto Serif TC",serif;font-size:clamp(26px,6vw,36px);font-weight:900;line-height:1.4;letter-spacing:.05em;margin:12px 0 6px;color:var(--ink)}
+.top-rule .tr-main b{color:var(--gold2)}
+.top-rule .tr-sub{color:var(--muted);font-size:15.5px;font-weight:500;line-height:1.8;margin:0 auto;max-width:620px}
+.top-rule .tr-sub b{color:var(--ink)}
+.hero-toprule{margin:14px 0 0;display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:700;color:var(--gold2);letter-spacing:.06em;background:rgba(201,162,39,.1);line-height:1.6}
+.hero-toprule b{color:var(--ink)}
 /* oath */
 .oath{background:var(--card2);border:1px solid var(--gold);border-radius:18px;padding:22px 18px;text-align:center;position:relative;overflow:hidden}
 .oath p{font-family:"Noto Serif TC",serif;font-size:17px;line-height:2;max-width:640px;margin:10px auto}
@@ -220,6 +230,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
     <div class="eyebrow">創立於 民國 115 年 · 高雄</div>
     <h1>有我在共修會<small>COUNT ON ME FELLOWSHIP</small></h1>
     <p class="motto">入會結義，不在血緣，在 <b>共修</b>。<br>有福同享，有難同當；有事一呼，八方來援——<span class="motto-punch">除了借錢，那個先寫借據。</span></p>
+    <div><span class="hero-toprule">⚑ 最重要幫規：<b>與會長共修需提早預約</b>，未預約者恕不接待</span></div>
     <div class="hero-meta">
       <span class="pill">創會會長 <strong>榮德</strong></span>
       <span class="pill">分會長 <strong>莊宜萱</strong></span>
@@ -446,6 +457,11 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
   <!-- 十大會規 -->
   <section>
     <div class="sec-head"><span class="no">肆</span><h2>十大會規</h2><p>貼在心裡，比貼牆上有效</p></div>
+    <div class="top-rule" role="note" aria-label="最重要幫規">
+      <span class="tr-label">最 重 要 幫 規</span>
+      <div class="tr-main">與會長共修<b>需提早預約</b></div>
+      <p class="tr-sub">此為全會第一幫規，位階高於十大會規。會長行程滿檔、共修一位難求，<b>未預約者恕不接待</b>；欲共修者請提前向<b>分會長莊宜萱</b>登記時段，經會長確認後始得入席——臨時敲門者，先在門外喝茶等候。</p>
+    </div>
     <div class="rules">
       <div class="rule"><div class="n">一</div><div><b>敬會長，尊分會長</b><span>有事好商量，當面講開，不在背後放話。</span></div></div>
       <div class="rule"><div class="n">二</div><div><b>守時守信</b><span>約好的時間就是軍令，遲到先自罰一杯。</span></div></div>
@@ -478,6 +494,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
       <div class="card"><h3>🍵 單鞭陣</h3><p>茶壺置中、杯列一線：表示「有事直說」。會長擺此陣，眾人自動安靜三秒。</p></div>
       <div class="card"><h3>🫖 雙龍陣</h3><p>兩杯對列：表示「歡迎新朋友」。新人入席，分會長親自斟茶一杯，即為見面禮。</p></div>
       <div class="card"><h3>🤫 本會切口</h3><p>問：「今日風向如何？」答：「互助，風就順。」對得上，是自己人；對不上，先請他吃飯再說。</p></div>
+      <div class="card"><h3>🤫 本會切口・運勢</h3><p>問：『今日運勢如何？』答：『共修，命就順。』對得上，是自己人；對不上，先請他吃飯再說。</p></div>
     </div>
   </section>
 
