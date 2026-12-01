@@ -116,7 +116,7 @@ section{margin-top:46px}
 .idcard>*{position:relative;z-index:1}
 .idcard::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.09;background:repeating-radial-gradient(circle at 16% 26%,transparent 0 6px,currentColor 6px 6.7px,transparent 6.7px 13px),repeating-radial-gradient(circle at 88% 82%,transparent 0 8px,currentColor 8px 8.7px,transparent 8.7px 17px),repeating-linear-gradient(45deg,transparent 0 9px,currentColor 9px 9.5px,transparent 9.5px 19px)}
 .id-b::before{color:#a33327}
-.idcard::after{content:"";position:absolute;z-index:0;right:-6px;top:46%;transform:translateY(-50%);width:196px;height:196px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23a33327' stroke-width='6' stroke-linejoin='round'%3E%3Cpath d='M100 152 C80 120 80 84 100 50 C120 84 120 120 100 152 Z'/%3E%3Cpath d='M50 144 C54 112 72 92 94 84 C92 116 78 136 50 144 Z'/%3E%3Cpath d='M150 144 C146 112 128 92 106 84 C108 116 122 136 150 144 Z'/%3E%3Cpath d='M34 164 C66 178 134 178 166 164 C134 186 66 186 34 164 Z'/%3E%3C/g%3E%3Ctext x='100' y='130' text-anchor='middle' font-family='serif' font-weight='900' font-size='48' fill='%23a33327'%3E%E4%BF%AE%3C/text%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat;opacity:.07;pointer-events:none}
+.idcard::after{content:"";position:absolute;z-index:0;right:-6px;top:46%;transform:translateY(-50%);width:196px;height:196px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23a33327' stroke-width='6.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z'/%3E%3Cpath d='M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z'/%3E%3Cpath d='M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z'/%3E%3Cpath d='M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z'/%3E%3Cpath d='M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z'/%3E%3Cpath d='M50 106 C 71 119, 129 119, 150 106'/%3E%3Cpath d='M64 116 C 81 125, 119 125, 136 116'/%3E%3C/g%3E%3Ctext x='100' y='168' text-anchor='middle' font-family='serif' font-weight='900' font-size='46' fill='%23a33327'%3E%E4%BF%AE%3C/text%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat;opacity:.07;pointer-events:none}
 /* QR 驗證區 */
 .id-foot{display:flex;gap:14px;align-items:flex-end;margin-top:14px}
 .id-foot .id-rows{margin-top:0;padding-right:0;flex:1;min-width:0}
@@ -214,31 +214,80 @@ label{font-size:14px;font-weight:700;color:var(--muted)}
 .mc-shot b{color:var(--gold2)}
 footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13.5px;font-weight:500;text-align:center;line-height:1.9}
 .notice{font-size:13.5px;font-weight:500;color:var(--muted);text-align:center;margin-top:8px}
-/* 盟徽重做三選一（暫行展示，選定後才換上全站） */
-.pick-grid{display:grid;gap:14px}
-@media(min-width:860px){.pick-grid{grid-template-columns:1fr 1fr 1fr}}
-.pick-card{padding:22px 8px 18px;text-align:center;border-top:1px solid var(--line)}
-.pick-tag{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--seal-ink);font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px;line-height:1}
-.pick-name{font-family:"Noto Serif TC",serif;font-size:21px;font-weight:900;letter-spacing:.05em;margin:8px 0 2px}
-.pick-desc{color:var(--muted);font-size:14.5px;font-weight:500;line-height:1.7;margin:0 auto;max-width:250px}
-.pick-stage{display:flex;align-items:flex-end;justify-content:center;gap:30px;margin:16px 0 4px}
-.pick-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:7px}
-.pick-fig figcaption{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.14em}
-.pick-big{width:164px;height:164px}
-.pick-small{width:48px;height:48px}
-.pick-big svg,.pick-small svg{width:100%;height:100%;display:block}
-.pick-note{margin:12px 0 0;text-align:center;color:var(--muted);font-size:14.5px;font-weight:500}
-.pick-note b{color:var(--gold2)}
+/* 入門視窗 */
+body.gate-lock{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:200;background:var(--bg);background-image:var(--bg-pattern);display:flex;align-items:center;justify-content:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom));overflow-y:auto;transition:opacity .6s ease}
+.gate.leave{opacity:0;pointer-events:none}
+.gate-inner{text-align:center;max-width:560px;width:100%;margin:auto}
+.gate-emblem{width:118px;height:118px;margin:0 auto 14px}
+.gate-emblem svg{width:100%;height:100%;display:block}
+.gate-org{font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px;letter-spacing:.34em;color:var(--ink);text-indent:.34em}
+.gate-sub{margin:16px 0 0;color:var(--muted);font-size:15.5px;font-weight:500;letter-spacing:.14em}
+.gate-q{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(30px,7.6vw,44px);line-height:1.45;letter-spacing:.04em;margin:10px 0 0;color:var(--ink)}
+.gate-q b{color:var(--gold2)}
+.gate-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.gate-btn{flex:1 1 200px;max-width:250px;min-height:64px;border-radius:999px;font-size:20px;font-weight:900;letter-spacing:.12em;cursor:pointer;font-family:"Noto Sans TC",sans-serif;border:1.5px solid var(--gold);background:transparent;color:var(--gold2);padding:14px 20px}
+.gate-btn.primary{background:var(--gold);color:var(--seal-ink);border-color:transparent}
+.gate-btn:active{transform:scale(.98)}
+.gate-reply{display:none;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(24px,6vw,32px);line-height:1.6;color:var(--gold2);margin:34px 0 0;letter-spacing:.04em}
+.gate-reply.show{display:block}
+.gate-note{margin:20px 0 0;color:var(--muted);font-size:14px;font-weight:500;letter-spacing:.08em}
+@media(max-width:560px){.gate-btns{flex-direction:column;align-items:stretch}.gate-btn{max-width:none;width:100%}}
+@media(prefers-reduced-motion:reduce){.gate{transition:none}}
 </style>
 </head>
 <body>
+
+  <!-- 入門視窗：同一瀏覽階段只出現一次 -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="入門之問">
+    <div class="gate-inner">
+      <div class="gate-emblem" role="img" aria-label="有我在共修會盟徽：金線蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="4"/><circle cx="100" cy="100" r="87" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".65"/><g fill="none" stroke="#e6c65a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"><path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/><path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/><path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/><path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/><path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/><path d="M50 106 C 71 119, 129 119, 150 106"/><path d="M64 116 C 81 125, 119 125, 136 116"/></g><text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f0d98a">修</text></svg></div>
+      <div class="gate-org">有我在共修會</div>
+      <p class="gate-sub">入門之前，先問一句——</p>
+      <h2 class="gate-q" id="gateQ">你要<b>贊助金錢</b>，<br>或是<b>共修百日</b>？</h2>
+      <div class="gate-btns" id="gateBtns">
+        <button class="gate-btn primary" type="button" data-gate="money">贊助金錢</button>
+        <button class="gate-btn" type="button" data-gate="days">共修百日</button>
+      </div>
+      <p class="gate-reply" id="gateReply" role="status" aria-live="polite"></p>
+      <p class="gate-note" id="gateNote">二選其一，皆可入門；選了，就是自己人。</p>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var gate=document.getElementById('gate');
+    var KEY='ywz-gate-entered', entered=false;
+    try{ entered=sessionStorage.getItem(KEY)==='1'; }catch(e){}
+    if(entered){ gate.parentNode.removeChild(gate); return; }
+    document.body.classList.add('gate-lock');
+    var reply=document.getElementById('gateReply'),
+        btns=document.getElementById('gateBtns'),
+        q=document.getElementById('gateQ'),
+        note=document.getElementById('gateNote');
+    btns.addEventListener('click',function(ev){
+      var t=ev.target, b=(t&&t.closest)?t.closest('[data-gate]'):null;
+      if(!b) return;
+      var msg=b.getAttribute('data-gate')==='money'
+        ? '財庫長已記下，功德無量，請進'
+        : '百日之約立下，明日開始算起，請進';
+      try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+      btns.style.display='none'; q.style.display='none'; note.style.display='none';
+      reply.textContent=msg; reply.classList.add('show');
+      setTimeout(function(){
+        gate.classList.add('leave');
+        document.body.classList.remove('gate-lock');
+        setTimeout(function(){ if(gate.parentNode) gate.parentNode.removeChild(gate); },700);
+      },1100);
+    });
+  })();
+  </script>
 
 <div class="wrap">
 
   <!-- HERO -->
   <header class="hero">
     <div class="hero-top">
-      <div class="emblem" role="img" aria-label="有我在共修會盟徽：蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#c9a227" stroke-width="1.2" opacity=".7"/><g fill="none" stroke="#7fb996" stroke-width="4" stroke-linejoin="round"><path d="M100 138 C 84 116, 84 92, 100 68 C 116 92, 116 116, 100 138 Z" fill="rgba(127,185,150,.14)"/><path d="M62 132 C 62 108, 76 92, 92 84 C 92 108, 82 124, 62 132 Z" fill="rgba(127,185,150,.08)"/><path d="M138 132 C 138 108, 124 92, 108 84 C 108 108, 118 124, 138 132 Z" fill="rgba(127,185,150,.08)"/><path d="M44 148 C 66 158, 134 158, 156 148 C 134 168, 66 168, 44 148 Z" fill="rgba(201,162,39,.12)" stroke="#c9a227"/></g><text x="100" y="118" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f0d98a">修</text></svg></div>
+      <div class="emblem" role="img" aria-label="有我在共修會盟徽：金線蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="4"/><circle cx="100" cy="100" r="87" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".65"/><g fill="none" stroke="#e6c65a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"><path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/><path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/><path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/><path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/><path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/><path d="M50 106 C 71 119, 129 119, 150 106"/><path d="M64 116 C 81 125, 119 125, 136 116"/></g><text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f0d98a">修</text></svg></div>
       <div class="seal">有我在共修會<br>總會之印</div>
     </div>
     <div class="eyebrow">創立於 民國 115 年 · 高雄</div>
@@ -270,86 +319,6 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
     <div class="fee-amount"><strong>NT$ 100</strong><span>目前總財產</span></div>
   </div>
 
-  <!-- 盟徽重做三選一 -->
-  <section aria-label="盟徽重做三選一">
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <defs>
-        <symbol id="pickA" viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="4"/>
-          <circle cx="100" cy="100" r="87" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".65"/>
-          <g stroke="#0e1a15" stroke-width="3.5" stroke-linejoin="round">
-            <path d="M100 96 C 76 95, 48 84, 34 62 C 60 61, 84 75, 100 96 Z" fill="#c9a227"/>
-            <path d="M100 96 C 124 95, 152 84, 166 62 C 140 61, 116 75, 100 96 Z" fill="#c9a227"/>
-            <path d="M100 96 C 79 86, 61 60, 59 30 C 84 41, 97 67, 100 96 Z" fill="#e6c65a"/>
-            <path d="M100 96 C 121 86, 139 60, 141 30 C 116 41, 103 67, 100 96 Z" fill="#e6c65a"/>
-            <path d="M100 96 C 85 70, 85 42, 100 16 C 115 42, 115 70, 100 96 Z" fill="#f0d98a"/>
-          </g>
-          <path d="M52 104 C 72 116, 128 116, 148 104" fill="none" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/>
-          <path d="M66 114 C 82 122, 118 122, 134 114" fill="none" stroke="#c9a227" stroke-width="4" stroke-linecap="round"/>
-          <text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f5ecd7">修</text>
-        </symbol>
-        <symbol id="pickB" viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="4"/>
-          <circle cx="100" cy="100" r="87" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".65"/>
-          <g fill="none" stroke="#e6c65a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/>
-            <path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/>
-            <path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/>
-            <path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/>
-            <path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/>
-            <path d="M50 106 C 71 119, 129 119, 150 106"/>
-            <path d="M64 116 C 81 125, 119 125, 136 116"/>
-          </g>
-          <text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f0d98a">修</text>
-        </symbol>
-        <symbol id="pickC" viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="4"/>
-          <circle cx="100" cy="100" r="87" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".65"/>
-          <g stroke="#0e1a15" stroke-width="3.5" stroke-linejoin="round">
-            <path d="M95 100 C 75 97, 56 84, 49 60 C 73 63, 89 79, 95 100 Z" fill="#c9a227"/>
-            <path d="M105 100 C 125 97, 144 84, 151 60 C 127 63, 111 79, 105 100 Z" fill="#c9a227"/>
-            <path d="M100 102 C 83 76, 83 46, 100 20 C 117 46, 117 76, 100 102 Z" fill="#f0d98a"/>
-          </g>
-          <path d="M100 36 C 93 56, 93 78, 100 94" fill="none" stroke="#0e1a15" stroke-width="3" opacity=".5" stroke-linecap="round"/>
-          <path d="M100 36 C 107 56, 107 78, 100 94" fill="none" stroke="#0e1a15" stroke-width="3" opacity=".5" stroke-linecap="round"/>
-          <path d="M52 106 C 72 118, 128 118, 148 106" fill="none" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/>
-          <path d="M66 116 C 82 124, 118 124, 134 116" fill="none" stroke="#c9a227" stroke-width="4" stroke-linecap="round"/>
-          <text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f5ecd7">修</text>
-        </symbol>
-      </defs>
-    </svg>
-    <div class="sec-head"><span class="no">徽</span><h2>盟徽重做 · 三選一</h2><p>蓮花托修字，三種畫法</p></div>
-    <div class="pick-grid">
-      <div class="pick-card">
-        <span class="pick-tag">A</span>
-        <div class="pick-name">經典蓮座</div>
-        <p class="pick-desc">五瓣對稱展開，實心金瓣、瓣形分明，蓮座穩穩托起「修」字。</p>
-        <div class="pick-stage">
-          <figure class="pick-fig"><div class="pick-big"><svg viewBox="0 0 200 200" role="img" aria-label="A 經典蓮座盟徽放大圖"><use href="#pickA"/></svg></div><figcaption>放大</figcaption></figure>
-          <figure class="pick-fig"><div class="pick-small"><svg viewBox="0 0 200 200" role="img" aria-label="A 經典蓮座盟徽 48px 小圖"><use href="#pickA"/></svg></div><figcaption>48px 實寸</figcaption></figure>
-        </div>
-      </div>
-      <div class="pick-card">
-        <span class="pick-tag">B</span>
-        <div class="pick-name">金線蓮花</div>
-        <p class="pick-desc">金色粗線勾勒五瓣，不填色、不重疊，線條乾淨俐落。</p>
-        <div class="pick-stage">
-          <figure class="pick-fig"><div class="pick-big"><svg viewBox="0 0 200 200" role="img" aria-label="B 金線蓮花盟徽放大圖"><use href="#pickB"/></svg></div><figcaption>放大</figcaption></figure>
-          <figure class="pick-fig"><div class="pick-small"><svg viewBox="0 0 200 200" role="img" aria-label="B 金線蓮花盟徽 48px 小圖"><use href="#pickB"/></svg></div><figcaption>48px 實寸</figcaption></figure>
-        </div>
-      </div>
-      <div class="pick-card">
-        <span class="pick-tag">C</span>
-        <div class="pick-name">蓮苞初綻</div>
-        <p class="pick-desc">中央蓮苞挺立，兩側花瓣初開，含苞待放、生生不息。</p>
-        <div class="pick-stage">
-          <figure class="pick-fig"><div class="pick-big"><svg viewBox="0 0 200 200" role="img" aria-label="C 蓮苞初綻盟徽放大圖"><use href="#pickC"/></svg></div><figcaption>放大</figcaption></figure>
-          <figure class="pick-fig"><div class="pick-small"><svg viewBox="0 0 200 200" role="img" aria-label="C 蓮苞初綻盟徽 48px 小圖"><use href="#pickC"/></svg></div><figcaption>48px 實寸</figcaption></figure>
-        </div>
-      </div>
-    </div>
-    <p class="pick-note">三款皆為候選展示，<b>現有盟徽尚未更換</b>；會長回覆 <b>A、B 或 C</b> 選定後，再統一換上全站。</p>
-  </section>
 
   <!-- 宗旨 -->
   <section>
@@ -387,7 +356,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
     <div class="sec-head" style="margin-top:22px"><span class="no">證</span><h2 style="font-size:21px">幹部會證</h2><p>朱紅宣紙版 · 正式定版</p></div>
     <div class="idshow">
       <div class="idcard id-b">
-        <div class="id-head"><span>有我在共修會</span><span class="id-emblem" role="img" aria-label="盟徽：蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="#a33327" stroke-width="6"/><g fill="none" stroke="#a33327" stroke-width="7" stroke-linejoin="round"><path d="M100 140 C 84 116 84 92 100 68 C 116 92 116 116 100 140 Z"/><path d="M60 134 C 62 108 76 92 92 84 C 92 110 82 126 60 134 Z"/><path d="M140 134 C 138 108 124 92 108 84 C 108 110 118 126 140 134 Z"/><path d="M42 150 C 66 160 134 160 158 150 C 134 170 66 170 42 150 Z"/></g><text x="100" y="120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="44" fill="#a33327">修</text></svg></span><span>會長證</span></div>
+        <div class="id-head"><span>有我在共修會</span><span class="id-emblem" role="img" aria-label="盟徽：金線蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="#a33327" stroke-width="6"/><g fill="none" stroke="#a33327" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/><path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/><path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/><path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/><path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/><path d="M50 106 C 71 119, 129 119, 150 106"/><path d="M64 116 C 81 125, 119 125, 136 116"/></g><text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#a33327">修</text></svg></span><span>會長證</span></div>
         <div class="id-main">
           <div class="idphoto">榮</div>
           <div><div class="id-name">榮德</div><div class="id-role">會長 · 創會會長</div></div>
@@ -400,7 +369,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
         <div class="id-seal-row"><div class="id-seal">有我在<br>共修會印</div></div>
       </div>
       <div class="idcard id-b">
-        <div class="id-head"><span>有我在共修會</span><span class="id-emblem" role="img" aria-label="盟徽：蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="#a33327" stroke-width="6"/><g fill="none" stroke="#a33327" stroke-width="7" stroke-linejoin="round"><path d="M100 140 C 84 116 84 92 100 68 C 116 92 116 116 100 140 Z"/><path d="M60 134 C 62 108 76 92 92 84 C 92 110 82 126 60 134 Z"/><path d="M140 134 C 138 108 124 92 108 84 C 108 110 118 126 140 134 Z"/><path d="M42 150 C 66 160 134 160 158 150 C 134 170 66 170 42 150 Z"/></g><text x="100" y="120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="44" fill="#a33327">修</text></svg></span><span>分會長證</span></div>
+        <div class="id-head"><span>有我在共修會</span><span class="id-emblem" role="img" aria-label="盟徽：金線蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="#a33327" stroke-width="6"/><g fill="none" stroke="#a33327" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/><path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/><path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/><path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/><path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/><path d="M50 106 C 71 119, 129 119, 150 106"/><path d="M64 116 C 81 125, 119 125, 136 116"/></g><text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#a33327">修</text></svg></span><span>分會長證</span></div>
         <div class="id-main">
           <div class="idphoto">萱</div>
           <div><div class="id-name">莊宜萱</div><div class="id-role">分會長</div></div>
@@ -413,7 +382,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
         <div class="id-seal-row"><div class="id-seal">有我在<br>共修會印</div></div>
       </div>
       <div class="idcard id-b">
-        <div class="id-head"><span>有我在共修會</span><span class="id-emblem" role="img" aria-label="盟徽：蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="#a33327" stroke-width="6"/><g fill="none" stroke="#a33327" stroke-width="7" stroke-linejoin="round"><path d="M100 140 C 84 116 84 92 100 68 C 116 92 116 116 100 140 Z"/><path d="M60 134 C 62 108 76 92 92 84 C 92 110 82 126 60 134 Z"/><path d="M140 134 C 138 108 124 92 108 84 C 108 110 118 126 140 134 Z"/><path d="M42 150 C 66 160 134 160 158 150 C 134 170 66 170 42 150 Z"/></g><text x="100" y="120" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="44" fill="#a33327">修</text></svg></span><span>軍師證</span></div>
+        <div class="id-head"><span>有我在共修會</span><span class="id-emblem" role="img" aria-label="盟徽：金線蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="#a33327" stroke-width="6"/><g fill="none" stroke="#a33327" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/><path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/><path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/><path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/><path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/><path d="M50 106 C 71 119, 129 119, 150 106"/><path d="M64 116 C 81 125, 119 125, 136 116"/></g><text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#a33327">修</text></svg></span><span>軍師證</span></div>
         <div class="id-main">
           <div class="idphoto">芳</div>
           <div><div class="id-name">李瑜芳</div><div class="id-role">軍師 · 智囊長</div></div>
@@ -481,7 +450,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
         <p><span class="art-no">第一條</span><b>名稱</b>　本會定名為「有我在共修會」（以下簡稱本會），取「一人有難，眾人相助；眾人結盟，力量無限」之意。</p>
         <p><span class="art-no">第二條</span><b>宗旨</b>　本會以聯絡情誼、互助合作、守信重義為宗旨。口號曰：互助同心，有難同當。</p>
         <p><span class="art-no">第三條</span><b>會址</b>　總會設於高雄市；分會依會務需要設立之。無固定會館時，聚會地點以群組公告為準，遲到者依第七章辦理。</p>
-        <p><span class="art-no">第四條</span><b>會徽與會印</b>　會徽為蓮花托「修」字：蓮瓣層層托起「修」字，象徵共修互助、清淨同心。會印由會長保管，蓋印文件始生效力——聊天截圖不算，蓋印才算。</p>
+        <p><span class="art-no">第四條</span><b>會徽與會印</b>　會徽為金線蓮花托「修」字：金線勾勒五瓣蓮花，線條分明，托起「修」字，象徵共修互助、清淨同心。會印由會長保管，蓋印文件始生效力——聊天截圖不算，蓋印才算。</p>
       </div>
     </details>
 
@@ -625,7 +594,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
   </section>
 
   <footer>
-    <div class="foot-emblem" role="img" aria-label="有我在共修會盟徽：蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#c9a227" stroke-width="1.2" opacity=".7"/><g fill="none" stroke="#7fb996" stroke-width="4" stroke-linejoin="round"><path d="M100 138 C 84 116, 84 92, 100 68 C 116 92, 116 116, 100 138 Z" fill="rgba(127,185,150,.14)"/><path d="M62 132 C 62 108, 76 92, 92 84 C 92 108, 82 124, 62 132 Z" fill="rgba(127,185,150,.08)"/><path d="M138 132 C 138 108, 124 92, 108 84 C 108 108, 118 124, 138 132 Z" fill="rgba(127,185,150,.08)"/><path d="M44 148 C 66 158, 134 158, 156 148 C 134 168, 66 168, 44 148 Z" fill="rgba(201,162,39,.12)" stroke="#c9a227"/></g><text x="100" y="118" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f0d98a">修</text></svg></div>
+    <div class="foot-emblem" role="img" aria-label="有我在共修會盟徽：金線蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="4"/><circle cx="100" cy="100" r="87" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".65"/><g fill="none" stroke="#e6c65a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"><path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/><path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/><path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/><path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/><path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/><path d="M50 106 C 71 119, 129 119, 150 106"/><path d="M64 116 C 81 125, 119 125, 136 116"/></g><text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f0d98a">修</text></svg></div>
     有我在共修會 總會 謹訂<br>
     會長 榮德 · 分會長 莊宜萱<br>
     本規章經創會大會通過，自民國 115 年 11 月 30 日起施行
