@@ -214,6 +214,35 @@ label{font-size:14px;font-weight:700;color:var(--muted)}
 .mc-shot b{color:var(--gold2)}
 footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13.5px;font-weight:500;text-align:center;line-height:1.9}
 .notice{font-size:13.5px;font-weight:500;color:var(--muted);text-align:center;margin-top:8px}
+/* 留言板 — 開放排版、細線分隔，不用框 */
+.board-intro{margin:0 0 20px;color:var(--muted);font-size:16px;font-weight:500}
+.board-form{display:grid;gap:14px;max-width:720px}
+.board-form label{display:block;margin-bottom:2px}
+.board-form input,.board-form textarea{width:100%;border:none;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);padding:9px 2px 11px;font-size:16.5px;font-family:inherit;line-height:1.7;resize:vertical}
+.board-form textarea{min-height:76px}
+.board-form input::placeholder,.board-form textarea::placeholder{color:color-mix(in srgb,var(--muted) 62%,transparent)}
+.board-form input:focus,.board-form textarea:focus{outline:none;border-bottom-color:var(--gold)}
+.board-form-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.board-hint{color:var(--muted);font-size:13px;font-weight:500}
+.board-form .btn.primary{padding:11px 26px}
+.board-form .btn[disabled]{opacity:.55;cursor:wait}
+.board-form-status{margin:0;font-size:14.5px;font-weight:700;color:#f0a196;display:none}
+.board-form-status.show{display:block}
+.board-status{margin:30px 0 0;color:var(--muted);font-size:15px;font-weight:500}
+.board-status .board-retry{border:none;background:none;color:var(--gold2);font:inherit;font-weight:900;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 2px;min-height:44px}
+.board-list{margin-top:34px;max-width:760px}
+.msg{padding:18px 2px 16px;border-bottom:1px solid var(--line)}
+.msg:first-child{border-top:1px solid var(--line)}
+.msg-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.msg-name{font-family:"Noto Serif TC",serif;font-size:17.5px;font-weight:900;letter-spacing:.06em;color:var(--gold2)}
+.msg-time{color:var(--muted);font-size:12.5px;font-weight:500;letter-spacing:.06em}
+.msg-text{margin:5px 0 0;font-size:16.5px;line-height:1.85;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+/* 規章摺疊 — 預設收合，點標題展開 */
+.fold>summary{font-size:20px;padding:20px 2px}
+.fold>summary small{font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.1em;margin-left:10px;white-space:nowrap}
+.fold-body{padding:2px 0 10px}
+.fold-body .charter-motto{margin-bottom:6px}
+summary:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 /* 入門視窗 */
 body.gate-lock{overflow:hidden}
 .gate{position:fixed;inset:0;z-index:200;background:var(--bg);background-image:var(--bg-pattern);display:flex;align-items:center;justify-content:center;padding:20px 20px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;transition:opacity .6s ease}
@@ -301,7 +330,7 @@ body.gate-lock{overflow:hidden}
       <span class="pill assets">組織總財產 <strong>NT$ 100</strong></span>
     </div>
     <div class="hero-actions">
-      <a class="btn primary" href="#charter">恭讀規章</a>
+      <a class="btn primary" href="#board">留句話</a>
       <a class="btn link" href="#org">組織架構</a>
       <a class="btn link" href="#verify">驗證查詢</a>
       <a class="btn link" href="#join">申請入會</a>
@@ -433,16 +462,62 @@ body.gate-lock{overflow:hidden}
     </div>
   </section>
 
+  <!-- 留言板 -->
+  <section id="board">
+    <div class="sec-head"><span class="no">參</span><h2>留言板</h2></div>
+    <p class="board-intro">來都來了，留一句話再走。</p>
+    <form class="board-form" id="boardForm">
+      <div><label for="boardName">姓名</label><input id="boardName" type="text" maxlength="20" required placeholder="你的名字" autocomplete="name"></div>
+      <div><label for="boardText">留言</label><textarea id="boardText" maxlength="300" required placeholder="想說的話……"></textarea></div>
+      <div class="board-form-row">
+        <span class="board-hint">姓名 20 字內 · 留言 300 字內</span>
+        <button class="btn primary" type="submit" id="boardSubmit">送出留言</button>
+      </div>
+      <p class="board-form-status" id="boardFormStatus" role="status" aria-live="polite"></p>
+    </form>
+    <p class="board-status" id="boardStatus" role="status" aria-live="polite">留言載入中……</p>
+    <div class="board-list" id="boardList"></div>
+  </section>
+
+  <!-- 誓詞 -->
+  <section>
+    <div class="sec-head"><span class="no">肆</span><h2>入會誓詞</h2></div>
+    <div class="oath" id="oathBox">
+      <p>「我自願加入有我在共修會，<br>遵守會規，敬重會長與分會長，<br>對會員以誠相待，有福同享，有難同當。<br>若違此誓——自罰三杯，請全會吃飯，<br>絕無怨言。」</p>
+      <button class="btn primary" type="button" id="oathBtn">我已朗讀，當眾宣誓</button>
+      <div class="stamp">宣誓<br>生效</div>
+    </div>
+  </section>
+
+  <!-- 茶陣暗號 -->
+  <section>
+    <div class="sec-head"><span class="no">伍</span><h2>茶陣與切口</h2></div>
+    <div class="grid cols3">
+      <div class="card"><h3>單鞭陣</h3><p>茶壺置中、杯列一線：「有事直說」。</p></div>
+      <div class="card"><h3>雙龍陣</h3><p>兩杯對列：「歡迎新朋友」。分會長親斟一杯。</p></div>
+      <div class="card"><h3>本會切口・運勢</h3><p>問：『今日運勢如何？』答：『共修，命就順。』對得上，是自己人；對不上，先請他吃飯再說。</p></div>
+      <div class="card"><h3>本會切口・風向</h3><p>問：『今日風向如何？』答：『互助，風就順。』對得上，是自己人；對不上，先請他吃飯再說。</p></div>
+    </div>
+  </section>
+
   <!-- 規章 -->
   <section id="charter">
-    <div class="sec-head"><span class="no">參</span><h2>組織規章</h2><p>全八章 · 點按展開</p></div>
+    <div class="sec-head"><span class="no">陸</span><h2>規章與會規</h2><p>想看再展開</p></div>
 
+    <div class="top-rule" role="note" aria-label="最重要幫規">
+      <span class="tr-label">最 重 要 幫 規</span>
+      <div class="tr-main">與會長共修<b>需提早預約</b></div>
+      <p class="tr-sub">此為全會第一幫規，位階高於十大會規。會長行程滿檔、共修一位難求，<b>未預約者恕不接待</b>；欲共修者請提前向<b>分會長莊宜萱</b>登記時段，經會長確認後始得入席——臨時敲門者，先在門外喝茶等候。</p>
+    </div>
+    <details class="fold">
+      <summary><span>組織規章<small>全八章 · 二十五條</small></span><i>＋</i></summary>
+      <div class="fold-body">
     <div class="charter-motto" aria-label="結義會訓">
       <div class="cm-label">結 義 會 訓</div>
       <p class="cm-text">入會結義，不在血緣，在 <b>共修</b>。<br>有福同享，有難同當；有事一呼，八方來援——<b>除了借錢，那個先寫借據。</b></p>
     </div>
 
-    <details open>
+    <details>
       <summary>第一章　總則 <i>＋</i></summary>
       <div class="articles">
         <p><span class="art-no">第一條</span><b>名稱</b>　本會定名「有我在共修會」，以下簡稱本會。</p>
@@ -514,16 +589,11 @@ body.gate-lock{overflow:hidden}
         <p><span class="art-no">第二十五條</span>自民國 115 年 11 月 30 日起施行。</p>
       </div>
     </details>
-  </section>
-
-  <!-- 十大會規 -->
-  <section>
-    <div class="sec-head"><span class="no">肆</span><h2>十大會規</h2></div>
-    <div class="top-rule" role="note" aria-label="最重要幫規">
-      <span class="tr-label">最 重 要 幫 規</span>
-      <div class="tr-main">與會長共修<b>需提早預約</b></div>
-      <p class="tr-sub">此為全會第一幫規，位階高於十大會規。會長行程滿檔、共修一位難求，<b>未預約者恕不接待</b>；欲共修者請提前向<b>分會長莊宜萱</b>登記時段，經會長確認後始得入席——臨時敲門者，先在門外喝茶等候。</p>
-    </div>
+      </div>
+    </details>
+    <details class="fold">
+      <summary><span>十大會規<small>十條</small></span><i>＋</i></summary>
+      <div class="fold-body">
     <div class="rules">
       <div class="rule"><div class="n">一</div><div><b>敬會長，尊分會長</b><span>有事當面講開，不背後放話。</span></div></div>
       <div class="rule"><div class="n">二</div><div><b>守時守信</b><span>遲到先自罰一杯。</span></div></div>
@@ -536,27 +606,8 @@ body.gate-lock{overflow:hidden}
       <div class="rule"><div class="n">九</div><div><b>群組禮儀</b><span>重要公告要回，半夜不洗版。</span></div></div>
       <div class="rule"><div class="n">十</div><div><b>退會自由</b><span>好聚好散，退會不結仇。</span></div></div>
     </div>
-  </section>
-
-  <!-- 誓詞 -->
-  <section>
-    <div class="sec-head"><span class="no">伍</span><h2>入會誓詞</h2></div>
-    <div class="oath" id="oathBox">
-      <p>「我自願加入有我在共修會，<br>遵守會規，敬重會長與分會長，<br>對會員以誠相待，有福同享，有難同當。<br>若違此誓——自罰三杯，請全會吃飯，<br>絕無怨言。」</p>
-      <button class="btn primary" type="button" id="oathBtn">我已朗讀，當眾宣誓</button>
-      <div class="stamp">宣誓<br>生效</div>
-    </div>
-  </section>
-
-  <!-- 茶陣暗號 -->
-  <section>
-    <div class="sec-head"><span class="no">陸</span><h2>茶陣與切口</h2></div>
-    <div class="grid cols3">
-      <div class="card"><h3>單鞭陣</h3><p>茶壺置中、杯列一線：「有事直說」。</p></div>
-      <div class="card"><h3>雙龍陣</h3><p>兩杯對列：「歡迎新朋友」。分會長親斟一杯。</p></div>
-      <div class="card"><h3>本會切口・運勢</h3><p>問：『今日運勢如何？』答：『共修，命就順。』對得上，是自己人；對不上，先請他吃飯再說。</p></div>
-      <div class="card"><h3>本會切口・風向</h3><p>問：『今日風向如何？』答：『互助，風就順。』對得上，是自己人；對不上，先請他吃飯再說。</p></div>
-    </div>
+      </div>
+    </details>
   </section>
 
   <!-- 入會 -->
@@ -687,6 +738,87 @@ body.gate-lock{overflow:hidden}
     if(h==='#verify-ywz-001') vfShow('YWZ-001',true);
     else if(h==='#verify-ywz-002') vfShow('YWZ-002',true);
     else if(h==='#verify-ywz-003') vfShow('YWZ-003',true);
+  })();
+// 留言板
+  (function(){
+    var API='https://youwozai-board.lalawgwg99.workers.dev/messages';
+    var list=document.getElementById('boardList'),
+        status=document.getElementById('boardStatus'),
+        form=document.getElementById('boardForm'),
+        nameInput=document.getElementById('boardName'),
+        textInput=document.getElementById('boardText'),
+        submitBtn=document.getElementById('boardSubmit'),
+        formStatus=document.getElementById('boardFormStatus');
+    function fmtTime(ts){
+      var d=new Date(ts);
+      if(isNaN(d.getTime())) return '';
+      try{
+        return new Intl.DateTimeFormat('zh-TW',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
+      }catch(e){ return d.toLocaleString(); }
+    }
+    function msgEl(m){
+      var wrap=document.createElement('article'); wrap.className='msg';
+      var head=document.createElement('div'); head.className='msg-head';
+      var nm=document.createElement('span'); nm.className='msg-name'; nm.textContent=m.name||'';
+      var tm=document.createElement('time'); tm.className='msg-time'; tm.textContent=fmtTime(m.ts);
+      head.appendChild(nm); head.appendChild(tm);
+      var tx=document.createElement('p'); tx.className='msg-text'; tx.textContent=m.text||'';
+      wrap.appendChild(head); wrap.appendChild(tx);
+      return wrap;
+    }
+    function showStatus(text,retry){
+      status.textContent='';
+      status.appendChild(document.createTextNode(text));
+      if(retry){
+        var b=document.createElement('button');
+        b.type='button'; b.className='board-retry'; b.textContent='重新載入';
+        b.addEventListener('click',load);
+        status.appendChild(b);
+      }
+      status.style.display='block';
+    }
+    function load(){
+      showStatus('留言載入中……',false);
+      fetch(API).then(function(r){
+        if(!r.ok) throw new Error('bad status');
+        return r.json();
+      }).then(function(data){
+        var msgs=(data&&data.messages)||[];
+        list.textContent='';
+        msgs.forEach(function(m){ list.appendChild(msgEl(m)); });
+        if(msgs.length){ status.style.display='none'; }
+        else{ showStatus('還沒有留言，留第一句吧。',false); }
+      }).catch(function(){
+        showStatus('留言讀不到，請稍後再試。',true);
+      });
+    }
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=nameInput.value.trim(), text=textInput.value.trim();
+      if(!name){ nameInput.focus(); return; }
+      if(!text){ textInput.focus(); return; }
+      submitBtn.disabled=true; submitBtn.textContent='送出中……';
+      formStatus.classList.remove('show'); formStatus.textContent='';
+      fetch(API,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name:name,text:text})
+      }).then(function(r){
+        if(!r.ok) throw new Error('bad status');
+        return r.json();
+      }).then(function(data){
+        var m=(data&&data.message)||{name:name,text:text,ts:Date.now()};
+        list.insertBefore(msgEl(m),list.firstChild);
+        status.style.display='none';
+        form.reset();
+      }).catch(function(){
+        formStatus.textContent='留言送不出去，請稍後再試。';
+        formStatus.classList.add('show');
+      }).then(function(){
+        submitBtn.disabled=false; submitBtn.textContent='送出留言';
+      });
+    });
+    load();
   })();
   // member card
   document.getElementById('joinForm').addEventListener('submit',function(e){
