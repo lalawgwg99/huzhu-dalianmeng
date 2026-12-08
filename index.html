@@ -12,7 +12,7 @@
 <style>
 *{box-sizing:border-box} html{scroll-behavior:smooth}
 button,[role="button"],select,summary,input{ min-height:44px }
-body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .35s,color .35s;line-height:1.75}
+body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .35s,color .35s;line-height:1.65}
 :root{
   /* 正式背景定版：B 雲紋暗浮雕（深藍灰底＋低調雲紋） */
   --bg:#0c1116; --bg2:#121a20; --card:#141d24; --card2:#1b2831;
@@ -26,7 +26,7 @@ body{background-image:var(--bg-pattern);background-attachment:fixed}
 a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 18px 56px}
 /* hero */
-.hero{margin:10px 0 0;position:relative;padding:30px 2px 30px;border-bottom:1px solid var(--line)}
+.hero{margin:10px 0 0;position:relative;padding:24px 2px 24px;border-bottom:1px solid var(--line)}
 .hero-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .emblem{width:86px;height:86px;flex:0 0 auto}
 .emblem svg{width:100%;height:100%;display:block}
@@ -53,7 +53,7 @@ h1 small{display:block;font-size:clamp(15px,3.6vw,20px);letter-spacing:.42em;mar
 .btn{border-radius:999px;padding:11px 18px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;font-size:14px;cursor:pointer;background:transparent;color:var(--ink)}
 .btn.primary{background:var(--gold);color:var(--seal-ink);border-color:transparent}
 .btn.link{border-color:transparent;background:transparent;color:var(--gold2);text-decoration:underline;text-underline-offset:5px;padding:11px 8px}
-.fee-strip{margin:0;padding:24px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px 18px;flex-wrap:wrap}
+.fee-strip{margin:0;padding:20px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px 18px;flex-wrap:wrap}
 .fee-strip>div:first-child{flex:1 1 260px;min-width:0}
 .fee-strip .fee-label{font-size:13px;letter-spacing:.18em;color:var(--gold2);font-weight:900}
 .fee-strip .fee-desc{color:var(--muted);font-size:15px;font-weight:500;line-height:1.85;margin-top:6px;overflow-wrap:break-word}
@@ -67,7 +67,7 @@ h1 small{display:block;font-size:clamp(15px,3.6vw,20px);letter-spacing:.42em;mar
 .vertical{position:absolute;right:14px;top:118px;writing-mode:vertical-rl;letter-spacing:.5em;font-family:"Noto Serif TC",serif;color:var(--gold);opacity:.55;font-size:13px;display:none}
 @media(min-width:760px){.vertical{display:block}.hero{padding:40px 4px 34px}}
 /* sections */
-section{margin-top:46px}
+section{margin-top:34px}
 .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
 .sec-head .no{font-family:"Noto Serif TC",serif;color:var(--gold);font-weight:900}
 .sec-head h2{font-family:"Noto Serif TC",serif;font-size:26px;margin:0;letter-spacing:.06em}
@@ -86,7 +86,7 @@ section{margin-top:46px}
 .leader .title{color:var(--muted);font-size:15px;font-weight:500}
 .orglist{display:grid;gap:0}
 @media(min-width:760px){.orglist{grid-template-columns:1fr 1fr}}
-.orgrow{display:flex;gap:14px;align-items:flex-start;padding:13px 2px;border-bottom:1px solid var(--line)}
+.orgrow{display:flex;gap:14px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--line)}
 .orgrow .rank{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--gold);min-width:44px;text-align:left;padding-top:2px;font-size:15px;line-height:1.3;letter-spacing:.08em}
 .orgrow b{display:block;font-size:17px}
 .orgrow span{color:var(--muted);font-size:15.5px;font-weight:500;line-height:1.6;display:block}
@@ -170,13 +170,13 @@ summary{list-style:none;cursor:pointer;padding:17px 2px;display:flex;justify-con
 summary::-webkit-details-marker{display:none}
 summary i{font-style:normal;color:var(--gold);font-size:22px;line-height:1}
 .articles{padding:2px 2px 18px}
-.articles p{margin:12px 0;color:var(--muted);font-size:16px;font-weight:500}
+.articles p{margin:8px 0;color:var(--muted);font-size:16px;font-weight:500}
 .articles p b{color:var(--ink)}
 .articles .art-no{color:var(--gold);font-weight:900;font-family:"Noto Serif TC",serif;margin-right:6px}
 /* ten rules */
 .rules{display:grid;gap:0}
 @media(min-width:700px){.rules{grid-template-columns:1fr 1fr;column-gap:34px}}
-.rule{display:flex;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.rule{display:flex;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}
 .rule .n{font-family:"Noto Serif TC",serif;font-size:22px;font-weight:900;color:var(--gold);line-height:1}
 .rule b{display:block;font-size:16.5px}
 .rule span{color:var(--muted);font-size:15px;font-weight:500}
@@ -298,16 +298,14 @@ body.gate-lock{overflow:hidden}
       <span class="pill">創會會長 <strong>榮德</strong></span>
       <span class="pill">分會長 <strong>莊宜萱</strong></span>
       <span class="pill">會訓 <strong>忠義 · 互助 · 守時</strong></span>
-      <span class="pill">現行規章 <strong>第一版</strong></span>
       <span class="pill assets">組織總財產 <strong>NT$ 100</strong></span>
     </div>
     <div class="hero-actions">
-      <a class="btn primary" href="#charter">📜 恭讀規章</a>
+      <a class="btn primary" href="#charter">恭讀規章</a>
       <a class="btn link" href="#org">組織架構</a>
       <a class="btn link" href="#verify">驗證查詢</a>
       <a class="btn link" href="#join">申請入會</a>
     </div>
-    <div class="vertical">反清復明太沉重 &nbsp; 我們反拖延復熱血</div>
   </header>
 
   <!-- 組織總財產 -->
@@ -316,23 +314,23 @@ body.gate-lock{overflow:hidden}
       <div class="fee-label">組織總財產</div>
       <div class="fee-desc">有我在，不是口號，是有人在你最難的時候，伸出一隻手。你的每一份捐獻，都是讓這隻手一直都在的理由。多少不重要，重要的是你沒有讓兄弟一個人扛。</div>
     </div>
-    <div class="fee-amount"><strong>NT$ 100</strong><span>目前總財產</span></div>
+    <div class="fee-amount"><strong>NT$ 100</strong></div>
   </div>
 
 
   <!-- 宗旨 -->
   <section>
-    <div class="sec-head"><span class="no">壹</span><h2>本會宗旨</h2><p>先講正經的，再講人情的</p></div>
+    <div class="sec-head"><span class="no">壹</span><h2>本會宗旨</h2></div>
     <div class="grid cols3">
-      <div class="card"><h3>🤝 結義互助</h3><p>會員遇喜事，全會道賀；遇難事，全會聲援。紅白帖子不缺席，搬家缺人手，第一個想到本會。</p></div>
-      <div class="card"><h3>🍵 以茶會友</h3><p>承古風茶陣聯誼之儀，定期聚會、聯絡感情。談正事用嘴，談交情用心，談不攏先吃飯。</p></div>
-      <div class="card"><h3>🧭 行事有矩</h3><p>無規矩不成方圓。本會大小事務悉依本規章辦理，會長亦不例外——會長遲到，照樣罰請飲料。</p></div>
+      <div class="card"><h3>結義互助</h3><p>喜事道賀，難事聲援。紅白帖不缺席，搬家缺人先找本會。</p></div>
+      <div class="card"><h3>以茶會友</h3><p>定期聚會聯誼。談不攏，先吃飯。</p></div>
+      <div class="card"><h3>行事有矩</h3><p>依規章辦事，會長不例外。遲到照罰請飲料。</p></div>
     </div>
   </section>
 
   <!-- 組織架構 -->
   <section id="org">
-    <div class="sec-head"><span class="no">貳</span><h2>組織架構</h2><p>名分已定，各就其位</p></div>
+    <div class="sec-head"><span class="no">貳</span><h2>組織架構</h2></div>
 
     <div class="grid cols2">
       <div class="card leader">
@@ -340,7 +338,7 @@ body.gate-lock{overflow:hidden}
         <div>
           <div class="role">創會會長 · 總舵主</div>
           <div class="name">榮德</div>
-          <div class="title">本會創辦人暨最高負責人。主持會員大會、對外代表本會、核定一切重大會務。江湖人稱「德哥」，會內一律敬稱會長。</div>
+          <div class="title">創辦人、最高負責人。主持大會，對外代表本會。</div>
         </div>
       </div>
       <div class="card leader">
@@ -348,12 +346,12 @@ body.gate-lock{overflow:hidden}
         <div>
           <div class="role">分會長</div>
           <div class="name">莊宜萱</div>
-          <div class="title">本會分會最高負責人。襄助會長推動會務、主持分會例會與活動；會長公出或請假時，代理其職務，分會大小事由她一言而決。</div>
+          <div class="title">襄助會長、主持分會。會長不在時代理。</div>
         </div>
       </div>
     </div>
 
-    <div class="sec-head" style="margin-top:22px"><span class="no">證</span><h2 style="font-size:21px">幹部會證</h2><p>朱紅宣紙版 · 正式定版</p></div>
+    <div class="sec-head" style="margin-top:22px"><span class="no">證</span><h2 style="font-size:21px">幹部會證</h2></div>
     <div class="idshow">
       <div class="idcard id-b">
         <div class="id-head"><span>有我在共修會</span><span class="id-emblem" role="img" aria-label="盟徽：金線蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="#a33327" stroke-width="6"/><g fill="none" stroke="#a33327" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/><path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/><path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/><path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/><path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/><path d="M50 106 C 71 119, 129 119, 150 106"/><path d="M64 116 C 81 125, 119 125, 136 116"/></g><text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#a33327">修</text></svg></span><span>會長證</span></div>
@@ -397,8 +395,8 @@ body.gate-lock{overflow:hidden}
     </div>
 
     <div class="card" style="margin-top:16px">
-      <h3>🔎 證件驗證說明</h3>
-      <p>掃描證件上的 QR 碼會連到本區。比對<b style="color:var(--ink)">姓名、職位、證號</b>三項相符，且狀態為有效，才是真證；編號不符即無效。</p>
+      <h3>證件驗證</h3>
+      <p>比對<b style="color:var(--ink)">姓名、職位、證號</b>，相符且有效才是真證。</p>
       <div class="vrow" id="verify-ywz-001"><b>YWZ-001</b><span>姓名 <b>榮德</b>　·　職位 <b>會長</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
       <div class="vrow" id="verify-ywz-002"><b>YWZ-002</b><span>姓名 <b>莊宜萱</b>　·　職位 <b>分會長</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
       <div class="vrow" id="verify-ywz-003"><b>YWZ-003</b><span>姓名 <b>李瑜芳</b>　·　職位 <b>軍師</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
@@ -406,32 +404,32 @@ body.gate-lock{overflow:hidden}
 
     <div style="height:12px"></div>
     <div class="orglist">
-      <div class="orgrow"><div class="rank">軍師</div><div><b>軍師（智囊長）<span class="badge">李瑜芳</span></b><span>由李瑜芳擔任。出謀劃策、調解紛爭。吵架不找會長，先找軍師——軍師說誰錯，誰就請客。</span></div></div>
-      <div class="orgrow"><div class="rank">香主</div><div><b>香主（儀典長）<span class="badge">虛位以待</span></b><span>掌管入會宣誓、聚會儀節與茶陣暗號。新人入會過三關，皆由香主主持。</span></div></div>
-      <div class="orgrow"><div class="rank">先鋒</div><div><b>先鋒官（活動長）<span class="badge">虛位以待</span></b><span>活動衝第一線：訂位、探路、試吃。先鋒踩過的雷，全會不必再踩。</span></div></div>
-      <div class="orgrow"><div class="rank">草鞋</div><div><b>草鞋（聯絡長）<span class="badge">虛位以待</span></b><span>古稱草鞋，專司聯絡奔走。今職即：揪團、催人、找失蹤會員，訊息未讀者追到讀為止。</span></div></div>
-      <div class="orgrow"><div class="rank">財庫</div><div><b>財庫長（財務）<span class="badge">虛位以待</span></b><span>掌管會費與公款，帳目每月公開。公款一毛不得私用，私用者逐出會門兼請全會吃飯謝罪。</span></div></div>
-      <div class="orgrow"><div class="rank">執事</div><div><b>執事（總務）<span class="badge">招募中</span></b><span>場地、器材、紀錄一把抓。會開完議程能成文、照片能成冊，全靠執事。</span></div></div>
+      <div class="orgrow"><div class="rank">軍師</div><div><b>軍師（智囊長）<span class="badge">李瑜芳</span></b><span>出謀劃策、調解紛爭。吵架先找軍師，軍師說誰錯，誰請客。</span></div></div>
+      <div class="orgrow"><div class="rank">香主</div><div><b>香主（儀典長）<span class="badge">虛位以待</span></b><span>主持入會宣誓、聚會儀節、茶陣暗號。</span></div></div>
+      <div class="orgrow"><div class="rank">先鋒</div><div><b>先鋒官（活動長）<span class="badge">虛位以待</span></b><span>訂位、探路、試吃。先鋒踩過的雷，全會不必再踩。</span></div></div>
+      <div class="orgrow"><div class="rank">草鞋</div><div><b>草鞋（聯絡長）<span class="badge">虛位以待</span></b><span>揪團、催人、找失蹤會員。未讀追到讀為止。</span></div></div>
+      <div class="orgrow"><div class="rank">財庫</div><div><b>財庫長（財務）<span class="badge">虛位以待</span></b><span>管會費與公款，帳目每月公開。私用者逐出會門，請全會吃飯謝罪。</span></div></div>
+      <div class="orgrow"><div class="rank">執事</div><div><b>執事（總務）<span class="badge">招募中</span></b><span>場地、器材、紀錄。</span></div></div>
     </div>
-    <p class="notice">※ 分會之設立，由分會長莊宜萱提報、會長榮德核定後成立；分會規章不得牴觸本規章。</p>
+    <p class="notice">分會由分會長提報、會長核定；分會規章不得牴觸本規章。</p>
   </section>
 
   <!-- 會員驗證查詢 -->
   <section id="verify">
-    <div class="sec-head"><span class="no">驗</span><h2>會員驗證查詢</h2><p>輸入證號或姓名，即查真偽</p></div>
+    <div class="sec-head"><span class="no">驗</span><h2>會員驗證查詢</h2></div>
     <div class="card">
       <form class="vf-form" id="vfForm">
         <input id="vfInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="輸入證號（如 YWZ-001）或姓名" aria-label="證號或姓名">
-        <button class="btn primary" type="submit">🔍 查詢驗證</button>
+        <button class="btn primary" type="submit">查詢驗證</button>
       </form>
-      <p class="vf-hint">證號可打完整（YWZ-001）、不加連字號（YWZ001）或只打數字（001）；也可以直接輸入姓名查詢。</p>
+      <p class="vf-hint">可打 YWZ-001、YWZ001、001，或姓名。</p>
       <div class="vf-quick"><span>快速查詢：</span>
         <button class="vf-chip" type="button" data-q="YWZ-001">YWZ-001 榮德</button>
         <button class="vf-chip" type="button" data-q="YWZ-002">YWZ-002 莊宜萱</button>
         <button class="vf-chip" type="button" data-q="YWZ-003">YWZ-003 李瑜芳</button>
       </div>
       <div class="vf-result" id="vfResult" role="status" aria-live="polite"></div>
-      <p class="vf-note">目前名冊登錄 <b>3</b> 人。查無此證號或姓名，即表示<b>未登錄、視同無效</b>；證件上的 QR 碼掃描後會連到上方驗證說明區，可再與本查詢結果互相核對。</p>
+      <p class="vf-note">名冊共 <b>3</b> 人。查無即<b>未登錄、視同無效</b>。</p>
     </div>
   </section>
 
@@ -447,131 +445,130 @@ body.gate-lock{overflow:hidden}
     <details open>
       <summary>第一章　總則 <i>＋</i></summary>
       <div class="articles">
-        <p><span class="art-no">第一條</span><b>名稱</b>　本會定名為「有我在共修會」（以下簡稱本會），取「一人有難，眾人相助；眾人結盟，力量無限」之意。</p>
-        <p><span class="art-no">第二條</span><b>宗旨</b>　本會以聯絡情誼、互助合作、守信重義為宗旨。口號曰：互助同心，有難同當。</p>
-        <p><span class="art-no">第三條</span><b>會址</b>　總會設於高雄市；分會依會務需要設立之。無固定會館時，聚會地點以群組公告為準，遲到者依第七章辦理。</p>
-        <p><span class="art-no">第四條</span><b>會徽與會印</b>　會徽為金線蓮花托「修」字：金線勾勒五瓣蓮花，線條分明，托起「修」字，象徵共修互助、清淨同心。會印由會長保管，蓋印文件始生效力——聊天截圖不算，蓋印才算。</p>
+        <p><span class="art-no">第一條</span><b>名稱</b>　本會定名「有我在共修會」，以下簡稱本會。</p>
+        <p><span class="art-no">第二條</span><b>宗旨</b>　聯絡情誼、互助合作、守信重義。口號：互助同心，有難同當。</p>
+        <p><span class="art-no">第三條</span><b>會址</b>　總會設於高雄市，分會依需要設立。無固定會館時，聚會地點以群組公告為準。</p>
+        <p><span class="art-no">第四條</span><b>會徽與會印</b>　會徽為金線蓮花托「修」字，象徵共修互助、清淨同心。會印由會長保管，蓋印文件始生效力。</p>
       </div>
     </details>
 
     <details>
       <summary>第二章　任務 <i>＋</i></summary>
       <div class="articles">
-        <p><span class="art-no">第五條</span>本會任務如下：一、定期聚會聯誼；二、會員互助與急難聲援；三、節慶活動之籌辦；四、義氣文化之傳承與發揚。</p>
-        <p><span class="art-no">第六條</span>本會每年至少舉辦年度大會一次，由會長召集，分會長協辦，兼行年度會務報告與改選——會長連選得連任，因為目前也只有他能任。</p>
+        <p><span class="art-no">第五條</span>任務：定期聚會；互助與急難聲援；節慶活動；傳承義氣文化。</p>
+        <p><span class="art-no">第六條</span>每年至少舉辦年度大會一次，由會長召集、分會長協辦，報告會務並改選。會長得連任。</p>
       </div>
     </details>
 
     <details>
       <summary>第三章　會員 <i>＋</i></summary>
       <div class="articles">
-        <p><span class="art-no">第七條</span><b>入會資格</b>　認同本會宗旨、品行端正、講義氣、不放鴿子者，得經會員一名引薦，申請入會。</p>
-        <p><span class="art-no">第八條</span><b>入會儀式</b>　新會員須當眾朗讀入會誓詞、與全體會員喝一杯（茶、飲料皆可，乾杯為敬），並由香主登錄名冊，始為正式會員。</p>
-        <p><span class="art-no">第九條</span><b>權利</b>　會員有發言、提案、表決、被聲援之權利；生日當月享有全會祝福與會長親自點歌一首之禮遇。</p>
-        <p><span class="art-no">第十條</span><b>義務</b>　會員應遵守本規章、繳納會費、出席重要聚會；群組重要公告已讀不回超過三日者，草鞋得奪命連環叩之。</p>
+        <p><span class="art-no">第七條</span><b>入會資格</b>　認同宗旨、品行端正、講義氣、不放鴿子，經會員一名引薦得申請入會。</p>
+        <p><span class="art-no">第八條</span><b>入會儀式</b>　當眾朗讀誓詞、與全會乾杯（茶或飲料），由香主登錄名冊，始為正式會員。</p>
+        <p><span class="art-no">第九條</span><b>權利</b>　發言、提案、表決、被聲援。生日當月全會祝福，會長親自點歌一首。</p>
+        <p><span class="art-no">第十條</span><b>義務</b>　遵守規章、繳會費、出席重要聚會。重要公告已讀不回逾三日，草鞋得連環叩。</p>
       </div>
     </details>
 
     <details>
       <summary>第四章　組織與職權 <i>＋</i></summary>
       <div class="articles">
-        <p><span class="art-no">第十一條</span>本會置<b>會長一人，由榮德擔任創會會長</b>，綜理全會事務，對外代表本會。</p>
-        <p><span class="art-no">第十二條</span>本會置<b>分會長一人，由莊宜萱擔任</b>，襄助會長、主持分會會務；會長因故不能視事時，由分會長代理之，代理期間其決議與會長同效。</p>
-        <p><span class="art-no">第十三條</span>本會置軍師、香主、先鋒官、草鞋、財庫長、執事各一人，由會長遴聘，分會長得推薦人選。職位出缺時，一個月內補實，不得懸缺太久，免得聚會沒人訂位。</p>
-        <p><span class="art-no">第十四條</span>會員大會為本會最高決議機關；平日會務由會長決行，分會事務由分會長決行，重大事項仍須提大會追認。</p>
+        <p><span class="art-no">第十一條</span>置<b>會長一人，由榮德擔任創會會長</b>，綜理全會、對外代表本會。</p>
+        <p><span class="art-no">第十二條</span>置<b>分會長一人，由莊宜萱擔任</b>，襄助會長、主持分會。會長不能視事時由分會長代理，決議同效。</p>
+        <p><span class="art-no">第十三條</span>置軍師、香主、先鋒官、草鞋、財庫長、執事各一人，由會長遴聘，分會長得推薦。出缺一個月內補實。</p>
+        <p><span class="art-no">第十四條</span>會員大會為最高決議機關。平日會務由會長決行，分會由分會長決行，重大事項提大會追認。</p>
       </div>
     </details>
 
     <details>
       <summary>第五章　會議 <i>＋</i></summary>
       <div class="articles">
-        <p><span class="art-no">第十五條</span>例會每月召開一次，時間地點由草鞋提前七日公告。例會議程：會務報告、提案討論、吃喝聯誼，順序不得倒置——先吃飽再開會者，視同未出席。</p>
-        <p><span class="art-no">第十六條</span>會議決議採多數決；同數時由會長裁決。分會例會準用之，由分會長裁決。</p>
-        <p><span class="art-no">第十七條</span>無故缺席例會三次者，記申誡一次；缺席但有先請假並附手搖飲者，不在此限。</p>
+        <p><span class="art-no">第十五條</span>例會每月一次，草鞋提前七日公告時間地點。議程：會務報告、提案討論、吃喝聯誼，順序不倒置。</p>
+        <p><span class="art-no">第十六條</span>決議採多數決，同數由會長裁決。分會例會由分會長裁決。</p>
+        <p><span class="art-no">第十七條</span>無故缺席例會三次，申誡一次。先請假並附手搖飲者除外。</p>
       </div>
     </details>
 
     <details>
       <summary>第六章　經費 <i>＋</i></summary>
       <div class="articles">
-        <p><span class="art-no">第十八條</span><b>經費來源</b>　本會經費來源為會員會費、聚會分攤，以及會員與各界之捐獻與贊助。有我在，不是口號，是有人在你最難的時候，伸出一隻手。你的每一份捐獻，都是讓這隻手一直都在的理由。多少不重要，重要的是你沒有讓兄弟一個人扛。捐獻與贊助均屬自願，不設金額下限、不附任何條件，亦不以捐獻多寡論地位；全部收支由財庫長記帳保管，每月公開，接受全體會員查核。</p>
-        <p><span class="art-no">第十九條</span>公款由財庫長保管、每月公開收支。單筆支出逾新臺幣三千元，須經會長核准；逾一萬元，須經大會決議。夜市聚餐不在此限，但要附發票。</p>
+        <p><span class="art-no">第十八條</span><b>經費來源</b>　會費、聚會分攤、捐獻與贊助。有我在，不是口號，是有人在你最難的時候，伸出一隻手。你的每一份捐獻，都是讓這隻手一直都在的理由。多少不重要，重要的是你沒有讓兄弟一個人扛。捐獻自願，不設下限、不附條件、不以金額論地位。收支由財庫長記帳，每月公開查核。</p>
+        <p><span class="art-no">第十九條</span>公款由財庫長保管，每月公開收支。單筆逾三千元經會長核准，逾一萬元經大會決議。</p>
       </div>
     </details>
 
     <details>
       <summary>第七章　紀律與獎懲 <i>＋</i></summary>
       <div class="articles">
-        <p><span class="art-no">第二十條</span><b>三不戒律</b>　一不出賣會員，二不內鬨拆台，三不放鴿子。違者依情節輕重議處。</p>
-        <p><span class="art-no">第二十一條</span><b>罰則（現代版）</b>　古有三刀六眼，今改文明版：違紀者罰「三杯六請」——自請三杯飲料認錯，並請全會吃一頓。屢犯不改者，逐出會門，名冊除名，群組踢出，不另通知感情用事者。</p>
-        <p><span class="art-no">第二十二條</span><b>獎勵</b>　熱心會務、急公好義者，由會長頒發榮譽狀一紙，並於年度大會公開表揚，掌聲不得少於十秒。</p>
+        <p><span class="art-no">第二十條</span><b>三不戒律</b>　不出賣會員、不內鬨拆台、不放鴿子。違者議處。</p>
+        <p><span class="art-no">第二十一條</span><b>罰則</b>　違紀罰「三杯六請」：自請三杯飲料認錯，請全會吃一頓。屢犯者逐出會門、除名、踢出群組。</p>
+        <p><span class="art-no">第二十二條</span><b>獎勵</b>　熱心會務、急公好義者，頒榮譽狀，年度大會公開表揚。</p>
       </div>
     </details>
 
     <details>
       <summary>第八章　附則 <i>＋</i></summary>
       <div class="articles">
-        <p><span class="art-no">第二十三條</span>本規章未盡事宜，依會員大會決議辦理；大會未決議前，依會長裁示，分會事項依分會長裁示。</p>
-        <p><span class="art-no">第二十四條</span>本規章之修訂，須經會員大會出席人數三分之二同意，經會長公布後施行。</p>
-        <p><span class="art-no">第二十五條</span>本規章自創會之日（民國 115 年 11 月 30 日）起施行。</p>
+        <p><span class="art-no">第二十三條</span>未盡事宜依大會決議；未決議前依會長裁示，分會依分會長裁示。</p>
+        <p><span class="art-no">第二十四條</span>修訂須經大會出席三分之二同意，會長公布後施行。</p>
+        <p><span class="art-no">第二十五條</span>自民國 115 年 11 月 30 日起施行。</p>
       </div>
     </details>
   </section>
 
   <!-- 十大會規 -->
   <section>
-    <div class="sec-head"><span class="no">肆</span><h2>十大會規</h2><p>貼在心裡，比貼牆上有效</p></div>
+    <div class="sec-head"><span class="no">肆</span><h2>十大會規</h2></div>
     <div class="top-rule" role="note" aria-label="最重要幫規">
       <span class="tr-label">最 重 要 幫 規</span>
       <div class="tr-main">與會長共修<b>需提早預約</b></div>
       <p class="tr-sub">此為全會第一幫規，位階高於十大會規。會長行程滿檔、共修一位難求，<b>未預約者恕不接待</b>；欲共修者請提前向<b>分會長莊宜萱</b>登記時段，經會長確認後始得入席——臨時敲門者，先在門外喝茶等候。</p>
     </div>
     <div class="rules">
-      <div class="rule"><div class="n">一</div><div><b>敬會長，尊分會長</b><span>有事好商量，當面講開，不在背後放話。</span></div></div>
-      <div class="rule"><div class="n">二</div><div><b>守時守信</b><span>約好的時間就是軍令，遲到先自罰一杯。</span></div></div>
-      <div class="rule"><div class="n">三</div><div><b>不洩會務</b><span>會內談的事，會內了；八卦止於出門那一刻。</span></div></div>
-      <div class="rule"><div class="n">四</div><div><b>有難同當</b><span>會員有事，一句話，能幫就幫，不能幫也到場。</span></div></div>
-      <div class="rule"><div class="n">五</div><div><b>帳目分明</b><span>公私分開、借貸寫清，親兄弟明算帳，感情才長久。</span></div></div>
-      <div class="rule"><div class="n">六</div><div><b>不放鴿子</b><span>報名了就來；真的來不了，早講，不搞人間蒸發。</span></div></div>
-      <div class="rule"><div class="n">七</div><div><b>以和為貴</b><span>意見不同可以吵，吵完一起吃飯，不記隔夜仇。</span></div></div>
-      <div class="rule"><div class="n">八</div><div><b>尊長扶幼</b><span>新進會員多照顧，老會員不擺架子。</span></div></div>
-      <div class="rule"><div class="n">九</div><div><b>群組禮儀</b><span>重要公告要回覆，半夜不洗版，早安圖一天一張為限。</span></div></div>
-      <div class="rule"><div class="n">十</div><div><b>退會自由</b><span>好聚好散，退會不結仇；但名冊除名後，會內價聚餐就沒有了。</span></div></div>
+      <div class="rule"><div class="n">一</div><div><b>敬會長，尊分會長</b><span>有事當面講開，不背後放話。</span></div></div>
+      <div class="rule"><div class="n">二</div><div><b>守時守信</b><span>遲到先自罰一杯。</span></div></div>
+      <div class="rule"><div class="n">三</div><div><b>不洩會務</b><span>會內事會內了。</span></div></div>
+      <div class="rule"><div class="n">四</div><div><b>有難同當</b><span>能幫就幫，不能幫也到場。</span></div></div>
+      <div class="rule"><div class="n">五</div><div><b>帳目分明</b><span>公私分開，借貸寫清。</span></div></div>
+      <div class="rule"><div class="n">六</div><div><b>不放鴿子</b><span>報名就來，來不了早講。</span></div></div>
+      <div class="rule"><div class="n">七</div><div><b>以和為貴</b><span>可以吵，吵完一起吃飯。</span></div></div>
+      <div class="rule"><div class="n">八</div><div><b>尊長扶幼</b><span>照顧新人，老會員不擺架子。</span></div></div>
+      <div class="rule"><div class="n">九</div><div><b>群組禮儀</b><span>重要公告要回，半夜不洗版。</span></div></div>
+      <div class="rule"><div class="n">十</div><div><b>退會自由</b><span>好聚好散，退會不結仇。</span></div></div>
     </div>
   </section>
 
   <!-- 誓詞 -->
   <section>
-    <div class="sec-head"><span class="no">伍</span><h2>入會誓詞</h2><p>新會員入會時當眾朗讀</p></div>
+    <div class="sec-head"><span class="no">伍</span><h2>入會誓詞</h2></div>
     <div class="oath" id="oathBox">
-      <div style="letter-spacing:.3em;color:var(--gold);font-weight:900;font-size:12px">入 會 誓 詞</div>
       <p>「我自願加入有我在共修會，<br>遵守會規，敬重會長與分會長，<br>對會員以誠相待，有福同享，有難同當。<br>若違此誓——自罰三杯，請全會吃飯，<br>絕無怨言。」</p>
-      <button class="btn primary" type="button" id="oathBtn">✋ 我已朗讀，當眾宣誓</button>
+      <button class="btn primary" type="button" id="oathBtn">我已朗讀，當眾宣誓</button>
       <div class="stamp">宣誓<br>生效</div>
     </div>
   </section>
 
   <!-- 茶陣暗號 -->
   <section>
-    <div class="sec-head"><span class="no">陸</span><h2>茶陣與切口</h2><p>古禮今用，聚會小儀式</p></div>
+    <div class="sec-head"><span class="no">陸</span><h2>茶陣與切口</h2></div>
     <div class="grid cols3">
-      <div class="card"><h3>🍵 單鞭陣</h3><p>茶壺置中、杯列一線：表示「有事直說」。會長擺此陣，眾人自動安靜三秒。</p></div>
-      <div class="card"><h3>🫖 雙龍陣</h3><p>兩杯對列：表示「歡迎新朋友」。新人入席，分會長親自斟茶一杯，即為見面禮。</p></div>
-      <div class="card"><h3>🤫 本會切口・運勢</h3><p>問：『今日運勢如何？』答：『共修，命就順。』對得上，是自己人；對不上，先請他吃飯再說。</p></div>
-      <div class="card"><h3>🤫 本會切口・風向</h3><p>問：『今日風向如何？』答：『互助，風就順。』對得上，是自己人；對不上，先請他吃飯再說。</p></div>
+      <div class="card"><h3>單鞭陣</h3><p>茶壺置中、杯列一線：「有事直說」。</p></div>
+      <div class="card"><h3>雙龍陣</h3><p>兩杯對列：「歡迎新朋友」。分會長親斟一杯。</p></div>
+      <div class="card"><h3>本會切口・運勢</h3><p>問：『今日運勢如何？』答：『共修，命就順。』對得上，是自己人；對不上，先請他吃飯再說。</p></div>
+      <div class="card"><h3>本會切口・風向</h3><p>問：『今日風向如何？』答：『互助，風就順。』對得上，是自己人；對不上，先請他吃飯再說。</p></div>
     </div>
   </section>
 
   <!-- 入會 -->
   <section id="join">
-    <div class="sec-head"><span class="no">柒</span><h2>申請入會</h2><p>填寫 → 產生會員證 → 截圖回傳</p></div>
+    <div class="sec-head"><span class="no">柒</span><h2>申請入會</h2></div>
     <div class="card">
       <div class="steps" aria-label="申請三步驟">
-        <div class="step"><div class="sn">1</div><div><b>填寫資料</b><span>填上姓名、意屬單位與引薦人。</span></div></div>
-        <div class="step"><div class="sn">2</div><div><b>產生會員證</b><span>按下按鈕，頁面即產生你的會員證。</span></div></div>
-        <div class="step"><div class="sn">3</div><div><b>截圖回傳</b><span>截圖傳給會長或分會長，即完成申請。</span></div></div>
+        <div class="step"><div class="sn">1</div><div><b>填寫</b><span>姓名、單位、引薦人。</span></div></div>
+        <div class="step"><div class="sn">2</div><div><b>產生會員證</b><span>按下方按鈕。</span></div></div>
+        <div class="step"><div class="sn">3</div><div><b>截圖回傳</b><span>傳給會長或分會長。</span></div></div>
       </div>
-      <p class="join-note">本頁<b>不線上收件</b>：填寫後請按下方按鈕產生會員證，再<b>截圖</b>傳給<b>會長榮德</b>或<b>分會長莊宜萱</b>（LINE 群組亦可），經確認後登錄名冊，才算申請完成。</p>
+      <p class="join-note"><b>不線上收件。</b>產生會員證後截圖傳<b>會長榮德</b>或<b>分會長莊宜萱</b>，確認後登錄名冊。</p>
       <form class="form" id="joinForm">
         <div><label for="jname">姓名</label><input id="jname" required placeholder="例：王小明" autocomplete="name"></div>
         <div><label for="jbranch">意屬單位</label>
@@ -587,7 +584,7 @@ body.gate-lock{overflow:hidden}
         <small>有我在共修會 · 會員證</small>
         <div class="mc-name" id="mcName">—</div>
         <div id="mcInfo" style="color:var(--muted);font-size:14px;line-height:1.8"></div>
-        <div class="mc-shot">📸 <b>請截圖這張會員證</b>，傳給會長榮德或分會長莊宜萱（LINE 群組亦可），即完成申請；經確認後登錄名冊。</div>
+        <div class="mc-shot"><b>請截圖</b>傳給會長榮德或分會長莊宜萱，確認後登錄名冊。</div>
         <div class="seal" style="position:absolute;right:14px;bottom:14px">有我在印</div>
       </div>
     </div>
@@ -595,9 +592,8 @@ body.gate-lock{overflow:hidden}
 
   <footer>
     <div class="foot-emblem" role="img" aria-label="有我在共修會盟徽：金線蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="4"/><circle cx="100" cy="100" r="87" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".65"/><g fill="none" stroke="#e6c65a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"><path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/><path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/><path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/><path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/><path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/><path d="M50 106 C 71 119, 129 119, 150 106"/><path d="M64 116 C 81 125, 119 125, 136 116"/></g><text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f0d98a">修</text></svg></div>
-    有我在共修會 總會 謹訂<br>
-    會長 榮德 · 分會長 莊宜萱<br>
-    本規章經創會大會通過，自民國 115 年 11 月 30 日起施行
+    有我在共修會 · 會長 榮德 · 分會長 莊宜萱<br>
+    規章自民國 115 年 11 月 30 日起施行
   </footer>
 </div>
 
@@ -653,10 +649,10 @@ body.gate-lock{overflow:hidden}
     var sub=document.createElement('div'); sub.className='vf-sub';
     if(m){
       verdict.textContent='驗證通過 · 本會真證';
-      sub.textContent='此證號已登錄於本會名冊，資料如下，請與證件正面逐項核對。';
+      sub.textContent='已登錄名冊，請與證件核對。';
     }else{
       verdict.textContent='查無此證 · 視同無效';
-      sub.textContent='「'+String(q).trim()+'」未登錄於本會名冊。編號不符即無效；如有疑問，請洽會長榮德或分會長莊宜萱確認。';
+      sub.textContent='「'+String(q).trim()+'」未登錄名冊，視同無效。有疑問洽會長或分會長。';
     }
     head.appendChild(verdict); head.appendChild(sub);
     top.appendChild(badge); top.appendChild(head);
@@ -701,7 +697,7 @@ body.gate-lock{overflow:hidden}
     var ref=document.getElementById('jref').value.trim()||'自薦';
     var no='YWZ-'+String(Math.floor(1000+Math.random()*9000));
     document.getElementById('mcName').textContent=name;
-    document.getElementById('mcInfo').innerHTML='會員編號：'+no+'<br>所屬：'+branch+'<br>引薦人：'+ref+'<br>申請方式：截圖本證回傳會長或分會長，確認後登錄名冊';
+    document.getElementById('mcInfo').innerHTML='會員編號：'+no+'<br>所屬：'+branch+'<br>引薦人：'+ref+'<br>申請：截圖回傳，確認後登錄名冊';
     var card=document.getElementById('mcard');
     card.classList.add('show');
     card.scrollIntoView({behavior:'smooth',block:'center'});
