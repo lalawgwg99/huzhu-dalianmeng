@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>有我在共修會 — 組織規章</title>
+<title>有我在共修會 — 共修宮</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -14,84 +14,86 @@
 button,[role="button"],select,summary,input{ min-height:44px }
 body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .35s,color .35s;line-height:1.65}
 :root{
-  /* 正式背景定版：B 雲紋暗浮雕（深藍灰底＋低調雲紋） */
   --bg:#0c1116; --bg2:#121a20; --card:#141d24; --card2:#1b2831;
   --ink:#f5ecd7; --muted:#ddd2b8; --line:rgba(201,162,39,.3);
   --accent:#c9a227; --accent2:#e6c65a; --gold:#c9a227; --gold2:#f0d98a;
   --seal:#c9a227; --seal-ink:#0a0a0a; --hero-grad:linear-gradient(160deg,#0a0f14,#16222b 55%,#233845);
   --bg-pattern:radial-gradient(circle at 12% 22%,transparent 0 26px,rgba(180,210,225,.05) 26px 27.5px,transparent 27.5px 52px),radial-gradient(circle at 78% 68%,transparent 0 34px,rgba(180,210,225,.045) 34px 35.5px,transparent 35.5px 68px),radial-gradient(circle at 88% 12%,transparent 0 20px,rgba(180,210,225,.055) 20px 21.5px,transparent 21.5px 40px),radial-gradient(circle at 34% 86%,transparent 0 28px,rgba(180,210,225,.04) 28px 29.5px,transparent 29.5px 56px);
-  --chip:#fff; --shadow:0 18px 40px rgba(0,0,0,.55); --paper:none;
+  --shadow:0 18px 40px rgba(0,0,0,.55);
 }
 body{background-image:var(--bg-pattern);background-attachment:fixed}
 a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 18px 56px}
-/* hero */
-.hero{margin:10px 0 0;position:relative;padding:24px 2px 24px;border-bottom:1px solid var(--line)}
-.hero-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.emblem{width:86px;height:86px;flex:0 0 auto}
-.emblem svg{width:100%;height:100%;display:block}
-.id-emblem{width:38px;height:38px;flex:0 0 auto}
-.id-emblem svg{width:100%;height:100%;display:block}
-.foot-emblem{width:58px;height:58px;margin:0 auto 8px}
-.foot-emblem svg{width:100%;height:100%;display:block}
-.seal{font-family:"Noto Serif TC",serif;background:var(--seal);color:var(--seal-ink);font-weight:900;padding:8px 10px;border-radius:6px;line-height:1.15;text-align:center;font-size:13px;letter-spacing:.12em;transform:rotate(3deg);box-shadow:0 6px 16px rgba(0,0,0,.2)}
-.eyebrow{letter-spacing:.28em;font-size:11px;color:var(--gold2);font-weight:900;margin:18px 0 6px}
-h1{font-family:"Noto Serif TC",serif;font-size:clamp(44px,11vw,76px);line-height:.95;margin:0;letter-spacing:.06em;font-weight:900}
-h1 small{display:block;font-size:clamp(15px,3.6vw,20px);letter-spacing:.42em;margin-top:12px;color:var(--muted);font-weight:700}
-.motto{margin:22px 0 0;font-family:"Noto Serif TC",serif;font-size:clamp(23px,5.2vw,32px);font-weight:900;line-height:1.65;letter-spacing:.04em}
-.motto b{color:var(--gold2);white-space:nowrap}
-.motto .motto-punch{color:var(--gold2)}
-.charter-motto{margin:0 0 20px;padding:24px 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
-.charter-motto .cm-label{font-size:12px;letter-spacing:.34em;color:var(--gold);font-weight:900}
-.charter-motto .cm-text{font-family:"Noto Serif TC",serif;font-size:clamp(21px,4.6vw,27px);font-weight:900;line-height:1.8;letter-spacing:.03em;margin:10px auto 0;max-width:680px}
-.charter-motto .cm-text b{color:var(--gold2);white-space:nowrap}
-.hero-meta{margin-top:20px;line-height:2.05}
-.pill{font-size:14.5px;font-weight:500;color:var(--muted);white-space:nowrap}
-.pill+.pill::before{content:"·";margin:0 10px;color:var(--gold);font-weight:900}
-.pill strong{color:var(--ink)}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+/* ── 首屏：祠堂 ─────────────────────────── */
+.hero{margin:10px 0 0;padding:20px 2px 26px;border-bottom:1px solid var(--line);text-align:center}
+.hero-emblem{width:64px;height:64px;margin:0 auto 8px}
+.hero-emblem svg{width:100%;height:100%;display:block}
+h1{font-family:"Noto Serif TC",serif;font-size:clamp(34px,8.6vw,52px);line-height:1.1;margin:0;letter-spacing:.1em;font-weight:900}
+.motto{margin:10px 0 0;font-family:"Noto Serif TC",serif;font-size:clamp(17px,4.4vw,21px);font-weight:900;letter-spacing:.05em;color:var(--muted)}
+.motto b{color:var(--gold2)}
+/* 祠堂舞台 */
+.stage{position:relative;max-width:560px;margin:10px auto 0;--roof:#575046;--roof2:#575046;--wall:#6a5d4c;--trim:#7d6c52;--step:#5c5142;--flame:.5;--smoke-op:.26;--glow-op:.12;--door-glow:.22}
+.stage[data-level="2"]{--roof:#7a4a38;--roof2:#7a4a38;--wall:#8a6a4e;--trim:#a33327;--step:#6e5136;--flame:.8;--smoke-op:.45;--glow-op:.2;--door-glow:.4}
+.stage[data-level="3"]{--roof:#8c3b2e;--roof2:#a33327;--wall:#7c5a40;--trim:#c9a227;--step:#77572f;--flame:1;--smoke-op:.6;--glow-op:.32;--door-glow:.55}
+.stage[data-level="4"]{--roof:#a87e1e;--roof2:#c9a227;--wall:#8a6a42;--trim:#e6c65a;--step:#7d6434;--flame:1.2;--smoke-op:.75;--glow-op:.45;--door-glow:.7}
+.stage[data-level="5"]{--roof:#c9a227;--roof2:#e6c65a;--wall:#96753f;--trim:#f0d98a;--step:#8a6d38;--flame:1.4;--smoke-op:.9;--glow-op:.6;--door-glow:.85}
+.stage svg{width:100%;height:auto;display:block;overflow:visible}
+.stage .halo{opacity:var(--glow-op);transition:opacity 1s}
+.stage .roof-g{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1s}
+.stage[data-level="1"] .roof-g{transform:rotate(-2.6deg) translateY(3px)}
+.stage .door-glow{opacity:var(--door-glow);transition:opacity 1s}
+.stage .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.5s ease-in-out infinite}
+.stage[data-level="1"] .candle-r{display:none}
+@keyframes flick{0%,100%{transform:scale(var(--flame)) rotate(-2deg)}50%{transform:scale(calc(var(--flame)*1.14)) rotate(2deg) translateY(-1px)}}
+.stage .smoke{fill:none;stroke:#cfd8dc;stroke-width:3.4;stroke-linecap:round;opacity:0;animation:smokeUp 4.6s linear infinite}
+.stage .smoke.s2{animation-delay:1.5s;stroke-width:2.6}
+.stage .smoke.s3{animation-delay:3s;stroke-width:2.6}
+@keyframes smokeUp{0%{opacity:0;transform:translateY(10px)}22%{opacity:var(--smoke-op)}70%{opacity:var(--smoke-op)}100%{opacity:0;transform:translateY(-16px)}}
+.stage[data-level="5"] .shrine-main{animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+/* 等級可見性 */
+.stage[data-level="1"] :is(.gte2,.gte3,.gte4,.only5),
+.stage[data-level="2"] :is(.gte3,.gte4,.only5,.only1),
+.stage[data-level="3"] :is(.gte4,.only5,.only1),
+.stage[data-level="4"] :is(.only5,.only1),
+.stage[data-level="5"] .only1{display:none}
+/* 升級金光 */
+.burst{position:absolute;inset:-8% -4%;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 46%,rgba(240,217,138,.85) 0%,rgba(201,162,39,.38) 34%,transparent 68%)}
+.stage.upgrading .burst{animation:burstA 1.6s ease-out}
+@keyframes burstA{0%{opacity:0;transform:scale(.55)}30%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+.stage.upgrading{--flame:1.7;--smoke-op:.95}
+.stage.upgrading .smoke{animation-duration:1.1s}
+/* 等級與升級 */
+.lv-badge{display:inline-block;font-family:"Noto Serif TC",serif;font-weight:900;font-size:15px;letter-spacing:.22em;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:5px 16px 5px 18px;margin-top:2px}
+.lv-name{font-family:"Noto Serif TC",serif;font-size:clamp(28px,7vw,38px);font-weight:900;letter-spacing:.08em;margin:10px 0 0;line-height:1.2}
+.lv-line{color:var(--muted);font-size:15px;font-weight:500;margin:6px 0 0}
+.assets-line{margin:16px 0 0;font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.14em}
+.assets-line strong{font-family:"Noto Serif TC",serif;font-size:clamp(40px,9vw,54px);color:var(--gold2);letter-spacing:.02em;vertical-align:-6px;margin-left:6px;text-shadow:0 2px 18px rgba(201,162,39,.28)}
+.progress{max-width:460px;margin:16px auto 0}
+.progress-meta{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.progress-meta b{color:var(--ink)}
+.progress-bar{height:10px;border-radius:999px;background:rgba(245,236,215,.12);margin-top:7px;overflow:hidden}
+.progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1s ease}
+.upgrade-btn{margin-top:16px;border:none;border-radius:999px;padding:14px 30px;font-size:17px;font-weight:900;letter-spacing:.1em;font-family:inherit;cursor:pointer;background:rgba(245,236,215,.1);color:var(--muted);min-height:52px}
+.upgrade-btn[disabled]{cursor:not-allowed}
+.upgrade-btn.ready{background:var(--gold);color:var(--seal-ink);box-shadow:0 0 0 0 rgba(201,162,39,.55);animation:pulseGold 1.8s ease-out infinite}
+@keyframes pulseGold{0%{box-shadow:0 0 0 0 rgba(201,162,39,.5)}100%{box-shadow:0 0 0 18px rgba(201,162,39,0)}}
+.lv-track{display:flex;justify-content:center;gap:6px 14px;flex-wrap:wrap;margin-top:18px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+.lv-track span{opacity:.55}
+.lv-track span.on{opacity:1;color:var(--gold2)}
+.lv-track span.done{opacity:.85;color:var(--ink)}
+/* 通用 */
 .btn{border-radius:999px;padding:11px 18px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;font-size:14px;cursor:pointer;background:transparent;color:var(--ink)}
 .btn.primary{background:var(--gold);color:var(--seal-ink);border-color:transparent}
-.btn.link{border-color:transparent;background:transparent;color:var(--gold2);text-decoration:underline;text-underline-offset:5px;padding:11px 8px}
-.fee-strip{margin:0;padding:20px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px 18px;flex-wrap:wrap}
-.fee-strip>div:first-child{flex:1 1 260px;min-width:0}
-.fee-strip .fee-label{font-size:13px;letter-spacing:.18em;color:var(--gold2);font-weight:900}
-.fee-strip .fee-desc{color:var(--muted);font-size:15px;font-weight:500;line-height:1.85;margin-top:6px;overflow-wrap:break-word}
-.fee-strip .fee-amount{flex:0 0 auto}
-.fee-strip .fee-amount{font-family:"Noto Serif TC",serif;font-weight:900;line-height:1;text-align:right}
-.fee-strip .fee-amount strong{font-size:clamp(58px,10vw,76px);color:var(--gold2);letter-spacing:.02em;text-shadow:0 2px 18px rgba(201,162,39,.28)}
-.fee-strip .fee-amount span{display:block;font-size:14px;color:var(--muted);font-weight:700;letter-spacing:.18em;margin-top:8px}
-.pill.assets{font-size:16px}
-.pill.assets strong{font-size:22px;color:var(--gold2);font-family:"Noto Serif TC",serif;letter-spacing:.04em;vertical-align:-2px}
-
-.vertical{position:absolute;right:14px;top:118px;writing-mode:vertical-rl;letter-spacing:.5em;font-family:"Noto Serif TC",serif;color:var(--gold);opacity:.55;font-size:13px;display:none}
-@media(min-width:760px){.vertical{display:block}.hero{padding:40px 4px 34px}}
-/* sections */
-section{margin-top:34px}
+section{margin-top:38px}
 .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
 .sec-head .no{font-family:"Noto Serif TC",serif;color:var(--gold);font-weight:900}
 .sec-head h2{font-family:"Noto Serif TC",serif;font-size:26px;margin:0;letter-spacing:.06em}
 .sec-head p{margin:0;color:var(--muted);font-size:14px;font-weight:700}
-.grid{display:grid;gap:12px}
-@media(min-width:760px){.grid.cols2{grid-template-columns:1fr 1fr}.grid.cols3{grid-template-columns:1fr 1fr 1fr}}
 .card{padding:8px 2px}
 .card h3{margin:0 0 6px;font-family:"Noto Serif TC",serif;font-size:18px}
 .card p,.card li{color:var(--muted);font-size:16px;font-weight:500}
-.card ul{margin:8px 0 0;padding-left:19px}
-/* leaders */
-.leader{display:flex;gap:16px;align-items:center}
-.avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-size:28px;font-weight:900;background:var(--gold);color:var(--seal-ink);flex:0 0 auto;border:3px solid color-mix(in srgb,var(--gold) 55%,white)}
-.leader .role{font-size:12px;letter-spacing:.22em;color:var(--gold);font-weight:900}
-.leader .name{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;line-height:1.1}
-.leader .title{color:var(--muted);font-size:15px;font-weight:500}
-.orglist{display:grid;gap:0}
-@media(min-width:760px){.orglist{grid-template-columns:1fr 1fr}}
-.orgrow{display:flex;gap:14px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--line)}
-.orgrow .rank{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--gold);min-width:44px;text-align:left;padding-top:2px;font-size:15px;line-height:1.3;letter-spacing:.08em}
-.orgrow b{display:block;font-size:17px}
-.orgrow span{color:var(--muted);font-size:15.5px;font-weight:500;line-height:1.6;display:block}
-.orgrow .badge{display:inline-block;font-size:13.5px;font-weight:900;background:var(--gold2);color:#171106;border-radius:999px;padding:3px 11px;margin-left:8px;vertical-align:3px;white-space:nowrap;letter-spacing:.05em;line-height:1.5}
-/* id cards — 會長證（B 朱紅宣紙版定版）：會長證與分會長證是兩張完全獨立的卡，上下排列、中間留空隙 */
+/* 會證 */
 .idshow{max-width:580px;margin:6px auto 0;display:flex;flex-direction:column;gap:18px}
 .idcard{border-radius:16px;padding:18px;position:relative;overflow:hidden}
 .idcard .id-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:900;letter-spacing:.22em;padding-bottom:10px;margin-bottom:14px}
@@ -99,49 +101,39 @@ section{margin-top:34px}
 .idphoto{width:70px;height:70px;border-radius:12px;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;flex:0 0 auto}
 .idcard .id-name{font-family:"Noto Serif TC",serif;font-size:32px;font-weight:900;line-height:1.1}
 .idcard .id-role{font-size:15px;font-weight:700;margin-top:3px}
-.idcard .id-rows{margin-top:14px;font-size:15.5px;font-weight:500;line-height:1.9;padding-right:84px}
-.idcard .id-rows b{font-weight:900}
-.idcard .id-no{font-size:19px;font-weight:900;letter-spacing:.12em}
-.id-seal-row{display:flex;justify-content:flex-end;margin-top:12px}
-.id-seal{position:static;flex:0 0 auto;font-family:"Noto Serif TC",serif;font-weight:900;font-size:12px;letter-spacing:.12em;padding:6px 8px;border-radius:6px;line-height:1.35;text-align:center;transform:rotate(3deg)}
-/* 會長證 — 朱紅宣紙版（正式定版） */
+.id-emblem{width:38px;height:38px;flex:0 0 auto}
+.id-emblem svg{width:100%;height:100%;display:block}
 .id-b{background:#f3e9d2;color:#2b2118;border:1.5px solid #a33327;box-shadow:var(--shadow)}
 .id-b .id-head{border-bottom:2px solid #a33327;color:#a33327}
 .id-b .idphoto{background:#a33327;color:#f7ecd4}
 .id-b .id-role{color:#a33327}
-.id-b .id-rows{color:#5a4632}
-.id-b .id-rows b,.id-b .id-no{color:#2b2118}
-.id-b .id-seal{background:#a33327;color:#f7ecd4}
-/* 防偽：迴紋底紋＋徽章浮水印（墊在文字下層，不蓋關鍵字） */
 .idcard>*{position:relative;z-index:1}
 .idcard::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.09;background:repeating-radial-gradient(circle at 16% 26%,transparent 0 6px,currentColor 6px 6.7px,transparent 6.7px 13px),repeating-radial-gradient(circle at 88% 82%,transparent 0 8px,currentColor 8px 8.7px,transparent 8.7px 17px),repeating-linear-gradient(45deg,transparent 0 9px,currentColor 9px 9.5px,transparent 9.5px 19px)}
 .id-b::before{color:#a33327}
 .idcard::after{content:"";position:absolute;z-index:0;right:-6px;top:46%;transform:translateY(-50%);width:196px;height:196px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23a33327' stroke-width='6.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z'/%3E%3Cpath d='M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z'/%3E%3Cpath d='M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z'/%3E%3Cpath d='M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z'/%3E%3Cpath d='M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z'/%3E%3Cpath d='M50 106 C 71 119, 129 119, 150 106'/%3E%3Cpath d='M64 116 C 81 125, 119 125, 136 116'/%3E%3C/g%3E%3Ctext x='100' y='168' text-anchor='middle' font-family='serif' font-weight='900' font-size='46' fill='%23a33327'%3E%E4%BF%AE%3C/text%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat;opacity:.07;pointer-events:none}
-/* QR 驗證區 */
 .id-foot{display:flex;gap:14px;align-items:flex-end;margin-top:14px}
-.id-foot .id-rows{margin-top:0;padding-right:0;flex:1;min-width:0}
+.id-rows{font-size:15.5px;font-weight:500;line-height:1.9;flex:1;min-width:0;color:#5a4632}
+.id-rows b{font-weight:900;color:#2b2118}
+.id-no{font-size:19px;font-weight:900;letter-spacing:.12em;color:#2b2118}
 .id-qr{text-align:center;flex:0 0 auto}
 .id-qr img{width:74px;height:74px;display:block;border-radius:8px;background:#fff;padding:4px;border:1px solid rgba(0,0,0,.25)}
-.id-qr span{display:block;margin-top:5px;font-size:12.5px;font-weight:900;letter-spacing:.14em}
-.id-b .id-qr span{color:#a33327}
-.id-warn{margin:12px 0 0;font-size:14px;font-weight:900;letter-spacing:.12em;text-align:center;padding:8px 10px;border-radius:9px}
-.id-b .id-warn{background:rgba(163,51,39,.08);border:1px dashed rgba(163,51,39,.55);color:#a33327}
-/* 驗證說明區 */
+.id-qr span{display:block;margin-top:5px;font-size:12.5px;font-weight:900;letter-spacing:.14em;color:#a33327}
+.id-warn{margin:12px 0 0;font-size:14px;font-weight:900;letter-spacing:.12em;text-align:center;padding:8px 10px;border-radius:9px;background:rgba(163,51,39,.08);border:1px dashed rgba(163,51,39,.55);color:#a33327}
+.id-seal-row{display:flex;justify-content:flex-end;margin-top:12px}
+.id-seal{font-family:"Noto Serif TC",serif;font-weight:900;font-size:12px;letter-spacing:.12em;padding:6px 8px;border-radius:6px;line-height:1.35;text-align:center;transform:rotate(3deg);background:#a33327;color:#f7ecd4}
+/* 驗證查詢 */
 .vrow{display:flex;gap:12px;align-items:baseline;padding:11px 10px;border-top:1px dashed var(--line);font-size:15.5px;border-radius:10px}
 .vrow>b{font-family:"Noto Serif TC",serif;color:var(--gold2);font-size:17px;letter-spacing:.08em;white-space:nowrap}
 .vrow span{color:var(--muted);font-weight:500}
 .vrow span b{color:var(--ink)}
 .vrow .vok{color:#9ed492}
 .vrow:target{background:rgba(201,162,39,.16);outline:1.5px solid var(--gold)}
-/* 會員驗證查詢 */
 .vf-form{display:flex;gap:10px;flex-wrap:wrap}
 .vf-form input{flex:1 1 220px;min-width:0;font-size:17px;letter-spacing:.04em}
 .vf-form .btn{flex:0 0 auto}
-.vf-hint{margin:10px 0 0;color:var(--muted);font-size:14px;font-weight:500}
 .vf-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .vf-quick span{font-size:13.5px;font-weight:700;color:var(--muted)}
 .vf-chip{border:none;background:rgba(201,162,39,.13);color:var(--gold2);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:900;letter-spacing:.08em;cursor:pointer;min-height:44px}
-.vf-chip:active{background:rgba(201,162,39,.18)}
 .vf-result{display:none;margin-top:16px;border-radius:16px;padding:18px;position:relative;overflow:hidden}
 .vf-result.show{display:block}
 .vf-result.ok{background:var(--hero-grad);border:1.5px solid var(--gold);box-shadow:var(--shadow)}
@@ -163,7 +155,7 @@ section{margin-top:34px}
 .vf-row .v.st{color:#9ed492}
 .vf-note{margin:12px 0 0;font-size:14.5px;font-weight:500;color:var(--muted);line-height:1.7}
 .vf-note b{color:var(--ink)}
-/* charter accordion */
+/* 規章摺疊 */
 details{border-top:1px solid var(--line)}
 details:last-of-type{border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;padding:17px 2px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:18.5px}
@@ -173,48 +165,35 @@ summary i{font-style:normal;color:var(--gold);font-size:22px;line-height:1}
 .articles p{margin:8px 0;color:var(--muted);font-size:16px;font-weight:500}
 .articles p b{color:var(--ink)}
 .articles .art-no{color:var(--gold);font-weight:900;font-family:"Noto Serif TC",serif;margin-right:6px}
-/* ten rules */
 .rules{display:grid;gap:0}
 @media(min-width:700px){.rules{grid-template-columns:1fr 1fr;column-gap:34px}}
 .rule{display:flex;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}
 .rule .n{font-family:"Noto Serif TC",serif;font-size:22px;font-weight:900;color:var(--gold);line-height:1}
 .rule b{display:block;font-size:16.5px}
 .rule span{color:var(--muted);font-size:15px;font-weight:500}
-/* 最重要幫規 — 置頂金框強調 */
-.top-rule{padding:26px 6px 24px;margin-bottom:6px;text-align:center;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
-.top-rule .tr-label{display:inline-block;color:var(--gold2);font-weight:900;font-size:13px;letter-spacing:.34em;line-height:1.4}
-.top-rule .tr-main{font-family:"Noto Serif TC",serif;font-size:clamp(26px,6vw,36px);font-weight:900;line-height:1.4;letter-spacing:.05em;margin:12px 0 6px;color:var(--ink)}
-.top-rule .tr-main b{color:var(--gold2)}
-.top-rule .tr-sub{color:var(--muted);font-size:15.5px;font-weight:500;line-height:1.8;margin:0 auto;max-width:620px}
-.top-rule .tr-sub b{color:var(--ink)}
-.hero-toprule{margin:16px 0 0;display:block;font-size:14.5px;font-weight:700;color:var(--gold2);letter-spacing:.06em;line-height:1.7}
-.hero-toprule b{color:var(--ink)}
-/* oath */
-.oath{padding:26px 6px;text-align:center;position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.oath p{font-family:"Noto Serif TC",serif;font-size:17px;line-height:2;max-width:640px;margin:10px auto}
-.oath .stamp{display:none;margin:12px auto 0;width:92px;height:92px;border:3px solid #c0392b;color:#c0392b;border-radius:8px;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;letter-spacing:.15em;transform:rotate(-8deg);font-size:15px;line-height:1.4;background:rgba(255,255,255,.06)}
-.oath.done .stamp{display:grid}
-/* form */
-.form{display:grid;gap:10px}
+.top-rule{padding:22px 6px;margin-bottom:6px;text-align:center;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);font-family:"Noto Serif TC",serif;font-size:clamp(19px,5vw,24px);font-weight:900;letter-spacing:.04em;line-height:1.6}
+.top-rule b{color:var(--gold2)}
+.fold>summary{font-size:20px;padding:20px 2px}
+.fold>summary small{font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.1em;margin-left:10px;white-space:nowrap}
+.fold-body{padding:2px 0 10px}
+summary:focus-visible,.btn:focus-visible,.upgrade-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* 入會表單 */
+.form{display:grid;gap:10px;max-width:640px}
 input,select{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:11px 13px;font-size:16px}
 label{font-size:14px;font-weight:700;color:var(--muted)}
-.membercard{display:none;margin-top:14px;border:1.5px solid var(--gold);border-radius:16px;padding:18px;background:var(--hero-grad);position:relative}
+.join-note{color:var(--muted);font-size:15px;font-weight:500;margin:0 0 12px;line-height:1.7}
+.join-note b{color:var(--ink)}
+.membercard{display:none;margin-top:14px;border:1.5px solid var(--gold);border-radius:16px;padding:18px;background:var(--hero-grad);position:relative;max-width:640px}
 .membercard.show{display:block}
 .membercard .mc-name{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900}
 .membercard small{color:var(--muted);letter-spacing:.2em}
-.steps{display:grid;gap:8px;margin-bottom:14px}
-@media(min-width:700px){.steps{grid-template-columns:1fr 1fr 1fr}}
-.step{display:flex;gap:10px;align-items:flex-start;padding:11px 2px}
-.step .sn{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--seal-ink);background:var(--gold);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:14px;flex:0 0 auto;line-height:1}
-.step b{display:block;font-size:15px;line-height:1.35}
-.step span{color:var(--muted);font-size:13.5px;font-weight:500;line-height:1.5;display:block}
-.join-note{color:var(--muted);font-size:15px;font-weight:500;margin:0 0 12px;line-height:1.7}
-.join-note b{color:var(--ink)}
 .mc-shot{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font-size:15px;line-height:1.7;color:var(--ink);padding-right:86px}
 .mc-shot b{color:var(--gold2)}
-footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13.5px;font-weight:500;text-align:center;line-height:1.9}
-.notice{font-size:13.5px;font-weight:500;color:var(--muted);text-align:center;margin-top:8px}
-/* 留言板 — 開放排版、細線分隔，不用框 */
+.seal{font-family:"Noto Serif TC",serif;background:var(--seal);color:var(--seal-ink);font-weight:900;padding:8px 10px;border-radius:6px;line-height:1.15;text-align:center;font-size:13px;letter-spacing:.12em;transform:rotate(3deg);box-shadow:0 6px 16px rgba(0,0,0,.2)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13.5px;font-weight:500;text-align:center;line-height:1.9}
+.foot-emblem{width:58px;height:58px;margin:0 auto 8px}
+.foot-emblem svg{width:100%;height:100%;display:block}
+/* 留言板 */
 .board-intro{margin:0 0 20px;color:var(--muted);font-size:16px;font-weight:500}
 .board-form{display:grid;gap:14px;max-width:720px}
 .board-form label{display:block;margin-bottom:2px}
@@ -237,12 +216,6 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
 .msg-name{font-family:"Noto Serif TC",serif;font-size:17.5px;font-weight:900;letter-spacing:.06em;color:var(--gold2)}
 .msg-time{color:var(--muted);font-size:12.5px;font-weight:500;letter-spacing:.06em}
 .msg-text{margin:5px 0 0;font-size:16.5px;line-height:1.85;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
-/* 規章摺疊 — 預設收合，點標題展開 */
-.fold>summary{font-size:20px;padding:20px 2px}
-.fold>summary small{font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.1em;margin-left:10px;white-space:nowrap}
-.fold-body{padding:2px 0 10px}
-.fold-body .charter-motto{margin-bottom:6px}
-summary:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 /* 入門視窗 */
 body.gate-lock{overflow:hidden}
 .gate{position:fixed;inset:0;z-index:200;background:var(--bg);background-image:var(--bg-pattern);display:flex;align-items:center;justify-content:center;padding:20px 20px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;transition:opacity .6s ease}
@@ -262,7 +235,13 @@ body.gate-lock{overflow:hidden}
 .gate-reply.show{display:block}
 .gate-note{margin:16px 0 0;color:var(--muted);font-size:14px;font-weight:500;letter-spacing:.08em}
 @media(max-width:560px){.gate-btns{flex-direction:column;align-items:stretch}.gate-btn{flex:0 0 auto;max-width:none;width:100%;height:54px}}
-@media(prefers-reduced-motion:reduce){.gate{transition:none}}
+@media(prefers-reduced-motion:reduce){
+  .gate{transition:none}
+  .stage .flame,.stage .smoke,.stage[data-level="5"] .shrine-main,.upgrade-btn.ready{animation:none}
+  .stage .smoke{opacity:var(--smoke-op)}
+  .stage.upgrading .burst{animation:none;opacity:0}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
@@ -279,7 +258,7 @@ body.gate-lock{overflow:hidden}
         <button class="gate-btn" type="button" data-gate="days">共修百日</button>
       </div>
       <p class="gate-reply" id="gateReply" role="status" aria-live="polite"></p>
-      <p class="gate-note" id="gateNote">二選其一，皆可入門；選了，就是自己人。</p>
+      <p class="gate-note" id="gateNote">贊助金錢，是添香火；共修百日，是修行。二選其一，皆可入門。</p>
     </div>
   </div>
   <script>
@@ -297,8 +276,8 @@ body.gate-lock{overflow:hidden}
       var t=ev.target, b=(t&&t.closest)?t.closest('[data-gate]'):null;
       if(!b) return;
       var msg=b.getAttribute('data-gate')==='money'
-        ? '財庫長已記下，功德無量，請進'
-        : '百日之約立下，明日開始算起，請進';
+        ? '香火已記下，功德無量，請進'
+        : '修行之約立下，明日開始算起，請進';
       try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
       btns.style.display='none'; q.style.display='none'; note.style.display='none';
       reply.textContent=msg; reply.classList.add('show');
@@ -313,74 +292,125 @@ body.gate-lock{overflow:hidden}
 
 <div class="wrap">
 
-  <!-- HERO -->
+  <!-- 首屏：祠堂 -->
   <header class="hero">
-    <div class="hero-top">
-      <div class="emblem" role="img" aria-label="有我在共修會盟徽：金線蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="4"/><circle cx="100" cy="100" r="87" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".65"/><g fill="none" stroke="#e6c65a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"><path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/><path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/><path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/><path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/><path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/><path d="M50 106 C 71 119, 129 119, 150 106"/><path d="M64 116 C 81 125, 119 125, 136 116"/></g><text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f0d98a">修</text></svg></div>
-      <div class="seal">有我在共修會<br>總會之印</div>
+    <div class="hero-emblem" role="img" aria-label="有我在共修會盟徽：金線蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="4"/><circle cx="100" cy="100" r="87" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".65"/><g fill="none" stroke="#e6c65a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"><path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/><path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/><path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/><path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/><path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/><path d="M50 106 C 71 119, 129 119, 150 106"/><path d="M64 116 C 81 125, 119 125, 136 116"/></g><text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f0d98a">修</text></svg></div>
+    <h1>有我在共修會</h1>
+    <p class="motto">入會結義，不在血緣，在 <b>共修</b>。</p>
+
+    <div class="stage" id="shrineStage" data-level="1">
+      <svg viewBox="0 0 420 330" role="img" aria-label="本會祠堂：隨香火錢升級而莊嚴">
+        <defs>
+          <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f0d98a" stop-opacity=".55"/>
+            <stop offset="55%" stop-color="#c9a227" stop-opacity=".18"/>
+            <stop offset="100%" stop-color="#c9a227" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="flameGrad" cx="50%" cy="70%" r="60%">
+            <stop offset="0%" stop-color="#fff3c4"/>
+            <stop offset="45%" stop-color="#f5b942"/>
+            <stop offset="100%" stop-color="#e07b24"/>
+          </radialGradient>
+        </defs>
+        <circle class="halo" cx="210" cy="150" r="122" fill="url(#glowGrad)"/>
+        <g class="gte4" stroke="#f0d98a" stroke-width="2.4" stroke-linecap="round" opacity=".65">
+          <path d="M210 6 v16"/><path d="M96 34 l9 13"/><path d="M324 34 l-9 13"/><path d="M42 108 h17"/><path d="M361 108 h17"/>
+        </g>
+        <g class="shrine-main">
+          <!-- 上層屋頂（Lv3 起） -->
+          <g class="gte3">
+            <path d="M118 86 L210 34 L302 86 L280 97 L210 53 L140 97 Z" fill="var(--roof2)"/>
+            <circle cx="210" cy="28" r="6.5" fill="#f0d98a"/>
+          </g>
+          <!-- 主屋頂 -->
+          <g class="roof-g">
+            <path d="M52 144 L210 66 L368 144 L334 158 L210 93 L86 158 Z" fill="var(--roof)"/>
+            <path d="M120 118 L210 76 L300 118" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="2.4"/>
+            <path d="M152 132 L210 103 L268 132" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="2.2"/>
+            <g class="only1">
+              <polygon points="268,104 306,122 288,133 254,116" fill="#3d362c"/>
+              <path d="M282 108 l7 12 l-6 8 l9 9" fill="none" stroke="#241f18" stroke-width="2.2"/>
+              <path d="M96 128 l10 8 l-5 9" fill="none" stroke="#241f18" stroke-width="2"/>
+            </g>
+            <g class="gte4" fill="#f0d98a">
+              <circle cx="58" cy="140" r="6"/><circle cx="362" cy="140" r="6"/><circle cx="210" cy="70" r="5.5"/>
+            </g>
+          </g>
+          <!-- 牆身 -->
+          <rect x="138" y="140" width="144" height="120" fill="var(--wall)"/>
+          <rect x="138" y="140" width="13" height="120" fill="var(--trim)"/>
+          <rect x="269" y="140" width="13" height="120" fill="var(--trim)"/>
+          <path class="only1" d="M163 152 l9 13 l-6 11 l11 13 l-4 12" fill="none" stroke="rgba(20,14,8,.55)" stroke-width="2.2"/>
+          <g class="only1" stroke="#d7dee2" stroke-width="1.2" opacity=".55" fill="none">
+            <path d="M138 140 L172 147 M138 140 L164 162 M138 140 L146 172"/>
+            <path d="M146 143 C 154 151, 162 154, 170 155 M143 152 C 149 158, 155 161, 162 163"/>
+          </g>
+          <!-- 門與匾 -->
+          <rect x="186" y="178" width="48" height="82" fill="#0d0a07"/>
+          <rect class="door-glow" x="190" y="182" width="40" height="74" fill="#f5b942"/>
+          <rect x="182" y="148" width="56" height="23" fill="var(--trim)"/>
+          <text x="210" y="166" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="16" fill="#171106">修</text>
+          <!-- 燈籠（Lv3 起） -->
+          <g class="gte3">
+            <path d="M99 158 v10 M321 158 v10" stroke="#c9a227" stroke-width="2"/>
+            <circle cx="99" cy="180" r="11.5" fill="#c0392b"/>
+            <circle cx="321" cy="180" r="11.5" fill="#c0392b"/>
+            <circle cx="99" cy="180" r="11.5" fill="#f5b942" opacity=".35"/>
+            <circle cx="321" cy="180" r="11.5" fill="#f5b942" opacity=".35"/>
+          </g>
+          <!-- 階梯與地 -->
+          <rect x="150" y="260" width="120" height="10" fill="var(--step)"/>
+          <rect x="138" y="270" width="144" height="10" fill="var(--step)" opacity=".75"/>
+          <ellipse cx="210" cy="294" rx="152" ry="15" fill="rgba(201,162,39,.07)"/>
+          <!-- 蠟燭 -->
+          <g transform="translate(112,244)">
+            <ellipse class="flame" cx="0" cy="-13" rx="5.4" ry="10" fill="url(#flameGrad)"/>
+            <rect x="-5.5" y="0" width="11" height="22" rx="2" fill="#a33327"/>
+          </g>
+          <g class="candle-r" transform="translate(308,244)">
+            <ellipse class="flame" cx="0" cy="-13" rx="5.4" ry="10" fill="url(#flameGrad)"/>
+            <rect x="-5.5" y="0" width="11" height="22" rx="2" fill="#a33327"/>
+          </g>
+          <!-- 香爐與香煙 -->
+          <g stroke="#8a6d3b" stroke-width="2.4" stroke-linecap="round">
+            <path d="M204 250 v-13 M210 250 v-16 M216 250 v-13"/>
+          </g>
+          <path d="M-24 252 L24 252 L15 266 L-15 266 Z" fill="var(--trim)" transform="translate(210,0)"/>
+          <path class="smoke s1" d="M210 232 C 197 205, 224 188, 211 160 C 200 137, 219 120, 210 94"/>
+          <path class="smoke s2" d="M196 234 C 186 212, 204 196, 195 172 C 187 152, 201 138, 195 116"/>
+          <path class="smoke s3 gte3" d="M224 234 C 234 212, 216 196, 225 172 C 233 152, 219 138, 225 116"/>
+          <!-- 祥雲（Lv5） -->
+          <g class="only5" fill="#e8f0f2" opacity=".85">
+            <ellipse cx="66" cy="292" rx="46" ry="13"/>
+            <ellipse cx="112" cy="300" rx="38" ry="11"/>
+            <ellipse cx="354" cy="292" rx="46" ry="13"/>
+            <ellipse cx="308" cy="300" rx="38" ry="11"/>
+          </g>
+          <g class="gte4" fill="#f0d98a">
+            <path d="M74 62 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6 Z"/>
+            <path d="M346 62 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6 Z"/>
+          </g>
+        </g>
+      </svg>
+      <div class="burst" aria-hidden="true"></div>
     </div>
-    <div class="eyebrow">創立於 民國 115 年 · 高雄</div>
-    <h1>有我在共修會<small>COUNT ON ME FELLOWSHIP</small></h1>
-    <p class="motto">入會結義，不在血緣，在 <b>共修</b>。<br>有福同享，有難同當；有事一呼，八方來援——<span class="motto-punch">除了借錢，那個先寫借據。</span></p>
-    <div><span class="hero-toprule">⚑ 最重要幫規：<b>與會長共修需提早預約</b>，未預約者恕不接待</span></div>
-    <div class="hero-meta">
-      <span class="pill">創會會長 <strong>榮德</strong></span>
-      <span class="pill">分會長 <strong>莊宜萱</strong></span>
-      <span class="pill">會訓 <strong>忠義 · 互助 · 守時</strong></span>
-      <span class="pill assets">組織總財產 <strong>NT$ 100</strong></span>
+
+    <span class="lv-badge" id="lvBadge">LEVEL 1</span>
+    <h2 class="lv-name" id="lvName">破舊小祠堂</h2>
+    <p class="lv-line" id="lvLine">屋漏偏逢連夜雨，香火不滅。</p>
+    <p class="assets-line">香火錢<strong id="assetsNum">NT$ 100</strong></p>
+
+    <div class="progress" id="progressBox">
+      <div class="progress-meta"><span>下一級：<b id="nextName">香火小廟</b></span><span><b id="progText">100 / 500</b> · <b id="progPct">20%</b></span></div>
+      <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
     </div>
-    <div class="hero-actions">
-      <a class="btn primary" href="#board">留句話</a>
-      <a class="btn link" href="#org">組織架構</a>
-      <a class="btn link" href="#verify">驗證查詢</a>
-      <a class="btn link" href="#join">申請入會</a>
-    </div>
+    <button class="upgrade-btn" id="upgradeBtn" type="button" disabled>升級</button>
+    <div class="lv-track" id="lvTrack" aria-label="升級之路"></div>
   </header>
 
-  <!-- 組織總財產 -->
-  <div class="fee-strip" aria-label="組織總財產">
-    <div>
-      <div class="fee-label">組織總財產</div>
-      <div class="fee-desc">有我在，不是口號，是有人在你最難的時候，伸出一隻手。你的每一份捐獻，都是讓這隻手一直都在的理由。多少不重要，重要的是你沒有讓兄弟一個人扛。</div>
-    </div>
-    <div class="fee-amount"><strong>NT$ 100</strong></div>
-  </div>
-
-
-  <!-- 宗旨 -->
-  <section>
-    <div class="sec-head"><span class="no">壹</span><h2>本會宗旨</h2></div>
-    <div class="grid cols3">
-      <div class="card"><h3>結義互助</h3><p>喜事道賀，難事聲援。紅白帖不缺席，搬家缺人先找本會。</p></div>
-      <div class="card"><h3>以茶會友</h3><p>定期聚會聯誼。談不攏，先吃飯。</p></div>
-      <div class="card"><h3>行事有矩</h3><p>依規章辦事，會長不例外。遲到照罰請飲料。</p></div>
-    </div>
-  </section>
-
-  <!-- 組織架構 -->
-  <section id="org">
-    <div class="sec-head"><span class="no">貳</span><h2>組織架構</h2></div>
-
-    <div class="grid cols2">
-      <div class="card leader">
-        <div class="avatar">榮</div>
-        <div>
-          <div class="role">創會會長 · 總舵主</div>
-          <div class="name">榮德</div>
-          <div class="title">創辦人、最高負責人。主持大會，對外代表本會。</div>
-        </div>
-      </div>
-      <div class="card leader">
-        <div class="avatar">萱</div>
-        <div>
-          <div class="role">分會長</div>
-          <div class="name">莊宜萱</div>
-          <div class="title">襄助會長、主持分會。會長不在時代理。</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sec-head" style="margin-top:22px"><span class="no">證</span><h2 style="font-size:21px">幹部會證</h2></div>
+  <!-- 會證 -->
+  <section id="cards">
+    <div class="sec-head"><span class="no">壹</span><h2>幹部會證</h2></div>
     <div class="idshow">
       <div class="idcard id-b">
         <div class="id-head"><span>有我在共修會</span><span class="id-emblem" role="img" aria-label="盟徽：金線蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="#a33327" stroke-width="6"/><g fill="none" stroke="#a33327" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/><path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/><path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/><path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/><path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/><path d="M50 106 C 71 119, 129 119, 150 106"/><path d="M64 116 C 81 125, 119 125, 136 116"/></g><text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#a33327">修</text></svg></span><span>會長證</span></div>
@@ -422,43 +452,26 @@ body.gate-lock{overflow:hidden}
         <div class="id-seal-row"><div class="id-seal">有我在<br>共修會印</div></div>
       </div>
     </div>
-
-    <div class="card" style="margin-top:16px">
-      <h3>證件驗證</h3>
-      <p>比對<b style="color:var(--ink)">姓名、職位、證號</b>，相符且有效才是真證。</p>
-      <div class="vrow" id="verify-ywz-001"><b>YWZ-001</b><span>姓名 <b>榮德</b>　·　職位 <b>會長</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
-      <div class="vrow" id="verify-ywz-002"><b>YWZ-002</b><span>姓名 <b>莊宜萱</b>　·　職位 <b>分會長</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
-      <div class="vrow" id="verify-ywz-003"><b>YWZ-003</b><span>姓名 <b>李瑜芳</b>　·　職位 <b>軍師</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
-    </div>
-
-    <div style="height:12px"></div>
-    <div class="orglist">
-      <div class="orgrow"><div class="rank">軍師</div><div><b>軍師（智囊長）<span class="badge">李瑜芳</span></b><span>出謀劃策、調解紛爭。吵架先找軍師，軍師說誰錯，誰請客。</span></div></div>
-      <div class="orgrow"><div class="rank">香主</div><div><b>香主（儀典長）<span class="badge">虛位以待</span></b><span>主持入會宣誓、聚會儀節、茶陣暗號。</span></div></div>
-      <div class="orgrow"><div class="rank">先鋒</div><div><b>先鋒官（活動長）<span class="badge">虛位以待</span></b><span>訂位、探路、試吃。先鋒踩過的雷，全會不必再踩。</span></div></div>
-      <div class="orgrow"><div class="rank">草鞋</div><div><b>草鞋（聯絡長）<span class="badge">虛位以待</span></b><span>揪團、催人、找失蹤會員。未讀追到讀為止。</span></div></div>
-      <div class="orgrow"><div class="rank">財庫</div><div><b>財庫長（財務）<span class="badge">虛位以待</span></b><span>管會費與公款，帳目每月公開。私用者逐出會門，請全會吃飯謝罪。</span></div></div>
-      <div class="orgrow"><div class="rank">執事</div><div><b>執事（總務）<span class="badge">招募中</span></b><span>場地、器材、紀錄。</span></div></div>
-    </div>
-    <p class="notice">分會由分會長提報、會長核定；分會規章不得牴觸本規章。</p>
   </section>
 
-  <!-- 會員驗證查詢 -->
+  <!-- 信徒驗證查詢 -->
   <section id="verify">
-    <div class="sec-head"><span class="no">驗</span><h2>會員驗證查詢</h2></div>
+    <div class="sec-head"><span class="no">貳</span><h2>信徒驗證查詢</h2></div>
     <div class="card">
       <form class="vf-form" id="vfForm">
         <input id="vfInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="輸入證號（如 YWZ-001）或姓名" aria-label="證號或姓名">
         <button class="btn primary" type="submit">查詢驗證</button>
       </form>
-      <p class="vf-hint">可打 YWZ-001、YWZ001、001，或姓名。</p>
       <div class="vf-quick"><span>快速查詢：</span>
         <button class="vf-chip" type="button" data-q="YWZ-001">YWZ-001 榮德</button>
         <button class="vf-chip" type="button" data-q="YWZ-002">YWZ-002 莊宜萱</button>
         <button class="vf-chip" type="button" data-q="YWZ-003">YWZ-003 李瑜芳</button>
       </div>
       <div class="vf-result" id="vfResult" role="status" aria-live="polite"></div>
-      <p class="vf-note">名冊共 <b>3</b> 人。查無即<b>未登錄、視同無效</b>。</p>
+      <p class="vf-note">信徒名冊共 <b>3</b> 人。查無即<b>未登錄、視同無效</b>。</p>
+      <div class="vrow" id="verify-ywz-001"><b>YWZ-001</b><span>姓名 <b>榮德</b>　·　職位 <b>會長</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
+      <div class="vrow" id="verify-ywz-002"><b>YWZ-002</b><span>姓名 <b>莊宜萱</b>　·　職位 <b>分會長</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
+      <div class="vrow" id="verify-ywz-003"><b>YWZ-003</b><span>姓名 <b>李瑜芳</b>　·　職位 <b>軍師</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
     </div>
   </section>
 
@@ -479,44 +492,40 @@ body.gate-lock{overflow:hidden}
     <div class="board-list" id="boardList"></div>
   </section>
 
-  <!-- 誓詞 -->
-  <section>
-    <div class="sec-head"><span class="no">肆</span><h2>入會誓詞</h2></div>
-    <div class="oath" id="oathBox">
-      <p>「我自願加入有我在共修會，<br>遵守會規，敬重會長與分會長，<br>對會員以誠相待，有福同享，有難同當。<br>若違此誓——自罰三杯，請全會吃飯，<br>絕無怨言。」</p>
-      <button class="btn primary" type="button" id="oathBtn">我已朗讀，當眾宣誓</button>
-      <div class="stamp">宣誓<br>生效</div>
-    </div>
-  </section>
-
-  <!-- 茶陣暗號 -->
-  <section>
-    <div class="sec-head"><span class="no">伍</span><h2>茶陣與切口</h2></div>
-    <div class="grid cols3">
-      <div class="card"><h3>單鞭陣</h3><p>茶壺置中、杯列一線：「有事直說」。</p></div>
-      <div class="card"><h3>雙龍陣</h3><p>兩杯對列：「歡迎新朋友」。分會長親斟一杯。</p></div>
-      <div class="card"><h3>本會切口・運勢</h3><p>問：『今日運勢如何？』答：『共修，命就順。』對得上，是自己人；對不上，先請他吃飯再說。</p></div>
-      <div class="card"><h3>本會切口・風向</h3><p>問：『今日風向如何？』答：『互助，風就順。』對得上，是自己人；對不上，先請他吃飯再說。</p></div>
+  <!-- 申請入會 -->
+  <section id="join">
+    <div class="sec-head"><span class="no">肆</span><h2>申請入會</h2></div>
+    <div class="card">
+      <p class="join-note">填表產生信徒證，<b>截圖傳會長榮德或分會長莊宜萱</b>，確認後登錄名冊。不線上收件。</p>
+      <form class="form" id="joinForm">
+        <div><label for="jname">姓名</label><input id="jname" required placeholder="例：王小明" autocomplete="name"></div>
+        <div><label for="jbranch">意屬單位</label>
+          <select id="jbranch">
+            <option>總會（會長 榮德 直轄）</option>
+            <option>分會（分會長 莊宜萱 主持）</option>
+          </select>
+        </div>
+        <div><label for="jref">引薦人</label><input id="jref" placeholder="引薦信徒姓名（無可填：自薦）"></div>
+        <button class="btn primary" type="submit" style="width:100%">產生我的信徒證</button>
+      </form>
+      <div class="membercard" id="mcard">
+        <small>有我在共修會 · 信徒證</small>
+        <div class="mc-name" id="mcName">—</div>
+        <div id="mcInfo" style="color:var(--muted);font-size:14px;line-height:1.8"></div>
+        <div class="mc-shot"><b>請截圖</b>傳給會長榮德或分會長莊宜萱，確認後登錄名冊。</div>
+        <div class="seal" style="position:absolute;right:14px;bottom:14px">有我在印</div>
+      </div>
     </div>
   </section>
 
   <!-- 規章 -->
   <section id="charter">
-    <div class="sec-head"><span class="no">陸</span><h2>規章與會規</h2><p>想看再展開</p></div>
+    <div class="sec-head"><span class="no">伍</span><h2>規章與會規</h2><p>想看再展開</p></div>
 
-    <div class="top-rule" role="note" aria-label="最重要幫規">
-      <span class="tr-label">最 重 要 幫 規</span>
-      <div class="tr-main">與會長共修<b>需提早預約</b></div>
-      <p class="tr-sub">此為全會第一幫規，位階高於十大會規。會長行程滿檔、共修一位難求，<b>未預約者恕不接待</b>；欲共修者請提前向<b>分會長莊宜萱</b>登記時段，經會長確認後始得入席——臨時敲門者，先在門外喝茶等候。</p>
-    </div>
+    <div class="top-rule" role="note" aria-label="最重要幫規">最重要幫規：與會長共修<b>需提早預約</b>，未預約者恕不接待</div>
     <details class="fold">
       <summary><span>組織規章<small>全八章 · 二十五條</small></span><i>＋</i></summary>
       <div class="fold-body">
-    <div class="charter-motto" aria-label="結義會訓">
-      <div class="cm-label">結 義 會 訓</div>
-      <p class="cm-text">入會結義，不在血緣，在 <b>共修</b>。<br>有福同享，有難同當；有事一呼，八方來援——<b>除了借錢，那個先寫借據。</b></p>
-    </div>
-
     <details>
       <summary>第一章　總則 <i>＋</i></summary>
       <div class="articles">
@@ -536,12 +545,12 @@ body.gate-lock{overflow:hidden}
     </details>
 
     <details>
-      <summary>第三章　會員 <i>＋</i></summary>
+      <summary>第三章　信徒 <i>＋</i></summary>
       <div class="articles">
-        <p><span class="art-no">第七條</span><b>入會資格</b>　認同宗旨、品行端正、講義氣、不放鴿子，經會員一名引薦得申請入會。</p>
-        <p><span class="art-no">第八條</span><b>入會儀式</b>　當眾朗讀誓詞、與全會乾杯（茶或飲料），由香主登錄名冊，始為正式會員。</p>
+        <p><span class="art-no">第七條</span><b>入會資格</b>　認同宗旨、品行端正、講義氣、不放鴿子，經信徒一名引薦得申請入會。</p>
+        <p><span class="art-no">第八條</span><b>入會儀式</b>　當眾朗讀誓詞、與全會乾杯（茶或飲料），由香主登錄名冊，始為正式信徒。</p>
         <p><span class="art-no">第九條</span><b>權利</b>　發言、提案、表決、被聲援。生日當月全會祝福，會長親自點歌一首。</p>
-        <p><span class="art-no">第十條</span><b>義務</b>　遵守規章、繳會費、出席重要聚會。重要公告已讀不回逾三日，草鞋得連環叩。</p>
+        <p><span class="art-no">第十條</span><b>義務</b>　遵守規章、繳香火錢、出席重要聚會。重要公告已讀不回逾三日，草鞋得連環叩。</p>
       </div>
     </details>
 
@@ -551,7 +560,7 @@ body.gate-lock{overflow:hidden}
         <p><span class="art-no">第十一條</span>置<b>會長一人，由榮德擔任創會會長</b>，綜理全會、對外代表本會。</p>
         <p><span class="art-no">第十二條</span>置<b>分會長一人，由莊宜萱擔任</b>，襄助會長、主持分會。會長不能視事時由分會長代理，決議同效。</p>
         <p><span class="art-no">第十三條</span>置軍師、香主、先鋒官、草鞋、財庫長、執事各一人，由會長遴聘，分會長得推薦。出缺一個月內補實。</p>
-        <p><span class="art-no">第十四條</span>會員大會為最高決議機關。平日會務由會長決行，分會由分會長決行，重大事項提大會追認。</p>
+        <p><span class="art-no">第十四條</span>信徒大會為最高決議機關。平日會務由會長決行，分會由分會長決行，重大事項提大會追認。</p>
       </div>
     </details>
 
@@ -567,7 +576,7 @@ body.gate-lock{overflow:hidden}
     <details>
       <summary>第六章　經費 <i>＋</i></summary>
       <div class="articles">
-        <p><span class="art-no">第十八條</span><b>經費來源</b>　會費、聚會分攤、捐獻與贊助。有我在，不是口號，是有人在你最難的時候，伸出一隻手。你的每一份捐獻，都是讓這隻手一直都在的理由。多少不重要，重要的是你沒有讓兄弟一個人扛。捐獻自願，不設下限、不附條件、不以金額論地位。收支由財庫長記帳，每月公開查核。</p>
+        <p><span class="art-no">第十八條</span><b>經費來源</b>　香火錢、聚會分攤與贊助。香火錢即組織總財產，是祠堂升級的根本：添得越多，祠堂越莊嚴。贊助自願，不設下限、不附條件、不以金額論地位。收支由財庫長記帳，每月公開查核。</p>
         <p><span class="art-no">第十九條</span>公款由財庫長保管，每月公開收支。單筆逾三千元經會長核准，逾一萬元經大會決議。</p>
       </div>
     </details>
@@ -575,7 +584,7 @@ body.gate-lock{overflow:hidden}
     <details>
       <summary>第七章　紀律與獎懲 <i>＋</i></summary>
       <div class="articles">
-        <p><span class="art-no">第二十條</span><b>三不戒律</b>　不出賣會員、不內鬨拆台、不放鴿子。違者議處。</p>
+        <p><span class="art-no">第二十條</span><b>三不戒律</b>　不出賣信徒、不內鬨拆台、不放鴿子。違者議處。</p>
         <p><span class="art-no">第二十一條</span><b>罰則</b>　違紀罰「三杯六請」：自請三杯飲料認錯，請全會吃一頓。屢犯者逐出會門、除名、踢出群組。</p>
         <p><span class="art-no">第二十二條</span><b>獎勵</b>　熱心會務、急公好義者，頒榮譽狀，年度大會公開表揚。</p>
       </div>
@@ -602,7 +611,7 @@ body.gate-lock{overflow:hidden}
       <div class="rule"><div class="n">五</div><div><b>帳目分明</b><span>公私分開，借貸寫清。</span></div></div>
       <div class="rule"><div class="n">六</div><div><b>不放鴿子</b><span>報名就來，來不了早講。</span></div></div>
       <div class="rule"><div class="n">七</div><div><b>以和為貴</b><span>可以吵，吵完一起吃飯。</span></div></div>
-      <div class="rule"><div class="n">八</div><div><b>尊長扶幼</b><span>照顧新人，老會員不擺架子。</span></div></div>
+      <div class="rule"><div class="n">八</div><div><b>尊長扶幼</b><span>照顧新人，老信徒不擺架子。</span></div></div>
       <div class="rule"><div class="n">九</div><div><b>群組禮儀</b><span>重要公告要回，半夜不洗版。</span></div></div>
       <div class="rule"><div class="n">十</div><div><b>退會自由</b><span>好聚好散，退會不結仇。</span></div></div>
     </div>
@@ -610,60 +619,103 @@ body.gate-lock{overflow:hidden}
     </details>
   </section>
 
-  <!-- 入會 -->
-  <section id="join">
-    <div class="sec-head"><span class="no">柒</span><h2>申請入會</h2></div>
-    <div class="card">
-      <div class="steps" aria-label="申請三步驟">
-        <div class="step"><div class="sn">1</div><div><b>填寫</b><span>姓名、單位、引薦人。</span></div></div>
-        <div class="step"><div class="sn">2</div><div><b>產生會員證</b><span>按下方按鈕。</span></div></div>
-        <div class="step"><div class="sn">3</div><div><b>截圖回傳</b><span>傳給會長或分會長。</span></div></div>
-      </div>
-      <p class="join-note"><b>不線上收件。</b>產生會員證後截圖傳<b>會長榮德</b>或<b>分會長莊宜萱</b>，確認後登錄名冊。</p>
-      <form class="form" id="joinForm">
-        <div><label for="jname">姓名</label><input id="jname" required placeholder="例：王小明" autocomplete="name"></div>
-        <div><label for="jbranch">意屬單位</label>
-          <select id="jbranch">
-            <option>總會（會長 榮德 直轄）</option>
-            <option>分會（分會長 莊宜萱 主持）</option>
-          </select>
-        </div>
-        <div><label for="jref">引薦人</label><input id="jref" placeholder="引薦會員姓名（無可填：自薦）"></div>
-        <button class="btn primary" type="submit" style="width:100%">產生我的會員證</button>
-      </form>
-      <div class="membercard" id="mcard">
-        <small>有我在共修會 · 會員證</small>
-        <div class="mc-name" id="mcName">—</div>
-        <div id="mcInfo" style="color:var(--muted);font-size:14px;line-height:1.8"></div>
-        <div class="mc-shot"><b>請截圖</b>傳給會長榮德或分會長莊宜萱，確認後登錄名冊。</div>
-        <div class="seal" style="position:absolute;right:14px;bottom:14px">有我在印</div>
-      </div>
-    </div>
-  </section>
-
   <footer>
     <div class="foot-emblem" role="img" aria-label="有我在共修會盟徽：金線蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="4"/><circle cx="100" cy="100" r="87" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".65"/><g fill="none" stroke="#e6c65a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"><path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/><path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/><path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/><path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/><path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/><path d="M50 106 C 71 119, 129 119, 150 106"/><path d="M64 116 C 81 125, 119 125, 136 116"/></g><text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f0d98a">修</text></svg></div>
-    有我在共修會 · 會長 榮德 · 分會長 莊宜萱<br>
-    規章自民國 115 年 11 月 30 日起施行
+    有我在共修會 · 會長 榮德 · 分會長 莊宜萱
   </footer>
 </div>
 
 <script>
 (function(){
+  /* ── 宗教升級系統 ─────────────────────────────
+     香火錢＝組織總財產。改這裡的數字，祠堂等級與升級按鈕跟著變。 */
+  var ASSETS = 100;
+  var LEVELS = [
+    {name:'破舊小祠堂', need:0,     line:'屋漏偏逢連夜雨，香火不滅。'},
+    {name:'香火小廟',   need:500,   line:'香煙裊裊，總算有個樣子。'},
+    {name:'莊嚴寶殿',   need:2000,  line:'紅牆金瓦，燈籠高掛。'},
+    {name:'金身聖殿',   need:10000, line:'金光四射，香火鼎盛。'},
+    {name:'天上共修宮', need:50000, line:'祥雲托宮，共修成真。'}
+  ];
+  var stage=document.getElementById('shrineStage'),
+      badge=document.getElementById('lvBadge'),
+      lvName=document.getElementById('lvName'),
+      lvLine=document.getElementById('lvLine'),
+      assetsNum=document.getElementById('assetsNum'),
+      nextName=document.getElementById('nextName'),
+      progText=document.getElementById('progText'),
+      progPct=document.getElementById('progPct'),
+      progFill=document.getElementById('progFill'),
+      progressBox=document.getElementById('progressBox'),
+      upBtn=document.getElementById('upgradeBtn'),
+      track=document.getElementById('lvTrack');
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  // 目前等級：已晉升到的等級（初始依香火錢可達的最低狀態 Lv1 起）
+  var level=1;
+  function maxLevel(){
+    var m=1;
+    for(var i=0;i<LEVELS.length;i++){ if(ASSETS>=LEVELS[i].need) m=i+1; }
+    return m;
+  }
+  function render(){
+    var cur=LEVELS[level-1], next=LEVELS[level]||null;
+    stage.setAttribute('data-level',String(level));
+    badge.textContent='LEVEL '+level+' / 5';
+    lvName.textContent=cur.name;
+    lvLine.textContent=cur.line;
+    assetsNum.textContent='NT$ '+fmt(ASSETS);
+    track.innerHTML='';
+    LEVELS.forEach(function(L,i){
+      var s=document.createElement('span');
+      s.textContent='Lv'+(i+1)+' '+L.name;
+      if(i+1===level) s.className='on';
+      else if(i+1<level) s.className='done';
+      track.appendChild(s);
+    });
+    if(next){
+      progressBox.style.display='';
+      nextName.textContent=next.name;
+      var pct=Math.min(100,Math.floor(ASSETS/next.need*100));
+      progText.textContent=fmt(ASSETS)+' / '+fmt(next.need);
+      progPct.textContent=pct+'%';
+      progFill.style.width=pct+'%';
+      if(ASSETS>=next.need){
+        upBtn.disabled=false;
+        upBtn.classList.add('ready');
+        upBtn.textContent='晉升 '+next.name+' ↑';
+      }else{
+        upBtn.disabled=true;
+        upBtn.classList.remove('ready');
+        upBtn.textContent='晉升 '+next.name+' · 還差 '+fmt(next.need-ASSETS)+' 元';
+      }
+    }else{
+      progressBox.style.display='none';
+      upBtn.disabled=true;
+      upBtn.classList.remove('ready');
+      upBtn.textContent='已達最高等級 · 天上共修宮';
+    }
+  }
+  upBtn.addEventListener('click',function(){
+    var next=LEVELS[level];
+    if(!next || ASSETS<next.need || level>=maxLevel()) return;
+    upBtn.disabled=true;
+    stage.classList.add('upgrading');
+    setTimeout(function(){
+      level++;
+      render();
+      stage.classList.remove('upgrading');
+      stage.scrollIntoView({behavior:'smooth',block:'center'});
+    },1600);
+  });
+  render();
+
   // accordion icon toggle
   document.querySelectorAll('details').forEach(function(d){
     var icon=d.querySelector('summary i');
     function sync(){ if(icon) icon.textContent=d.open?'－':'＋'; }
     d.addEventListener('toggle',sync); sync();
   });
-  // oath
-  var oathBtn=document.getElementById('oathBtn'), box=document.getElementById('oathBox');
-  oathBtn.addEventListener('click',function(){
-    box.classList.add('done');
-    oathBtn.textContent='✅ 宣誓完成，歡迎入會';
-    oathBtn.disabled=true; oathBtn.style.opacity='.85';
-  });
-  // member verification lookup
+  // 信徒驗證查詢
   var ROSTER=[
     {no:'YWZ-001',name:'榮德',role:'會長 · 創會會長',branch:'總會',issued:'民國 115 年 11 月 30 日',status:'有效（現任）'},
     {no:'YWZ-002',name:'莊宜萱',role:'分會長',branch:'分會',issued:'民國 115 年 11 月 30 日',status:'有效（現任）'},
@@ -694,7 +746,7 @@ body.gate-lock{overflow:hidden}
     vfResult.innerHTML='';
     vfResult.className='vf-result show '+(m?'ok':'bad');
     var top=document.createElement('div'); top.className='vf-top';
-    var badge=document.createElement('div'); badge.className='vf-badge'; badge.textContent=m?'✓':'✕';
+    var bd=document.createElement('div'); bd.className='vf-badge'; bd.textContent=m?'✓':'✕';
     var head=document.createElement('div');
     var verdict=document.createElement('div'); verdict.className='vf-verdict';
     var sub=document.createElement('div'); sub.className='vf-sub';
@@ -706,7 +758,7 @@ body.gate-lock{overflow:hidden}
       sub.textContent='「'+String(q).trim()+'」未登錄名冊，視同無效。有疑問洽會長或分會長。';
     }
     head.appendChild(verdict); head.appendChild(sub);
-    top.appendChild(badge); top.appendChild(head);
+    top.appendChild(bd); top.appendChild(head);
     vfResult.appendChild(top);
     if(m){
       var rows=document.createElement('div'); rows.className='vf-rows';
@@ -732,7 +784,6 @@ body.gate-lock{overflow:hidden}
       vfShow(chip.getAttribute('data-q'));
     });
   });
-  // QR 掃描連入（#verify-ywz-001 / #verify-ywz-002 / #verify-ywz-003）時同步顯示查詢結果
   (function(){
     var h=(location.hash||'').toLowerCase();
     if(h==='#verify-ywz-001') vfShow('YWZ-001',true);
@@ -820,7 +871,7 @@ body.gate-lock{overflow:hidden}
     });
     load();
   })();
-  // member card
+  // 信徒證產生（截圖制）
   document.getElementById('joinForm').addEventListener('submit',function(e){
     e.preventDefault();
     var name=document.getElementById('jname').value.trim();
@@ -829,7 +880,7 @@ body.gate-lock{overflow:hidden}
     var ref=document.getElementById('jref').value.trim()||'自薦';
     var no='YWZ-'+String(Math.floor(1000+Math.random()*9000));
     document.getElementById('mcName').textContent=name;
-    document.getElementById('mcInfo').innerHTML='會員編號：'+no+'<br>所屬：'+branch+'<br>引薦人：'+ref+'<br>申請：截圖回傳，確認後登錄名冊';
+    document.getElementById('mcInfo').innerHTML='信徒編號：'+no+'<br>所屬：'+branch+'<br>引薦人：'+ref+'<br>申請：截圖回傳，確認後登錄名冊';
     var card=document.getElementById('mcard');
     card.classList.add('show');
     card.scrollIntoView({behavior:'smooth',block:'center'});
