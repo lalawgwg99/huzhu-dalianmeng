@@ -3,52 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>有我在共修會 — 共修宮</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box} html{scroll-behavior:smooth}
-button,[role="button"],select,summary,input{ min-height:44px }
-body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .35s,color .35s;line-height:1.65}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+button,[role="button"],select,summary,input{min-height:44px}
 :root{
-  /* 色階分層——每色只有一個角色：
-     1 背景層 深墨藍灰（最暗最退）／2 內容層 淡灰金內文＋暗灰說明
-     3 重點層 亮金只給：等級徽章、香火錢數字、升級進度條
-     4 行動層 朱紅只給：升級鈕、留言送出、申請入會 */
+  /* 色階分層：近黑墨底／骨白字／血朱紅只給行動與血印／暗金只給香火錢、等級、進度／燭火暖橙唯一暖光 */
   --bg:#0a0908; --bg2:#100d0b; --card:#141010; --card2:#1a1411;
   --ink:#e6dcc4; --muted:#a89a7d; --faint:#6f6450;
   --line:rgba(230,220,196,.14);
   --gold:#b98a2e; --gold2:#e8c86a; --gold-dim:#8a7a52;
   --action:#b3122a; --action-ink:#f6ead2;
-  --seal:#b3122a; --seal-ink:#f3e9d2; --hero-grad:linear-gradient(165deg,#0a0908,#170d0c 58%,#241110);
-  --bg-pattern:radial-gradient(ellipse 120% 70% at 50% 0%,rgba(179,18,42,.07),transparent 55%),radial-gradient(ellipse 90% 60% at 50% 115%,rgba(0,0,0,.75),transparent 60%); --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  --seal:#b3122a; --seal-ink:#f3e9d2;
+  --paper:#e3bc55; --paper2:#c99b34; --paper-ink:#8f0f22; --paper-text:#3a2410;
+  --hero-grad:linear-gradient(165deg,#0a0908,#170d0c 58%,#241110);
   --shadow:0 18px 40px rgba(0,0,0,.55);
 }
-body{background-image:var(--noise),var(--bg-pattern);background-attachment:fixed}
+body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:clip}
 html,body{overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 16px 56px;position:relative;z-index:1}
-/* ── 首屏：祠堂 ─────────────────────────── */
-.hero{margin:10px 0 0;padding:20px 2px 26px;border-bottom:1px solid var(--line);text-align:center}
-.hero-emblem{width:64px;height:64px;margin:0 auto 8px}
-.hero-emblem svg{width:100%;height:100%;display:block}
-h1{font-family:"Noto Serif TC",serif;font-size:clamp(34px,8.6vw,52px);line-height:1.1;margin:0;letter-spacing:.1em;font-weight:900}
-.motto{margin:10px 0 0;font-family:"Noto Serif TC",serif;font-size:clamp(17px,4.4vw,21px);font-weight:900;letter-spacing:.05em;color:var(--muted)}
-.motto b{color:var(--gold-dim)}
-/* 祠堂舞台 */
-.stage{position:relative;max-width:560px;margin:10px auto 0;--roof:#575046;--roof2:#575046;--wall:#6a5d4c;--trim:#7d6c52;--step:#5c5142;--flame:.5;--smoke-op:.26;--glow-op:.12;--door-glow:.22}
+section{margin-top:38px}
+section[id],details[id],header[id]{scroll-margin-top:76px}
+.btn{border-radius:999px;padding:11px 18px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;font-size:14px;cursor:pointer;background:transparent;color:var(--ink)}
+.btn.primary{background:var(--action);color:var(--action-ink);border-color:transparent;box-shadow:0 0 18px rgba(179,18,42,.35)}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.sec-head .no{font-family:"Noto Serif TC",serif;color:var(--action);font-weight:900}
+.sec-head h2{font-family:"Noto Serif TC",serif;font-size:26px;margin:0;letter-spacing:.1em}
+.card{padding:8px 2px}
+.card p,.card li{color:var(--muted);font-size:16px;font-weight:500}
+
+/* ══ 首屏：全螢幕祭壇場景 ══ */
+.scene{position:relative;min-height:100svh;overflow:hidden;text-align:center;
+  background:linear-gradient(180deg,#070505 0%,#0d0708 42%,#170b0b 72%,#0a0908 100%)}
+.scene-sky{position:absolute;inset:0;pointer-events:none}
+.stars{position:absolute;inset:0;opacity:.55;animation:starTwinkle 7s ease-in-out infinite alternate;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%,rgba(230,220,196,.8),transparent 60%),
+    radial-gradient(1px 1px at 28% 9%,rgba(230,220,196,.6),transparent 60%),
+    radial-gradient(1.5px 1.5px at 44% 22%,rgba(230,220,196,.5),transparent 60%),
+    radial-gradient(1px 1px at 63% 12%,rgba(230,220,196,.7),transparent 60%),
+    radial-gradient(1.5px 1.5px at 78% 26%,rgba(230,220,196,.55),transparent 60%),
+    radial-gradient(1px 1px at 90% 14%,rgba(230,220,196,.65),transparent 60%),
+    radial-gradient(1px 1px at 6% 38%,rgba(230,220,196,.45),transparent 60%),
+    radial-gradient(1.5px 1.5px at 95% 42%,rgba(230,220,196,.4),transparent 60%),
+    radial-gradient(1px 1px at 35% 34%,rgba(230,220,196,.4),transparent 60%),
+    radial-gradient(1px 1px at 70% 38%,rgba(230,220,196,.45),transparent 60%)}
+@keyframes starTwinkle{from{opacity:.32}to{opacity:.62}}
+.blood-moon{position:absolute;left:50%;top:4.5%;width:min(74vw,430px);aspect-ratio:1;border-radius:50%;
+  transform:translateX(-50%);
+  background:
+    radial-gradient(circle at 38% 34%,rgba(0,0,0,.20) 0 7%,transparent 8%),
+    radial-gradient(circle at 62% 58%,rgba(0,0,0,.16) 0 10%,transparent 11%),
+    radial-gradient(circle at 52% 76%,rgba(0,0,0,.14) 0 6%,transparent 7%),
+    radial-gradient(circle at 50% 46%,#c22338 0%,#961126 46%,#660b1b 78%,#470714 100%);
+  box-shadow:0 0 90px 26px rgba(179,18,42,.34),0 0 220px 80px rgba(179,18,42,.14);
+  animation:moonPulse 9s ease-in-out infinite alternate}
+@keyframes moonPulse{from{filter:brightness(.94)}to{filter:brightness(1.08)}}
+.mountains{position:absolute;left:0;width:100%;display:block}
+.mountains.back{bottom:16%;height:36%;opacity:.85}
+.mountains.front{bottom:0;height:27%}
+.fog{position:absolute;left:-25%;width:150%;height:120px;pointer-events:none;
+  background:radial-gradient(ellipse 42% 100% at 30% 50%,rgba(214,205,188,.13),transparent 70%),
+             radial-gradient(ellipse 38% 100% at 68% 50%,rgba(214,205,188,.10),transparent 70%)}
+.fog.f1{bottom:17%;animation:fogDrift 30s ease-in-out infinite alternate}
+.fog.f2{bottom:4%;height:150px;opacity:.8;animation:fogDrift 42s ease-in-out infinite alternate-reverse}
+@keyframes fogDrift{from{transform:translateX(-4.5%)}to{transform:translateX(4.5%)}}
+#smokeCanvas{position:absolute;inset:0;width:100%;height:100%}
+.scene-inner{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:26px 16px 64px}
+.hero-emblem{width:58px;height:58px;margin:0 auto 6px;animation:emblemFloat 6s ease-in-out infinite}
+.hero-emblem svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 14px rgba(201,162,39,.35))}
+@keyframes emblemFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+h1{font-family:"Noto Serif TC",serif;font-size:clamp(36px,9.4vw,58px);line-height:1.12;margin:0;letter-spacing:.2em;text-indent:.2em;font-weight:900;
+  text-shadow:0 0 30px rgba(179,18,42,.5),0 3px 0 rgba(0,0,0,.6)}
+.motto{margin:10px 0 0;font-family:"Noto Serif TC",serif;font-size:clamp(17px,4.4vw,21px);font-weight:900;letter-spacing:.08em;color:var(--muted)}
+.motto b{color:var(--action)}
+/* 祭壇 */
+.altar{position:relative;max-width:560px;margin:6px auto 0}
+.ritual-floor{position:absolute;left:50%;bottom:-4%;width:118%;aspect-ratio:1;transform:translateX(-50%) rotateX(64deg);
+  pointer-events:none;opacity:.85;filter:drop-shadow(0 0 16px rgba(179,18,42,.55))}
+.ritual-floor svg{width:100%;height:100%;display:block;animation:ritualSpin 70s linear infinite}
+@keyframes ritualSpin{to{transform:rotate(360deg)}}
+.talisman{position:absolute;top:6%;width:36px;padding:12px 0 18px;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,var(--paper),var(--paper2));color:var(--paper-ink);text-align:center;
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:20px;line-height:1.55;letter-spacing:.1em;
+  writing-mode:vertical-rl;box-shadow:0 10px 24px rgba(0,0,0,.6);transform-origin:50% 0;border-radius:2px}
+.talisman::before{content:"";display:block;width:15px;height:15px;margin:0 auto 9px;border:2.5px solid var(--paper-ink);border-radius:50%}
+.talisman.l{left:-6px;animation:sway 5.2s ease-in-out infinite}
+.talisman.r{right:-6px;animation:sway 6.3s ease-in-out infinite reverse}
+@keyframes sway{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+@media(max-width:560px){.talisman{width:29px;font-size:16px;top:4%}.talisman.l{left:-2px}.talisman.r{right:-2px}}
+.blood-seal{position:absolute;right:46px;top:9%;z-index:3;transform:rotate(8deg);
+  border:2.5px solid var(--action);color:var(--action);border-radius:6px;padding:7px 9px;
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:15px;line-height:1.3;letter-spacing:.14em;
+  background:rgba(179,18,42,.07);box-shadow:inset 0 0 0 1px rgba(179,18,42,.4);pointer-events:none;
+  animation:sealGlow 5s ease-in-out infinite alternate}
+@keyframes sealGlow{from{box-shadow:inset 0 0 0 1px rgba(179,18,42,.35),0 0 0 rgba(179,18,42,0)}to{box-shadow:inset 0 0 0 1px rgba(179,18,42,.6),0 0 18px rgba(179,18,42,.35)}}
+@media(max-width:560px){.blood-seal{font-size:13px;top:8%;right:38px}}
+/* 祠堂舞台（等級邏輯保留） */
+.stage{position:relative;z-index:2;--roof:#575046;--roof2:#575046;--wall:#6a5d4c;--trim:#7d6c52;--step:#5c5142;--flame:.5;--smoke-op:.26;--glow-op:.12;--door-glow:.22}
 .stage[data-level="2"]{--roof:#7a4a38;--roof2:#7a4a38;--wall:#8a6a4e;--trim:#a33327;--step:#6e5136;--flame:.8;--smoke-op:.45;--glow-op:.2;--door-glow:.4}
 .stage[data-level="3"]{--roof:#8c3b2e;--roof2:#a33327;--wall:#7c5a40;--trim:#c9a227;--step:#77572f;--flame:1;--smoke-op:.6;--glow-op:.32;--door-glow:.55}
 .stage[data-level="4"]{--roof:#a87e1e;--roof2:#c9a227;--wall:#8a6a42;--trim:#e6c65a;--step:#7d6434;--flame:1.2;--smoke-op:.75;--glow-op:.45;--door-glow:.7}
 .stage[data-level="5"]{--roof:#c9a227;--roof2:#e6c65a;--wall:#96753f;--trim:#f0d98a;--step:#8a6d38;--flame:1.4;--smoke-op:.9;--glow-op:.6;--door-glow:.85}
 .stage svg{width:100%;height:auto;display:block;overflow:visible}
-.stage .halo{opacity:var(--glow-op);transition:opacity 1s}
+.stage .halo{opacity:var(--glow-op);transform-box:fill-box;transform-origin:50% 50%;animation:haloBreath 4.6s ease-in-out infinite alternate}
+@keyframes haloBreath{from{transform:scale(.96)}to{transform:scale(1.07)}}
 .stage .roof-g{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1s}
 .stage[data-level="1"] .roof-g{transform:rotate(-2.6deg) translateY(3px)}
-.stage .door-glow{opacity:var(--door-glow);transition:opacity 1s}
+.stage .door-glow{opacity:var(--door-glow);transition:opacity 1s;animation:doorBreath 5.4s ease-in-out infinite alternate}
+@keyframes doorBreath{from{filter:brightness(.9)}to{filter:brightness(1.18)}}
 .stage .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.5s ease-in-out infinite}
 .stage[data-level="1"] .candle-r{display:none}
 @keyframes flick{0%,100%{transform:scale(var(--flame)) rotate(-2deg)}50%{transform:scale(calc(var(--flame)*1.14)) rotate(2deg) translateY(-1px)}}
@@ -58,49 +128,199 @@ h1{font-family:"Noto Serif TC",serif;font-size:clamp(34px,8.6vw,52px);line-heigh
 @keyframes smokeUp{0%{opacity:0;transform:translateY(10px)}22%{opacity:var(--smoke-op)}70%{opacity:var(--smoke-op)}100%{opacity:0;transform:translateY(-16px)}}
 .stage[data-level="5"] .shrine-main{animation:floaty 5s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-/* 等級可見性 */
 .stage[data-level="1"] :is(.gte2,.gte3,.gte4,.only5),
 .stage[data-level="2"] :is(.gte3,.gte4,.only5,.only1),
 .stage[data-level="3"] :is(.gte4,.only5,.only1),
 .stage[data-level="4"] :is(.only5,.only1),
 .stage[data-level="5"] .only1{display:none}
-/* 升級金光 */
+.stage .lanterns{opacity:.6;transition:opacity 1s;animation:lanternGlow 4.2s ease-in-out infinite alternate}
+.stage[data-level="3"] .lanterns,.stage[data-level="4"] .lanterns,.stage[data-level="5"] .lanterns{opacity:1}
+@keyframes lanternGlow{from{filter:brightness(.92)}to{filter:brightness(1.16)}}
 .burst{position:absolute;inset:-8% -4%;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 46%,rgba(255,190,110,.85) 0%,rgba(255,132,48,.38) 34%,transparent 68%)}
 .stage.upgrading .burst{animation:burstA 1.6s ease-out}
 @keyframes burstA{0%{opacity:0;transform:scale(.55)}30%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
 .stage.upgrading{--flame:1.7;--smoke-op:.95}
 .stage.upgrading .smoke{animation-duration:1.1s}
+/* 法器：香爐與銅鈴 */
+.tool-btn{position:absolute;z-index:4;border:none;background:transparent;cursor:pointer;padding:6px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:13px;letter-spacing:.3em;text-indent:.3em}
+.tool-btn svg{display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.censer-btn{left:50%;bottom:-26px;transform:translateX(-50%)}
+.censer-btn svg{width:74px;height:auto}
+.censer-btn .censer-glow{animation:censerPulse 3.6s ease-in-out infinite alternate}
+@keyframes censerPulse{from{opacity:.35}to{opacity:.8}}
+.bell-btn{right:8%;bottom:6%}
+.bell-btn svg{width:46px;height:auto;transform-origin:50% 6%}
+.bell-btn.ringing svg{animation:bellSwing 1.6s ease-in-out}
+@keyframes bellSwing{0%,100%{transform:rotate(0)}15%{transform:rotate(16deg)}35%{transform:rotate(-13deg)}55%{transform:rotate(9deg)}75%{transform:rotate(-5deg)}}
+.bell-ripple{position:absolute;right:calc(8% + 10px);bottom:9%;width:34px;height:34px;border:2px solid rgba(232,200,106,.75);
+  border-radius:50%;pointer-events:none;z-index:3;animation:rippleOut 1.7s ease-out forwards}
+@keyframes rippleOut{from{transform:scale(.4);opacity:.9}to{transform:scale(4.6);opacity:0}}
+@media(max-width:560px){.bell-btn{right:2%}.censer-btn svg{width:64px}}
+.float-word{position:absolute;z-index:6;pointer-events:none;font-family:"Noto Serif TC",serif;font-weight:900;
+  color:var(--gold2);font-size:19px;letter-spacing:.14em;text-shadow:0 0 14px rgba(232,200,106,.6),0 2px 4px rgba(0,0,0,.8);
+  animation:floatUp 1.9s ease-out forwards;white-space:nowrap}
+.float-word.red{color:#ff5d73;text-shadow:0 0 14px rgba(179,18,42,.8),0 2px 4px rgba(0,0,0,.8)}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,8px)}16%{opacity:1}100%{opacity:0;transform:translate(-50%,-64px)}}
 /* 等級與升級 */
-.lv-badge{display:inline-block;font-family:"Noto Serif TC",serif;font-weight:900;font-size:15px;letter-spacing:.22em;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:5px 16px 5px 18px;margin-top:2px}
-.lv-name{font-family:"Noto Serif TC",serif;font-size:clamp(28px,7vw,38px);font-weight:900;letter-spacing:.08em;margin:10px 0 0;line-height:1.2}
+.lv-badge{display:inline-block;font-family:"Noto Serif TC",serif;font-weight:900;font-size:15px;letter-spacing:.22em;color:var(--gold2);
+  border:1px solid rgba(179,18,42,.55);border-radius:999px;padding:5px 16px 5px 18px;margin-top:34px;background:rgba(10,9,8,.55)}
+.lv-name{font-family:"Noto Serif TC",serif;font-size:clamp(28px,7vw,38px);font-weight:900;letter-spacing:.1em;margin:10px 0 0;line-height:1.2}
 .lv-line{color:var(--muted);font-size:15px;font-weight:500;margin:6px 0 0}
-.assets-line{margin:16px 0 0;font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.14em}
-.assets-line strong{font-family:"Noto Serif TC",serif;font-size:clamp(46px,11vw,62px);color:var(--gold2);letter-spacing:.02em;vertical-align:-7px;margin-left:6px;text-shadow:0 2px 18px rgba(201,162,39,.28)}
-.progress{max-width:460px;margin:16px auto 0}
+.assets-line{margin:14px 0 0;font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.14em}
+.assets-line strong{font-family:"Noto Serif TC",serif;font-size:clamp(46px,11vw,62px);color:var(--gold2);letter-spacing:.02em;vertical-align:-7px;margin-left:6px;text-shadow:0 2px 22px rgba(201,162,39,.4)}
+.progress{max-width:460px;margin:14px auto 0}
 .progress-meta{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700;color:var(--muted);letter-spacing:.06em}
 .progress-meta b{color:var(--ink)}
 .progress-bar{height:10px;border-radius:999px;background:rgba(186,180,164,.14);margin-top:7px;overflow:hidden}
-.progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1s ease}
-.upgrade-btn{margin-top:16px;border:none;border-radius:999px;padding:14px 30px;font-size:17px;font-weight:900;letter-spacing:.1em;font-family:inherit;cursor:pointer;background:rgba(163,158,144,.13);color:#a39d8e;min-height:52px}
-.upgrade-btn[disabled]{cursor:not-allowed}
-.upgrade-btn.ready{background:var(--action);color:var(--action-ink);box-shadow:0 0 0 0 rgba(216,64,28,.55);animation:pulseAction 1.8s ease-out infinite}
+.progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1s ease;box-shadow:0 0 12px rgba(232,200,106,.55)}
+.upgrade-btn{position:relative;margin-top:16px;border:none;border-radius:999px;padding:14px 30px;font-size:17px;font-weight:900;letter-spacing:.1em;font-family:inherit;cursor:pointer;background:rgba(163,158,144,.13);color:#a39d8e;min-height:52px}
+.upgrade-btn.ready{background:var(--action);color:var(--action-ink);animation:pulseAction 1.8s ease-out infinite}
 @keyframes pulseAction{0%{box-shadow:0 0 0 0 rgba(216,64,28,.5)}100%{box-shadow:0 0 0 18px rgba(216,64,28,0)}}
-.lv-track{display:flex;justify-content:center;gap:6px 14px;flex-wrap:wrap;margin-top:18px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+.upgrade-btn.shake{animation:btnShake .55s ease-in-out}
+@keyframes btnShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.donate-line{max-width:520px;margin:18px auto 0;color:var(--muted);font-size:15px;font-weight:500;line-height:1.9}
+.donate-line b{color:var(--ink)}
+.lv-track{display:flex;justify-content:center;gap:6px 14px;flex-wrap:wrap;margin-top:6px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;padding-bottom:16px}
 .lv-track span{opacity:.55}
 .lv-track span.on{opacity:1;color:var(--gold-dim)}
 .lv-track span.done{opacity:.85;color:var(--ink)}
-/* 通用 */
-.btn{border-radius:999px;padding:11px 18px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;font-size:14px;cursor:pointer;background:transparent;color:var(--ink)}
-.btn.primary{background:var(--action);color:var(--action-ink);border-color:transparent}
-section{margin-top:38px}
-.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
-.sec-head .no{font-family:"Noto Serif TC",serif;color:var(--gold-dim);font-weight:900}
-.sec-head h2{font-family:"Noto Serif TC",serif;font-size:26px;margin:0;letter-spacing:.06em}
-.sec-head p{margin:0;color:var(--muted);font-size:14px;font-weight:700}
-.card{padding:8px 2px}
-.card h3{margin:0 0 6px;font-family:"Noto Serif TC",serif;font-size:18px}
-.card p,.card li{color:var(--muted);font-size:16px;font-weight:500}
-/* 會證 */
+.scroll-hint{position:absolute;left:50%;top:calc(100svh - 44px);transform:translateX(-50%);z-index:2;color:var(--faint);
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:13px;letter-spacing:.4em;text-indent:.4em;
+  animation:hintBob 2.8s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+@keyframes hintBob{0%,100%{transform:translate(-50%,0);opacity:.55}50%{transform:translate(-50%,7px);opacity:1}}
+</style>
+<style>
+/* ══ sticky chips＋時辰月相 ══ */
+.chips{position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;
+  padding:10px 122px 10px 16px;background:linear-gradient(180deg,rgba(10,9,8,.97),rgba(10,9,8,.9));backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(179,18,42,.4)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;
+  border:1px solid rgba(230,220,196,.22);border-radius:999px;color:var(--muted);text-decoration:none;
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:15px;letter-spacing:.18em;white-space:nowrap}
+.chip:active,.chip.on{color:var(--action-ink);background:var(--action);border-color:var(--action)}
+.clock{position:absolute;right:0;top:0;bottom:0;display:inline-flex;align-items:center;gap:7px;color:var(--muted);
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:14px;letter-spacing:.14em;white-space:nowrap;
+  padding:0 14px 0 30px;background:linear-gradient(90deg,transparent,rgba(10,9,8,.97) 34%)}
+.clock .shichen{color:var(--ink)}
+.clock svg{display:block}
+/* ══ 經文跑馬燈橫帶 ══ */
+.mantra-band{overflow:hidden;border-top:1px solid rgba(179,18,42,.35);border-bottom:1px solid rgba(179,18,42,.35);
+  padding:12px 0;background:rgba(12,8,8,.6);margin-top:34px}
+.mantra-track{display:flex;width:max-content;animation:mantraMove 36s linear infinite;
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;letter-spacing:.42em;color:rgba(230,220,196,.34);white-space:nowrap}
+.mantra-track b{color:rgba(255,93,115,.72);font-weight:900}
+@keyframes mantraMove{to{transform:translateX(-50%)}}
+/* ══ 捲動浮現 ══ */
+.reveal{opacity:0;transform:translateY(38px);filter:blur(9px);transition:opacity 1.05s ease,transform 1.05s ease,filter 1.05s ease}
+.reveal.in{opacity:1;transform:none;filter:none}
+/* ══ 側邊香：捲動進度 ══ */
+.incense-progress{position:fixed;right:3px;top:50%;transform:translateY(-50%);z-index:40;width:11px;height:42vh;
+  pointer-events:none;display:flex;flex-direction:column;align-items:center}
+.incense-progress .stick{position:relative;width:3px;flex:1;border-radius:2px;
+  background:linear-gradient(180deg,#5c4632,#3d2c1e);overflow:visible}
+.incense-progress .burnt{position:absolute;top:0;left:0;width:100%;height:calc(var(--burn,0)*100%);
+  background:linear-gradient(180deg,transparent,#8a7a68);border-radius:2px}
+.incense-progress .ember{position:absolute;left:50%;top:calc(var(--burn,0)*100%);width:7px;height:7px;border-radius:50%;
+  transform:translate(-50%,-50%);background:radial-gradient(circle,#ffd9a0,#ff7a2a 55%,rgba(255,90,20,0) 78%);
+  box-shadow:0 0 12px 4px rgba(255,122,42,.55);animation:emberPulse 2.6s ease-in-out infinite alternate}
+@keyframes emberPulse{from{filter:brightness(.85)}to{filter:brightness(1.3)}}
+.incense-progress .wisp{position:absolute;left:50%;top:calc(var(--burn,0)*100% - 26px);width:10px;height:26px;
+  transform:translateX(-50%);border-radius:50%;opacity:.35;
+  background:radial-gradient(ellipse at 50% 80%,rgba(214,205,188,.5),transparent 70%);
+  animation:wispSway 3.8s ease-in-out infinite alternate}
+@keyframes wispSway{from{transform:translateX(-70%) rotate(-4deg)}to{transform:translateX(-30%) rotate(4deg)}}
+.incense-progress .base{width:12px;height:5px;border-radius:3px;background:#6e5136;margin-top:3px}
+/* 背景經文兩側 */
+.mantra{position:fixed;top:0;bottom:0;width:44px;z-index:0;pointer-events:none;overflow:hidden;
+  writing-mode:vertical-rl;font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;
+  letter-spacing:.55em;line-height:1.9;color:rgba(230,220,196,.04);user-select:none}
+.mantra.l{left:2px}.mantra.r{right:2px}
+.mantra b{color:rgba(179,18,42,.09);font-weight:900}
+@media(max-width:640px){.mantra{font-size:20px;width:32px}}
+.chant{position:fixed;top:50%;transform:translateY(-50%);z-index:0;pointer-events:none;
+  writing-mode:vertical-rl;font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px;
+  letter-spacing:.5em;color:rgba(230,220,196,.3);user-select:none;display:none}
+.chant.l{left:26px}.chant.r{right:26px}
+.chant b{color:rgba(255,93,115,.8)}
+@media(min-width:1180px){.chant{display:block}.mantra{display:none}}
+/* ══ 摺疊：符紙橫列 summary ══ */
+.sec-fold{border-top:1px solid var(--line)}
+.sec-fold:last-of-type{border-bottom:1px solid var(--line)}
+.sec-fold>summary{list-style:none;cursor:pointer;position:relative;margin:14px 0;min-height:58px;
+  display:flex;align-items:center;gap:12px;padding:12px 52px 12px 18px;border-radius:3px;
+  background:linear-gradient(180deg,var(--paper),var(--paper2));color:var(--paper-ink);
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:21px;letter-spacing:.16em;
+  box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 0 0 2px rgba(143,15,34,.55)}
+.sec-fold>summary::-webkit-details-marker{display:none}
+.sec-fold>summary .no{display:grid;place-items:center;width:34px;height:34px;flex:0 0 auto;border:2.5px solid var(--paper-ink);
+  border-radius:50%;font-size:17px;letter-spacing:0}
+.sec-fold>summary small{font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:700;color:rgba(58,36,16,.72);letter-spacing:.1em;white-space:nowrap}
+.sec-fold>summary i{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;
+  font-size:24px;line-height:1;color:var(--paper-ink)}
+.sec-body{padding:4px 0 26px}
+@media(max-width:560px){.sec-fold>summary{font-size:19px;letter-spacing:.1em;padding:12px 44px 12px 14px}.sec-fold>summary small{font-size:12px;margin-left:2px}}
+.lv-fold{max-width:460px;margin:18px auto 0;text-align:left;border:none}
+.lv-fold>summary{font-size:16px;min-height:50px;margin:10px 0}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:17px 2px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:18.5px}
+summary::-webkit-details-marker{display:none}
+summary i{font-style:normal;color:var(--gold-dim);font-size:22px;line-height:1}
+.fold>summary{font-size:20px;padding:20px 2px}
+.fold>summary small{font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.1em;margin-left:10px;white-space:nowrap}
+.fold-body{padding:2px 0 10px}
+summary:focus-visible,.btn:focus-visible,.upgrade-btn:focus-visible,.chip:focus-visible,.tool-btn:focus-visible{outline:2px solid var(--action);outline-offset:3px}
+.articles{padding:2px 2px 18px}
+.articles p{margin:8px 0;color:var(--muted);font-size:16px;font-weight:500}
+.articles p b{color:var(--ink)}
+.articles .art-no{color:var(--gold-dim);font-weight:900;font-family:"Noto Serif TC",serif;margin-right:6px}
+.rules{display:grid;gap:0}
+@media(min-width:700px){.rules{grid-template-columns:1fr 1fr;column-gap:34px}}
+.rule{display:flex;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.rule .n{font-family:"Noto Serif TC",serif;font-size:22px;font-weight:900;color:var(--gold-dim);line-height:1}
+.rule b{display:block;font-size:16.5px}
+.rule span{color:var(--muted);font-size:15px;font-weight:500}
+.top-rule{padding:22px 6px;margin-bottom:6px;text-align:center;border-top:1px solid var(--gold-dim);border-bottom:1px solid var(--gold-dim);font-family:"Noto Serif TC",serif;font-size:clamp(19px,5vw,24px);font-weight:900;letter-spacing:.04em;line-height:1.6}
+.top-rule b{color:var(--ink)}
+/* ══ 留言板＝符牆 ══ */
+.board-intro{margin:0 0 20px;color:var(--muted);font-size:16px;font-weight:500}
+.board-form{display:grid;gap:14px;max-width:720px}
+.board-form label{display:block;margin-bottom:2px;font-size:14px;font-weight:700;color:var(--muted)}
+.board-form input,.board-form textarea{width:100%;border:none;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);padding:9px 2px 11px;font-size:16.5px;font-family:inherit;line-height:1.7;resize:vertical}
+.board-form textarea{min-height:76px}
+.board-form input::placeholder,.board-form textarea::placeholder{color:rgba(168,154,125,.6)}
+.board-form input:focus,.board-form textarea:focus{outline:none;border-bottom-color:var(--action)}
+.board-form-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.board-hint{color:var(--muted);font-size:13px;font-weight:500}
+.board-form .btn.primary{padding:11px 26px}
+.board-form .btn[disabled]{opacity:.55;cursor:wait}
+.board-form-status{margin:0;font-size:14.5px;font-weight:700;color:#cfa9a2;display:none}
+.board-form-status.show{display:block}
+.board-status{margin:30px 0 0;color:var(--muted);font-size:15px;font-weight:500}
+.board-status .board-retry{border:none;background:none;color:var(--gold-dim);font:inherit;font-weight:900;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 2px;min-height:44px}
+.board-list{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:22px 18px;align-items:start}
+.msg{position:relative;padding:30px 18px 20px;border-radius:3px;color:var(--paper-text);
+  background:linear-gradient(180deg,#eec96a,var(--paper) 55%,#d9ae45);
+  box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 0 0 2px rgba(143,15,34,.6),inset 0 0 26px rgba(143,15,34,.12);
+  transform:rotate(var(--tilt,0deg));transition:transform .5s ease}
+.msg:hover{transform:rotate(0deg) translateY(-3px)}
+.msg::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,#7a5a2e,#3d2c1e 70%);box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.msg::after{content:"有我在";position:absolute;right:10px;bottom:10px;padding:3px 6px;border:2px solid rgba(143,15,34,.75);
+  border-radius:4px;color:rgba(143,15,34,.85);font-family:"Noto Serif TC",serif;font-weight:900;font-size:12px;
+  letter-spacing:.14em;transform:rotate(-6deg)}
+.msg-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1.5px solid rgba(143,15,34,.4);padding-bottom:8px}
+.msg-name{font-family:"Noto Serif TC",serif;font-size:18px;font-weight:900;letter-spacing:.08em;color:var(--paper-ink)}
+.msg-time{color:rgba(58,36,16,.62);font-size:12.5px;font-weight:700;letter-spacing:.04em}
+.msg-text{margin:10px 0 14px;font-size:16.5px;line-height:1.85;color:var(--paper-text);white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500}
+.msg.fresh{animation:talismanDrop .8s cubic-bezier(.2,.9,.3,1.2)}
+.msg.fresh::after{animation:sealStamp .55s ease-out .45s both}
+@keyframes talismanDrop{0%{opacity:0;transform:rotate(var(--tilt,0deg)) translateY(-46px) scale(1.06)}100%{opacity:1;transform:rotate(var(--tilt,0deg)) translateY(0) scale(1)}}
+@keyframes sealStamp{0%{opacity:0;transform:rotate(-6deg) scale(2.6)}60%{opacity:1;transform:rotate(-6deg) scale(.92)}100%{opacity:1;transform:rotate(-6deg) scale(1)}}
+/* ══ 會證 ══ */
 .idshow{max-width:580px;margin:6px auto 0;display:flex;flex-direction:column;gap:18px}
 .idcard{border-radius:16px;padding:18px;position:relative;overflow:hidden}
 .idcard .id-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:900;letter-spacing:.22em;padding-bottom:10px;margin-bottom:14px}
@@ -128,7 +348,7 @@ section{margin-top:38px}
 .id-warn{margin:12px 0 0;font-size:14px;font-weight:900;letter-spacing:.12em;text-align:center;padding:8px 10px;border-radius:9px;background:rgba(163,51,39,.08);border:1px dashed rgba(163,51,39,.55);color:#a33327}
 .id-seal-row{display:flex;justify-content:flex-end;margin-top:12px}
 .id-seal{font-family:"Noto Serif TC",serif;font-weight:900;font-size:12px;letter-spacing:.12em;padding:6px 8px;border-radius:6px;line-height:1.35;text-align:center;transform:rotate(3deg);background:#a33327;color:#f7ecd4}
-/* 驗證查詢 */
+/* ══ 驗證查詢 ══ */
 .vrow{display:flex;gap:12px;align-items:baseline;padding:11px 10px;border-top:1px dashed var(--line);font-size:15.5px;border-radius:10px}
 .vrow>b{font-family:"Noto Serif TC",serif;color:var(--gold-dim);font-size:17px;letter-spacing:.08em;white-space:nowrap}
 .vrow span{color:var(--muted);font-weight:500}
@@ -162,29 +382,7 @@ section{margin-top:38px}
 .vf-row .v.st{color:#b9c48d}
 .vf-note{margin:12px 0 0;font-size:14.5px;font-weight:500;color:var(--muted);line-height:1.7}
 .vf-note b{color:var(--ink)}
-/* 規章摺疊 */
-details{border-top:1px solid var(--line)}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:17px 2px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:18.5px}
-summary::-webkit-details-marker{display:none}
-summary i{font-style:normal;color:var(--gold-dim);font-size:22px;line-height:1}
-.articles{padding:2px 2px 18px}
-.articles p{margin:8px 0;color:var(--muted);font-size:16px;font-weight:500}
-.articles p b{color:var(--ink)}
-.articles .art-no{color:var(--gold-dim);font-weight:900;font-family:"Noto Serif TC",serif;margin-right:6px}
-.rules{display:grid;gap:0}
-@media(min-width:700px){.rules{grid-template-columns:1fr 1fr;column-gap:34px}}
-.rule{display:flex;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}
-.rule .n{font-family:"Noto Serif TC",serif;font-size:22px;font-weight:900;color:var(--gold-dim);line-height:1}
-.rule b{display:block;font-size:16.5px}
-.rule span{color:var(--muted);font-size:15px;font-weight:500}
-.top-rule{padding:22px 6px;margin-bottom:6px;text-align:center;border-top:1px solid var(--gold-dim);border-bottom:1px solid var(--gold-dim);font-family:"Noto Serif TC",serif;font-size:clamp(19px,5vw,24px);font-weight:900;letter-spacing:.04em;line-height:1.6}
-.top-rule b{color:var(--ink)}
-.fold>summary{font-size:20px;padding:20px 2px}
-.fold>summary small{font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.1em;margin-left:10px;white-space:nowrap}
-.fold-body{padding:2px 0 10px}
-summary:focus-visible,.btn:focus-visible,.upgrade-btn:focus-visible,.chip:focus-visible{outline:2px solid var(--action);outline-offset:3px}
-/* 入會表單 */
+/* ══ 入會表單 ══ */
 .form{display:grid;gap:10px;max-width:640px}
 input,select{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:11px 13px;font-size:16px}
 label{font-size:14px;font-weight:700;color:var(--muted)}
@@ -200,145 +398,110 @@ label{font-size:14px;font-weight:700;color:var(--muted)}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13.5px;font-weight:500;text-align:center;line-height:1.9}
 .foot-emblem{width:58px;height:58px;margin:0 auto 8px}
 .foot-emblem svg{width:100%;height:100%;display:block}
-/* 留言板 */
-.board-intro{margin:0 0 20px;color:var(--muted);font-size:16px;font-weight:500}
-.board-form{display:grid;gap:14px;max-width:720px}
-.board-form label{display:block;margin-bottom:2px}
-.board-form input,.board-form textarea{width:100%;border:none;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);padding:9px 2px 11px;font-size:16.5px;font-family:inherit;line-height:1.7;resize:vertical}
-.board-form textarea{min-height:76px}
-.board-form input::placeholder,.board-form textarea::placeholder{color:color-mix(in srgb,var(--muted) 62%,transparent)}
-.board-form input:focus,.board-form textarea:focus{outline:none;border-bottom-color:var(--gold-dim)}
-.board-form-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.board-hint{color:var(--muted);font-size:13px;font-weight:500}
-.board-form .btn.primary{padding:11px 26px}
-.board-form .btn[disabled]{opacity:.55;cursor:wait}
-.board-form-status{margin:0;font-size:14.5px;font-weight:700;color:#cfa9a2;display:none}
-.board-form-status.show{display:block}
-.board-status{margin:30px 0 0;color:var(--muted);font-size:15px;font-weight:500}
-.board-status .board-retry{border:none;background:none;color:var(--gold-dim);font:inherit;font-weight:900;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 2px;min-height:44px}
-.board-list{margin-top:34px;max-width:760px}
-.msg{padding:18px 2px 16px;border-bottom:1px solid var(--line)}
-.msg:first-child{border-top:1px solid var(--line)}
-.msg-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.msg-name{font-family:"Noto Serif TC",serif;font-size:17.5px;font-weight:900;letter-spacing:.06em;color:var(--gold-dim)}
-.msg-time{color:var(--faint);font-size:12.5px;font-weight:500;letter-spacing:.06em}
-.msg-text{margin:5px 0 0;font-size:16.5px;line-height:1.85;color:#c8bfa2;white-space:pre-wrap;overflow-wrap:anywhere}
-/* 入門視窗 */
+footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spacing:.6em;text-indent:.6em;color:rgba(230,220,196,.35);margin-bottom:8px}
+/* ══ 入教儀式開場 ══ */
 body.gate-lock{overflow:hidden}
-.gate{position:fixed;inset:0;z-index:200;background:var(--bg);background-image:var(--bg-pattern);display:flex;align-items:center;justify-content:center;padding:20px 20px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;transition:opacity .6s ease}
+.gate{position:fixed;inset:0;z-index:200;background:#030202;overflow:hidden;transition:opacity .65s ease}
 .gate.leave{opacity:0;pointer-events:none}
-.gate-inner{text-align:center;max-width:560px;width:100%;margin:auto}
-.gate-emblem{width:96px;height:96px;margin:0 auto 10px}
-.gate-emblem svg{width:100%;height:100%;display:block}
-.gate-org{font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;letter-spacing:.34em;color:var(--ink);text-indent:.34em}
+.gate.shake{animation:gateShake .38s ease-in-out}
+@keyframes gateShake{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-3px)}55%{transform:translate(-3px,2px)}80%{transform:translate(2px,1px)}}
+.gate-stage{position:absolute;inset:0;cursor:pointer}
+.gate-glow{position:absolute;left:50%;top:44%;width:340px;height:340px;transform:translate(-50%,-50%) scale(.4);
+  border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,166,77,.5) 0%,rgba(255,122,42,.18) 42%,transparent 70%);
+  transition:opacity 1.1s ease,transform 1.4s ease}
+.gate.lit .gate-glow{opacity:1;transform:translate(-50%,-50%) scale(1);animation:glowBreath 4s ease-in-out 1.4s infinite alternate}
+@keyframes glowBreath{from{filter:brightness(.9)}to{filter:brightness(1.16)}}
+.gate-candle{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.gate-flame{width:26px;height:52px;margin:0 auto;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(circle at 50% 72%,#fff3c4 0%,#f5b942 45%,#e07b24 100%);
+  transform-origin:50% 100%;transform:scale(0);filter:drop-shadow(0 0 22px rgba(255,154,60,.85))}
+.gate.lit .gate-flame{animation:flameIn .7s cubic-bezier(.2,1.4,.4,1) forwards,gateFlick 1.4s ease-in-out .7s infinite}
+@keyframes flameIn{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes gateFlick{0%,100%{transform:scale(1) rotate(-2.4deg)}50%{transform:scale(1.1,1.14) rotate(2.4deg)}}
+.gate-wax{width:30px;height:64px;margin:-4px auto 0;border-radius:4px;background:linear-gradient(180deg,#c22338,#7d0f20);
+  box-shadow:inset -6px 0 10px rgba(0,0,0,.45)}
+.gate-mantra{position:absolute;left:50%;top:44%;transform:translate(calc(-50% + 74px),-50%);
+  writing-mode:vertical-rl;font-family:"Noto Serif TC",serif;font-weight:900;font-size:30px;letter-spacing:.34em;color:var(--ink);
+  text-shadow:0 0 18px rgba(255,154,60,.45);pointer-events:none}
+.gate-mantra span{opacity:0;filter:blur(6px);display:inline-block}
+.gate.lit .gate-mantra span{animation:charIn .8s ease forwards}
+.gate.lit .gate-mantra span:nth-child(1){animation-delay:.45s}
+.gate.lit .gate-mantra span:nth-child(2){animation-delay:.62s}
+.gate.lit .gate-mantra span:nth-child(3){animation-delay:.79s}
+.gate.lit .gate-mantra span:nth-child(4){animation-delay:.96s}
+.gate.lit .gate-mantra span:nth-child(5){animation-delay:1.13s}
+.gate.lit .gate-mantra span:nth-child(6){animation-delay:1.3s}
+@keyframes charIn{from{opacity:0;filter:blur(7px);transform:translateY(-8px)}to{opacity:1;filter:none;transform:none}}
+.gate-seal{position:absolute;left:50%;top:44%;transform:translate(calc(-50% - 86px),-50%) rotate(-8deg) scale(3);
+  width:58px;height:58px;display:grid;place-items:center;border:3px solid var(--action);border-radius:9px;
+  color:var(--action);font-family:"Noto Serif TC",serif;font-weight:900;font-size:32px;opacity:0;pointer-events:none;
+  background:rgba(179,18,42,.08);box-shadow:inset 0 0 0 1.5px rgba(179,18,42,.45)}
+.gate.stamped .gate-seal{animation:sealIn .5s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes sealIn{0%{opacity:0;transform:translate(calc(-50% - 86px),-50%) rotate(-8deg) scale(3)}
+  62%{opacity:1;transform:translate(calc(-50% - 86px),-50%) rotate(-8deg) scale(.94)}
+  100%{opacity:1;transform:translate(calc(-50% - 86px),-50%) rotate(-8deg) scale(1)}}
+.gate-curtain{position:absolute;top:0;bottom:0;width:52%;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,#eec96a,var(--paper) 40%,var(--paper2));
+  display:flex;align-items:center;justify-content:center;transition:transform 1s cubic-bezier(.7,0,.25,1)}
+.gate-curtain.l{left:0;transform:translateX(-102%);box-shadow:14px 0 34px rgba(0,0,0,.65)}
+.gate-curtain.r{right:0;transform:translateX(102%);box-shadow:-14px 0 34px rgba(0,0,0,.65)}
+.gate-curtain span{writing-mode:vertical-rl;font-family:"Noto Serif TC",serif;font-weight:900;
+  font-size:clamp(30px,8vw,44px);letter-spacing:.3em;color:var(--paper-ink)}
+.gate.curtain-in .gate-curtain.l{transform:translateX(0)}
+.gate.curtain-in .gate-curtain.r{transform:translateX(0)}
+.gate.open .gate-curtain.l{transform:translateX(-104%)}
+.gate.open .gate-curtain.r{transform:translateX(104%)}
+.gate-skip{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  margin:0;color:rgba(230,220,196,.5);font-size:13.5px;font-weight:700;letter-spacing:.3em;text-indent:.3em;
+  animation:hintBob2 2.6s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+@keyframes hintBob2{0%,100%{opacity:.4}50%{opacity:.95}}
+.gate-inner{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:20px 20px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;
+  opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.gate.open .gate-inner{opacity:1;pointer-events:auto;transform:none}
+.gate.open .gate-stage{pointer-events:none}
+.gate.open .gate-candle,.gate.open .gate-mantra,.gate.open .gate-seal,.gate.open .gate-skip,.gate.open .gate-glow{opacity:0;transition:opacity .6s ease}
+.gate.stamped .gate-mantra span{opacity:1;filter:none}
+.gate.open .gate-seal,.gate.open .gate-skip{animation:none;opacity:0}
+.gate-emblem{width:92px;height:92px;margin:0 auto 10px}
+.gate-emblem svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 16px rgba(201,162,39,.4))}
+.gate-org{font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;letter-spacing:.5em;text-indent:.5em;color:var(--ink)}
 .gate-sub{margin:12px 0 0;color:var(--muted);font-size:15px;font-weight:500;letter-spacing:.14em}
 .gate-q{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(26px,6.8vw,30px);line-height:1.45;letter-spacing:.04em;margin:8px 0 0;color:var(--ink)}
-.gate-q b{color:var(--gold2)}
-.gate-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
-.gate-btn{flex:0 1 200px;max-width:250px;height:54px;border-radius:999px;font-size:19px;font-weight:900;letter-spacing:.12em;cursor:pointer;font-family:"Noto Sans TC",sans-serif;border:1.5px solid var(--gold);background:transparent;color:var(--gold2);padding:0 20px}
-.gate-btn.primary{background:var(--gold);color:var(--seal-ink);border-color:transparent}
+.gate-q b{color:#ff5d73}
+.gate-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;width:100%}
+.gate-btn{flex:0 1 200px;max-width:250px;height:54px;border-radius:10px;font-size:19px;font-weight:900;letter-spacing:.12em;cursor:pointer;
+  font-family:"Noto Sans TC",sans-serif;border:1.5px solid rgba(230,220,196,.4);background:transparent;color:var(--ink);padding:0 20px}
+.gate-btn.primary{background:var(--action);color:var(--action-ink);border-color:var(--action);box-shadow:0 0 26px rgba(179,18,42,.5)}
 .gate-btn:active{transform:scale(.98)}
-.gate-reply{display:none;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(22px,5.6vw,28px);line-height:1.6;color:var(--gold2);margin:26px 0 0;letter-spacing:.04em}
+.gate-reply{display:none;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(22px,5.6vw,28px);line-height:1.6;color:var(--ink);margin:26px 0 0;letter-spacing:.04em}
 .gate-reply.show{display:block}
+.gate-reply::before{content:"印";display:block;width:46px;height:46px;margin:0 auto 14px;line-height:46px;
+  border:2.5px solid var(--action);border-radius:8px;color:var(--action);font-size:24px;transform:rotate(-6deg);
+  animation:sealStamp .55s ease-out both}
 .gate-note{margin:16px 0 0;color:var(--muted);font-size:14px;font-weight:500;letter-spacing:.08em}
 @media(max-width:560px){.gate-btns{flex-direction:column;align-items:stretch}.gate-btn{flex:0 0 auto;max-width:none;width:100%;height:54px}}
-@media(prefers-reduced-motion:reduce){
-  .gate{transition:none}
-  .stage .flame,.stage .smoke,.stage[data-level="5"] .shrine-main,.upgrade-btn.ready{animation:none}
-  .stage .smoke{opacity:var(--smoke-op)}
-  .stage.upgrading .burst{animation:none;opacity:0}
-  html{scroll-behavior:auto}
-}
-
-/* ══ 中式邪教風 ══════════════════════════════════════
-   色階：近黑墨底／骨白字／血朱紅只給行動與血印／暗金只給香火錢、等級、進度 */
-/* 背景經文：有我在 直書重複，極淡 */
-.mantra{position:fixed;top:0;bottom:0;width:44px;z-index:0;pointer-events:none;overflow:hidden;
-  writing-mode:vertical-rl;font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;
-  letter-spacing:.55em;line-height:1.9;color:rgba(230,220,196,.045);user-select:none}
-.mantra.l{left:2px}.mantra.r{right:2px}
-.mantra b{color:rgba(179,18,42,.10);font-weight:900}
-@media(max-width:640px){.mantra{font-size:20px;width:32px}}
-/* 兩側直書 chant（桌機） */
-.chant{position:fixed;top:50%;transform:translateY(-50%);z-index:0;pointer-events:none;
-  writing-mode:vertical-rl;font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px;
-  letter-spacing:.5em;color:rgba(230,220,196,.30);user-select:none;display:none}
-.chant.l{left:26px}.chant.r{right:26px}
-.chant b{color:rgba(179,18,42,.75)}
-@media(min-width:1180px){.chant{display:block}.mantra{display:none}}
-/* sticky 分類 chips */
-.chips{position:sticky;top:0;z-index:60;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
-  padding:10px 2px;margin:0 -16px;padding-left:16px;padding-right:16px;
-  background:linear-gradient(180deg,rgba(10,9,8,.96),rgba(10,9,8,.88));backdrop-filter:blur(6px);
-  border-bottom:1px solid rgba(179,18,42,.35)}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;
-  border:1px solid rgba(230,220,196,.22);border-radius:999px;color:var(--muted);text-decoration:none;
-  font-family:"Noto Serif TC",serif;font-weight:900;font-size:15px;letter-spacing:.18em;white-space:nowrap}
-.chip:active,.chip.on{color:var(--action-ink);background:var(--action);border-color:var(--action)}
-section[id],details[id],header[id]{scroll-margin-top:76px}
-/* 摺疊區塊：符紙橫列 summary */
-.sec-fold{border-top:1px solid var(--line)}
-.sec-fold:last-of-type{border-bottom:1px solid var(--line)}
-.sec-fold>summary{padding:20px 4px 20px 14px;position:relative;font-size:21px;letter-spacing:.14em}
-.sec-fold>summary::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;background:var(--action)}
-.sec-fold>summary .no{color:var(--action);margin-right:12px;font-size:17px}
-.sec-fold>summary small{font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:700;color:var(--faint);letter-spacing:.1em;margin-left:10px;white-space:nowrap}
-.sec-fold>summary i{color:var(--action)}
-.sec-body{padding:4px 0 26px}
-.lv-fold{max-width:460px;margin:18px auto 0;text-align:left}
-.lv-fold>summary{font-size:16px;padding:14px 4px 14px 14px}
-.lv-fold .lv-track{margin-top:4px;padding-bottom:16px}
-/* 首屏邪教母題 */
-.hero{position:relative;border-bottom:1px solid rgba(179,18,42,.35);padding-top:14px}
-.moon-row{display:flex;justify-content:center;gap:14px;margin:2px 0 12px;color:rgba(230,220,196,.4);font-size:15px;letter-spacing:0}
-.moon-row .full{color:var(--action);text-shadow:0 0 12px rgba(179,18,42,.8)}
-h1{letter-spacing:.22em;text-shadow:0 0 26px rgba(179,18,42,.35)}
-.motto b{color:var(--action)}
-.ritual{position:absolute;left:50%;top:118px;width:min(560px,96vw);aspect-ratio:1;transform:translateX(-50%);
-  pointer-events:none;opacity:.5;animation:ritualSpin 90s linear infinite}
-.ritual svg{width:100%;height:100%;display:block}
-@keyframes ritualSpin{to{transform:translateX(-50%) rotate(360deg)}}
-.talisman{position:absolute;top:210px;width:34px;padding:12px 0 16px;z-index:2;pointer-events:none;
-  background:linear-gradient(180deg,#e3bc55,#c99b34);color:#8f0f22;text-align:center;
-  font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px;line-height:1.5;letter-spacing:.1em;
-  writing-mode:vertical-rl;box-shadow:0 8px 20px rgba(0,0,0,.55);transform-origin:50% 0}
-.talisman::before{content:"";display:block;width:14px;height:14px;margin:0 auto 8px;border:2.5px solid #8f0f22;border-radius:50%}
-.talisman.l{left:max(0px,calc(50% - 300px));animation:sway 5.2s ease-in-out infinite}
-.talisman.r{right:max(0px,calc(50% - 300px));animation:sway 6.1s ease-in-out infinite reverse}
-@keyframes sway{0%,100%{transform:rotate(2.4deg)}50%{transform:rotate(-2.4deg)}}
-@media(max-width:560px){.talisman{width:27px;font-size:15px;top:196px}.talisman.l{left:0}.talisman.r{right:0}}
-.blood-seal{position:absolute;right:max(2px,calc(50% - 292px));top:64px;z-index:2;transform:rotate(8deg);
-  border:2.5px solid var(--action);color:var(--action);border-radius:6px;padding:7px 9px;
-  font-family:"Noto Serif TC",serif;font-weight:900;font-size:15px;line-height:1.3;letter-spacing:.14em;
-  background:rgba(179,18,42,.06);box-shadow:inset 0 0 0 1px rgba(179,18,42,.4);pointer-events:none}
-@media(max-width:560px){.blood-seal{right:2px;top:52px;font-size:13px}}
-.lv-badge{border-color:rgba(179,18,42,.55);color:var(--gold2)}
-.donate-line{max-width:520px;margin:18px auto 0;color:var(--muted);font-size:15px;font-weight:500;line-height:1.9}
-.donate-line b{color:var(--ink)}
-.stage .lanterns{opacity:.6;transition:opacity 1s}
-.stage[data-level="3"] .lanterns,.stage[data-level="4"] .lanterns,.stage[data-level="5"] .lanterns{opacity:1}
-/* 入門：入教儀式 */
-.gate{background:#050404;background-image:var(--noise),radial-gradient(ellipse 90% 60% at 50% 42%,rgba(179,18,42,.13),transparent 62%)}
-.gate-org{letter-spacing:.5em;text-indent:.5em}
-.gate-q b{color:var(--action)}
-.gate-btn{border-color:rgba(230,220,196,.4);color:var(--ink);border-radius:10px}
-.gate-btn.primary{background:var(--action);color:var(--action-ink);border-color:var(--action);box-shadow:0 0 24px rgba(179,18,42,.45)}
-.gate-reply{color:var(--ink)}
-.gate-reply::before{content:"印";display:block;width:46px;height:46px;margin:0 auto 14px;line-height:46px;
-  border:2.5px solid var(--action);border-radius:8px;color:var(--action);font-size:24px;transform:rotate(-6deg)}
-footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spacing:.6em;text-indent:.6em;color:rgba(230,220,196,.35);margin-bottom:8px}
-@media(prefers-reduced-motion:reduce){.ritual,.talisman{animation:none}}
 </style>
 </head>
 <body>
-<div class="mantra l" aria-hidden="true">有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在<b>有我在</b>有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在</div>
-<div class="mantra r" aria-hidden="true">有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在</div>
+<div class="mantra l" aria-hidden="true">有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在<b>有我在</b>有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在</div>
+<div class="mantra r" aria-hidden="true">有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在有我在</div>
 <div class="chant l" aria-hidden="true">入會結義不在血緣在<b>共修</b></div>
 <div class="chant r" aria-hidden="true">有福同享有難同當<b>有我在</b></div>
+<div class="incense-progress" aria-hidden="true"><div class="stick"><div class="burnt"></div><div class="wisp"></div><div class="ember"></div></div><div class="base"></div></div>
 
-  <!-- 入門視窗：同一瀏覽階段只出現一次 -->
-  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="入門之問">
+  <!-- 入教儀式開場：同一瀏覽階段只出現一次 -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="入教儀式">
+    <div class="gate-stage" id="gateStage" aria-hidden="true">
+      <div class="gate-glow"></div>
+      <div class="gate-candle"><div class="gate-flame"></div><div class="gate-wax"></div></div>
+      <div class="gate-mantra"><span>有</span><span>我</span><span>在</span><span>共</span><span>修</span><span>會</span></div>
+      <div class="gate-seal">印</div>
+      <div class="gate-curtain l"><span>有我在鎮宅</span></div>
+      <div class="gate-curtain r"><span>共修百日成真</span></div>
+      <p class="gate-skip">輕點跳過儀式</p>
+    </div>
     <div class="gate-inner">
       <div class="gate-emblem" role="img" aria-label="有我在共修會盟徽：金線蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="4"/><circle cx="100" cy="100" r="87" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".65"/><g fill="none" stroke="#e6c65a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"><path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/><path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/><path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/><path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/><path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/><path d="M50 106 C 71 119, 129 119, 150 106"/><path d="M64 116 C 81 125, 119 125, 136 116"/></g><text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f0d98a">修</text></svg></div>
       <div class="gate-org">有我在共修會</div>
@@ -352,63 +515,34 @@ footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spa
       <p class="gate-note" id="gateNote">贊助金錢，是添香火；共修百日，是修行。二選其一，皆可入門。</p>
     </div>
   </div>
-  <script>
-  (function(){
-    var gate=document.getElementById('gate');
-    var KEY='ywz-gate-entered', entered=false;
-    try{ entered=sessionStorage.getItem(KEY)==='1'; }catch(e){}
-    if(entered){ gate.parentNode.removeChild(gate); return; }
-    document.body.classList.add('gate-lock');
-    var reply=document.getElementById('gateReply'),
-        btns=document.getElementById('gateBtns'),
-        q=document.getElementById('gateQ'),
-        note=document.getElementById('gateNote');
-    btns.addEventListener('click',function(ev){
-      var t=ev.target, b=(t&&t.closest)?t.closest('[data-gate]'):null;
-      if(!b) return;
-      var msg=b.getAttribute('data-gate')==='money'
-        ? '香火已記下，功德無量，請進'
-        : '修行之約立下，明日開始算起，請進';
-      try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
-      btns.style.display='none'; q.style.display='none'; note.style.display='none';
-      reply.textContent=msg; reply.classList.add('show');
-      setTimeout(function(){
-        gate.classList.add('leave');
-        document.body.classList.remove('gate-lock');
-        setTimeout(function(){ if(gate.parentNode) gate.parentNode.removeChild(gate); },700);
-      },1100);
-    });
-  })();
-  </script>
 
-<div class="wrap">
-  <nav class="chips" aria-label="分類導覽">
-    <a class="chip" href="#shrine">祠堂</a>
-    <a class="chip" href="#board">留言</a>
-    <a class="chip" href="#cards">信徒證</a>
-    <a class="chip" href="#verify">驗證</a>
-    <a class="chip" href="#join">入會</a>
-    <a class="chip" href="#charter">規章</a>
-  </nav>
-
-  <!-- 首屏：祠堂 -->
-  <header class="hero" id="shrine">
-    <div class="hero-emblem" role="img" aria-label="有我在共修會盟徽：金線蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="4"/><circle cx="100" cy="100" r="87" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".65"/><g fill="none" stroke="#e6c65a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"><path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/><path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/><path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/><path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/><path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/><path d="M50 106 C 71 119, 129 119, 150 106"/><path d="M64 116 C 81 125, 119 125, 136 116"/></g><text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f0d98a">修</text></svg></div>
-    <div class="moon-row" aria-hidden="true"><span>●</span><span>◐</span><span class="full">●</span><span>◑</span><span>●</span></div>
-    <div class="blood-seal" aria-hidden="true">有我在<br>共修會印</div>
-    <h1>有我在共修會</h1>
-    <p class="motto">入會結義，不在血緣，在 <b>共修</b>。</p>
-
-    <div class="ritual" aria-hidden="true"><svg viewBox="0 0 400 400" fill="none" stroke="rgba(179,18,42,.5)">
+  <!-- 首屏：全螢幕祭壇場景 -->
+  <header class="scene" id="shrine">
+    <div class="scene-sky" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="blood-moon" id="bloodMoon"></div>
+      <svg class="mountains back" id="mountBack" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 320 L0 210 L140 130 L260 190 L400 90 L540 175 L680 110 L820 185 L960 80 L1100 170 L1240 105 L1360 175 L1440 140 L1440 320 Z" fill="#1a1010"/></svg>
+      <svg class="mountains front" id="mountFront" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 320 L0 240 L180 160 L330 225 L500 140 L660 220 L830 150 L1000 230 L1160 155 L1310 220 L1440 185 L1440 320 Z" fill="#0d0908"/></svg>
+      <div class="fog f1"></div>
+      <div class="fog f2"></div>
+      <canvas id="smokeCanvas"></canvas>
+    </div>
+    <div class="scene-inner" id="sceneInner">
+      <div class="hero-emblem" role="img" aria-label="有我在共修會盟徽：金線蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="4"/><circle cx="100" cy="100" r="87" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".65"/><g fill="none" stroke="#e6c65a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"><path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/><path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/><path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/><path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/><path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/><path d="M50 106 C 71 119, 129 119, 150 106"/><path d="M64 116 C 81 125, 119 125, 136 116"/></g><text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f0d98a">修</text></svg></div>
+      <h1>有我在共修會</h1>
+      <p class="motto">入會結義，不在血緣，在 <b>共修</b>。</p>
+      <div class="altar" id="altar">
+        <div class="blood-seal" aria-hidden="true">有我在<br>共修會印</div>
+        <div class="ritual-floor" aria-hidden="true"><svg viewBox="0 0 400 400" fill="none" stroke="rgba(179,18,42,.5)">
       <circle cx="200" cy="200" r="196" stroke-width="1.4"/><circle cx="200" cy="200" r="178" stroke-width="1"/>
       <circle cx="200" cy="200" r="140" stroke-width="1" stroke-dasharray="3 7"/>
       <g stroke-width="2"><line x1="200" y1="6" x2="200" y2="20" transform="rotate(0 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(15 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(30 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(45 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(60 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(75 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(90 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(105 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(120 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(135 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(150 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(165 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(180 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(195 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(210 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(225 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(240 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(255 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(270 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(285 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(300 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(315 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(330 200 200)"/><line x1="200" y1="6" x2="200" y2="20" transform="rotate(345 200 200)"/></g>
       <polygon points="200,52 328,274 72,274" stroke-width="1" opacity=".7"/>
       <polygon points="200,348 72,126 328,126" stroke-width="1" opacity=".7"/>
     </svg></div>
-    <div class="talisman l" aria-hidden="true">有我在鎮宅</div>
-    <div class="talisman r" aria-hidden="true">共修百日成真</div>
-    <div class="stage" id="shrineStage" data-level="1">
+        <div class="talisman l" aria-hidden="true">有我在鎮宅</div>
+        <div class="talisman r" aria-hidden="true">共修百日成真</div>
+        <div class="stage" id="shrineStage" data-level="1">
       <svg viewBox="0 0 420 330" role="img" aria-label="本會祠堂：隨香火錢升級而莊嚴">
         <defs>
           <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
@@ -511,34 +645,69 @@ footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spa
       </svg>
       <div class="burst" aria-hidden="true"></div>
     </div>
-
-    <span class="lv-badge" id="lvBadge">LEVEL 1</span>
-    <h2 class="lv-name" id="lvName">破舊小祠堂</h2>
-    <p class="lv-line" id="lvLine">屋漏偏逢連夜雨，香火不滅。</p>
-    <p class="assets-line">香火錢<strong id="assetsNum">NT$ 100</strong></p>
-
-    <div class="progress" id="progressBox">
-      <div class="progress-meta"><span>下一級：<b id="nextName">香火小廟</b></span><span><b id="progText">100 / 500</b> · <b id="progPct">20%</b></span></div>
-      <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+        <button class="tool-btn censer-btn" id="censerBtn" type="button" aria-label="點香爐上香">
+          <svg viewBox="0 0 90 54" aria-hidden="true">
+            <ellipse class="censer-glow" cx="45" cy="14" rx="26" ry="10" fill="#ffa14f" opacity=".5"/>
+            <g stroke="#8a6d3b" stroke-width="3" stroke-linecap="round"><path d="M36 22 V8"/><path d="M45 22 V4"/><path d="M54 22 V8"/></g>
+            <circle cx="36" cy="7" r="2.6" fill="#ff8a3c"/><circle cx="45" cy="3" r="2.6" fill="#ffb35c"/><circle cx="54" cy="7" r="2.6" fill="#ff8a3c"/>
+            <path d="M14 24 H76 L68 42 H22 Z" fill="#6e5136"/>
+            <path d="M14 24 H76 L73 31 H17 Z" fill="#8a6d3b"/>
+            <path d="M28 42 v7 M45 42 v8 M62 42 v7" stroke="#6e5136" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <span>上香</span>
+        </button>
+        <button class="tool-btn bell-btn" id="bellBtn" type="button" aria-label="搖銅鈴">
+          <svg viewBox="0 0 60 74" aria-hidden="true">
+            <path d="M30 4 v8" stroke="#8a6d3b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="30" cy="6" r="4.5" fill="none" stroke="#c9a227" stroke-width="3"/>
+            <path d="M30 12 C18 12 13 24 13 38 L13 50 L8 58 H52 L47 50 L47 38 C47 24 42 12 30 12 Z" fill="#a87e1e"/>
+            <path d="M13 44 H47" stroke="#7d5c14" stroke-width="3"/>
+            <circle cx="30" cy="64" r="5.5" fill="#c9a227"/>
+          </svg>
+          <span>搖鈴</span>
+        </button>
+      </div>
+      <span class="lv-badge" id="lvBadge">LEVEL 1</span>
+      <h2 class="lv-name" id="lvName">破舊小祠堂</h2>
+      <p class="lv-line" id="lvLine">屋漏偏逢連夜雨，香火不滅。</p>
+      <p class="assets-line">香火錢<strong id="assetsNum">NT$ 100</strong></p>
+      <div class="progress" id="progressBox">
+        <div class="progress-meta"><span>下一級：<b id="nextName">香火小廟</b></span><span><b id="progText">100 / 500</b> · <b id="progPct">20%</b></span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+      </div>
+      <button class="upgrade-btn" id="upgradeBtn" type="button">升級</button>
+      <p class="donate-line">有我在，不是口號，是有人在你最難的時候，<b>伸出一隻手</b>。你的每一份捐獻，都是讓這隻手一直都在的理由。多少不重要，重要的是你沒有讓兄弟一個人扛。</p>
+      <details class="sec-fold lv-fold">
+        <summary><span class="no">路</span>晉升之路<small>五級</small><i>＋</i></summary>
+        <div class="lv-track" id="lvTrack" aria-label="升級之路"></div>
+      </details>
     </div>
-    <button class="upgrade-btn" id="upgradeBtn" type="button" disabled>升級</button>
-    <p class="donate-line">有我在，不是口號，是有人在你最難的時候，<b>伸出一隻手</b>。你的每一份捐獻，都是讓這隻手一直都在的理由。多少不重要，重要的是你沒有讓兄弟一個人扛。</p>
-    <details class="sec-fold lv-fold">
-      <summary><span class="no">路</span>晉升之路<small>五級</small><i>＋</i></summary>
-      <div class="lv-track" id="lvTrack" aria-label="升級之路"></div>
-    </details>
+    <div class="scroll-hint" aria-hidden="true">向下捲動 · 入壇</div>
   </header>
 
-  <!-- 留言板 -->
-  <section id="board">
-    <div class="sec-head"><span class="no">參</span><h2>留言板</h2></div>
-    <p class="board-intro">來都來了，留一句話再走。</p>
+  <nav class="chips" aria-label="分類導覽">
+    <a class="chip" href="#shrine">祠堂</a>
+    <a class="chip" href="#board">留言</a>
+    <a class="chip" href="#cards">信徒證</a>
+    <a class="chip" href="#verify">驗證</a>
+    <a class="chip" href="#join">入會</a>
+    <a class="chip" href="#charter">規章</a>
+    <span class="clock" id="clock" aria-label="目前時辰與月相"></span>
+  </nav>
+
+  <div class="mantra-band" aria-hidden="true"><div class="mantra-track"><span><b>有我在</b> · 入會結義 · 不在血緣 · 在共修 · <b>有我在</b> · 有福同享 · 有難同當 · <b>有我在</b> · 入會結義 · 不在血緣 · 在共修 · <b>有我在</b> · 有福同享 · 有難同當 · </span><span><b>有我在</b> · 入會結義 · 不在血緣 · 在共修 · <b>有我在</b> · 有福同享 · 有難同當 · <b>有我在</b> · 入會結義 · 不在血緣 · 在共修 · <b>有我在</b> · 有福同享 · 有難同當 · </span></div></div>
+
+<div class="wrap">
+  <!-- 留言板＝符牆 -->
+  <section id="board" class="reveal">
+    <div class="sec-head"><span class="no">參</span><h2>留言符牆</h2></div>
+    <p class="board-intro">來都來了，留一張符再走。</p>
     <form class="board-form" id="boardForm">
       <div><label for="boardName">姓名</label><input id="boardName" type="text" maxlength="20" required placeholder="你的名字" autocomplete="name"></div>
       <div><label for="boardText">留言</label><textarea id="boardText" maxlength="300" required placeholder="想說的話……"></textarea></div>
       <div class="board-form-row">
         <span class="board-hint">姓名 20 字內 · 留言 300 字內</span>
-        <button class="btn primary" type="submit" id="boardSubmit">送出留言</button>
+        <button class="btn primary" type="submit" id="boardSubmit">貼上符牆</button>
       </div>
       <p class="board-form-status" id="boardFormStatus" role="status" aria-live="polite"></p>
     </form>
@@ -546,8 +715,9 @@ footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spa
     <div class="board-list" id="boardList"></div>
   </section>
 
-  <!-- 會證 -->
-  <details class="sec-fold" id="cards">
+  <div class="mantra-band reveal" aria-hidden="true" style="margin-left:-16px;margin-right:-16px"><div class="mantra-track"><span><b>有我在</b> · 香火不滅 · 共修百日 · <b>有我在</b> · 有事一呼 · 八方來援 · <b>有我在</b> · 香火不滅 · 共修百日 · <b>有我在</b> · 有事一呼 · 八方來援 · </span><span><b>有我在</b> · 香火不滅 · 共修百日 · <b>有我在</b> · 有事一呼 · 八方來援 · <b>有我在</b> · 香火不滅 · 共修百日 · <b>有我在</b> · 有事一呼 · 八方來援 · </span></div></div>
+
+<details class="sec-fold reveal" id="cards">
     <summary><span class="no">壹</span>幹部會證<small>三張</small><i>＋</i></summary>
     <div class="sec-body">
     <div class="idshow">
@@ -593,9 +763,7 @@ footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spa
     </div>
     </div>
   </details>
-
-  <!-- 信徒驗證查詢 -->
-  <details class="sec-fold" id="verify">
+<details class="sec-fold reveal" id="verify">
     <summary><span class="no">貳</span>信徒驗證查詢<small>查證號或姓名</small><i>＋</i></summary>
     <div class="sec-body">
     <div class="card">
@@ -616,10 +784,7 @@ footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spa
     </div>
     </div>
   </details>
-
-
-  <!-- 申請入會 -->
-  <details class="sec-fold" id="join">
+<details class="sec-fold reveal" id="join">
     <summary><span class="no">肆</span>申請入會<small>截圖制</small><i>＋</i></summary>
     <div class="sec-body">
     <div class="card">
@@ -645,9 +810,7 @@ footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spa
     </div>
     </div>
   </details>
-
-  <!-- 規章 -->
-  <details class="sec-fold" id="charter">
+<details class="sec-fold reveal" id="charter">
     <summary><span class="no">伍</span>規章與會規<small>想看再展開</small><i>＋</i></summary>
     <div class="sec-body">
 
@@ -749,12 +912,60 @@ footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spa
     </div>
   </details>
 
-  <footer>
+  <footer class="reveal">
     <div class="foot-emblem" role="img" aria-label="有我在共修會盟徽：金線蓮花托修字"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#0e1a15" stroke="#c9a227" stroke-width="4"/><circle cx="100" cy="100" r="87" fill="none" stroke="#c9a227" stroke-width="1.5" opacity=".65"/><g fill="none" stroke="#e6c65a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"><path d="M100 96 C 78 94, 54 84, 41 66 C 64 67, 85 79, 100 96 Z"/><path d="M100 96 C 122 94, 146 84, 159 66 C 136 67, 115 79, 100 96 Z"/><path d="M100 96 C 83 85, 68 62, 66 38 C 86 47, 97 70, 100 96 Z"/><path d="M100 96 C 117 85, 132 62, 134 38 C 114 47, 103 70, 100 96 Z"/><path d="M100 96 C 89 72, 89 46, 100 24 C 111 46, 111 72, 100 96 Z"/><path d="M50 106 C 71 119, 129 119, 150 106"/><path d="M64 116 C 81 125, 119 125, 136 116"/></g><text x="100" y="168" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="900" font-size="46" fill="#f0d98a">修</text></svg></div>
     <div class="foot-mantra" aria-hidden="true">有我在 · 有我在 · 有我在</div>
     有我在共修會 · 會長 榮德 · 分會長 莊宜萱
   </footer>
 </div>
+
+<script>
+/* ── 入教儀式開場 ─────────────────────────────
+   黑屏→燭火點亮→經文逐字浮現→血印蓋下→符紙簾幕拉開→二選一。輕點跳過。 */
+(function(){
+  var gate=document.getElementById('gate');
+  var KEY='ywz-gate-entered', entered=false;
+  try{ entered=sessionStorage.getItem(KEY)==='1'; }catch(e){}
+  if(entered){ gate.parentNode.removeChild(gate); return; }
+  document.body.classList.add('gate-lock');
+  var reply=document.getElementById('gateReply'),
+      btns=document.getElementById('gateBtns'),
+      q=document.getElementById('gateQ'),
+      note=document.getElementById('gateNote'),
+      stage=document.getElementById('gateStage');
+  var timers=[], done=false;
+  function later(ms,fn){ timers.push(setTimeout(fn,ms)); }
+  function finishRitual(){
+    if(done) return; done=true;
+    timers.forEach(clearTimeout); timers=[];
+    gate.classList.add('lit','stamped','open');
+    gate.classList.remove('curtain-in');
+  }
+  later(120,function(){ gate.classList.add('lit'); });
+  later(1450,function(){
+    gate.classList.add('stamped','shake');
+    later(420,function(){ gate.classList.remove('shake'); });
+  });
+  later(1900,function(){ gate.classList.add('curtain-in'); });
+  later(2350,finishRitual);
+  stage.addEventListener('click',finishRitual);
+  btns.addEventListener('click',function(ev){
+    var t=ev.target, b=(t&&t.closest)?t.closest('[data-gate]'):null;
+    if(!b) return;
+    var msg=b.getAttribute('data-gate')==='money'
+      ? '香火已記下，功德無量，請進'
+      : '修行之約立下，明日開始算起，請進';
+    try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+    btns.style.display='none'; q.style.display='none'; note.style.display='none';
+    reply.textContent=msg; reply.classList.add('show');
+    setTimeout(function(){
+      gate.classList.add('leave');
+      document.body.classList.remove('gate-lock');
+      setTimeout(function(){ if(gate.parentNode) gate.parentNode.removeChild(gate); },720);
+    },1150);
+  });
+})();
+</script>
 
 <script>
 (function(){
@@ -781,7 +992,6 @@ footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spa
       upBtn=document.getElementById('upgradeBtn'),
       track=document.getElementById('lvTrack');
   function fmt(n){ return n.toLocaleString('en-US'); }
-  // 目前等級：已晉升到的等級（初始依香火錢可達的最低狀態 Lv1 起）
   var level=1;
   function maxLevel(){
     var m=1;
@@ -811,25 +1021,32 @@ footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spa
       progPct.textContent=pct+'%';
       progFill.style.width=pct+'%';
       if(ASSETS>=next.need){
-        upBtn.disabled=false;
         upBtn.classList.add('ready');
+        upBtn.removeAttribute('aria-disabled');
         upBtn.textContent='晉升 '+next.name+' ↑';
       }else{
-        upBtn.disabled=true;
         upBtn.classList.remove('ready');
+        upBtn.setAttribute('aria-disabled','true');
         upBtn.textContent='晉升 '+next.name+' · 還差 '+fmt(next.need-ASSETS)+' 元';
       }
     }else{
       progressBox.style.display='none';
-      upBtn.disabled=true;
       upBtn.classList.remove('ready');
+      upBtn.setAttribute('aria-disabled','true');
       upBtn.textContent='已達最高等級 · 天上共修宮';
     }
   }
   upBtn.addEventListener('click',function(){
     var next=LEVELS[level];
-    if(!next || ASSETS<next.need || level>=maxLevel()) return;
-    upBtn.disabled=true;
+    if(!next) return;
+    if(ASSETS<next.need || level>=maxLevel()){
+      /* 鎖定點擊：法陣加速一圈＋浮字提示 */
+      if(window.__ritualSpinFast) window.__ritualSpinFast();
+      if(window.__floatWord) window.__floatWord(upBtn,'還差 '+fmt(next.need-ASSETS)+' 元',true);
+      upBtn.classList.remove('shake'); void upBtn.offsetWidth; upBtn.classList.add('shake');
+      return;
+    }
+    upBtn.setAttribute('aria-disabled','true');
     stage.classList.add('upgrading');
     setTimeout(function(){
       level++;
@@ -921,7 +1138,7 @@ footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spa
     else if(h==='#verify-ywz-002') vfShow('YWZ-002',true);
     else if(h==='#verify-ywz-003') vfShow('YWZ-003',true);
   })();
-// 留言板
+  // 留言符牆
   (function(){
     var API='https://youwozai-board.lalawgwg99.workers.dev/messages';
     var list=document.getElementById('boardList'),
@@ -938,8 +1155,10 @@ footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spa
         return new Intl.DateTimeFormat('zh-TW',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
       }catch(e){ return d.toLocaleString(); }
     }
-    function msgEl(m){
-      var wrap=document.createElement('article'); wrap.className='msg';
+    function msgEl(m,fresh){
+      var wrap=document.createElement('article'); wrap.className='msg'+(fresh?' fresh':'');
+      var seed=Math.abs(Math.sin((m.ts||0)*0.001))*2-1; /* -1..1 確定性歪斜 */
+      wrap.style.setProperty('--tilt',(seed*1.8).toFixed(2)+'deg');
       var head=document.createElement('div'); head.className='msg-head';
       var nm=document.createElement('span'); nm.className='msg-name'; nm.textContent=m.name||'';
       var tm=document.createElement('time'); tm.className='msg-time'; tm.textContent=fmtTime(m.ts);
@@ -967,9 +1186,9 @@ footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spa
       }).then(function(data){
         var msgs=(data&&data.messages)||[];
         list.textContent='';
-        msgs.forEach(function(m){ list.appendChild(msgEl(m)); });
+        msgs.forEach(function(m){ list.appendChild(msgEl(m,false)); });
         if(msgs.length){ status.style.display='none'; }
-        else{ showStatus('還沒有留言，留第一句吧。',false); }
+        else{ showStatus('符牆還空著，貼第一張吧。',false); }
       }).catch(function(){
         showStatus('留言讀不到，請稍後再試。',true);
       });
@@ -979,7 +1198,7 @@ footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spa
       var name=nameInput.value.trim(), text=textInput.value.trim();
       if(!name){ nameInput.focus(); return; }
       if(!text){ textInput.focus(); return; }
-      submitBtn.disabled=true; submitBtn.textContent='送出中……';
+      submitBtn.disabled=true; submitBtn.textContent='貼符中……';
       formStatus.classList.remove('show'); formStatus.textContent='';
       fetch(API,{
         method:'POST',
@@ -990,14 +1209,14 @@ footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spa
         return r.json();
       }).then(function(data){
         var m=(data&&data.message)||{name:name,text:text,ts:Date.now()};
-        list.insertBefore(msgEl(m),list.firstChild);
+        list.insertBefore(msgEl(m,true),list.firstChild);
         status.style.display='none';
         form.reset();
       }).catch(function(){
         formStatus.textContent='留言送不出去，請稍後再試。';
         formStatus.classList.add('show');
       }).then(function(){
-        submitBtn.disabled=false; submitBtn.textContent='送出留言';
+        submitBtn.disabled=false; submitBtn.textContent='貼上符牆';
       });
     });
     load();
@@ -1020,7 +1239,218 @@ footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spa
 </script>
 
 <script>
+/* ── 氛圍與互動：粒子、法器、視差、浮現、時辰月相、chips ── */
 (function(){
+  var altar=document.getElementById('altar');
+  /* 浮字 */
+  window.__floatWord=function(anchor,text,red){
+    if(!anchor) return;
+    var host=anchor.closest('.scene-inner')||document.body;
+    var r=anchor.getBoundingClientRect(), hr=host.getBoundingClientRect();
+    var el=document.createElement('span');
+    el.className='float-word'+(red?' red':'');
+    el.textContent=text;
+    el.style.left=(r.left-hr.left+r.width/2)+'px';
+    el.style.top=(r.top-hr.top-8)+'px';
+    host.style.position=host.style.position||'relative';
+    host.appendChild(el);
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },2000);
+  };
+  /* 法陣加速一圈 */
+  window.__ritualSpinFast=function(){
+    var svg=document.querySelector('.ritual-floor svg');
+    if(svg&&svg.animate){
+      try{ svg.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],
+        {duration:950,easing:'cubic-bezier(.25,.7,.3,1)',composite:'add'}); }catch(e){}
+    }
+  };
+  /* ── canvas 香煙＋餘燼粒子 ── */
+  var canvas=document.getElementById('smokeCanvas'), ctx=canvas.getContext('2d');
+  var W=0,H=0,smoke=[],embers=[],boost=0,running=true,visible=true;
+  var small=window.innerWidth<640;
+  var SMOKE_N=small?26:52, EMBER_N=small?18:34;
+  function resize(){
+    var r=canvas.parentElement.getBoundingClientRect();
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    W=r.width; H=r.height;
+    canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function censerPos(){
+    var b=document.getElementById('censerBtn');
+    if(!b) return {x:W/2,y:H*0.62};
+    var br=b.getBoundingClientRect(), cr=canvas.getBoundingClientRect();
+    return {x:br.left-cr.left+br.width/2, y:br.top-cr.top+6};
+  }
+  function newSmoke(anywhere){
+    var p=censerPos();
+    return {x:p.x+(Math.random()-0.5)*22, y:anywhere?p.y-Math.random()*H*0.42:p.y,
+      r:7+Math.random()*13, vy:0.34+Math.random()*0.4, sway:Math.random()*Math.PI*2,
+      swaySp:0.004+Math.random()*0.008, life:0, max:340+Math.random()*260};
+  }
+  function newEmber(anywhere){
+    return {x:Math.random()*W, y:anywhere?Math.random()*H:H+6,
+      r:0.9+Math.random()*1.7, vy:0.22+Math.random()*0.42, vx:(Math.random()-0.5)*0.22,
+      tw:Math.random()*Math.PI*2, twSp:0.02+Math.random()*0.04};
+  }
+  function initParticles(){
+    smoke=[]; embers=[];
+    for(var i=0;i<SMOKE_N;i++) smoke.push(newSmoke(true));
+    for(var j=0;j<EMBER_N;j++) embers.push(newEmber(true));
+  }
+  function tick(){
+    requestAnimationFrame(tick);
+    if(!visible||document.hidden) return;
+    ctx.clearRect(0,0,W,H);
+    boost*=0.985;
+    var i,p,a;
+    for(i=0;i<smoke.length;i++){
+      p=smoke[i];
+      p.life++; p.sway+=p.swaySp;
+      p.y-=p.vy*(1+boost*1.6);
+      p.x+=Math.sin(p.sway)*0.42;
+      p.r+=0.045+boost*0.05;
+      var fade=Math.min(1,p.life/70)*Math.max(0,1-p.life/p.max);
+      a=0.13*fade*(1+boost*1.5);
+      if(a>0.004){
+        var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+        g.addColorStop(0,'rgba(216,208,192,'+a.toFixed(3)+')');
+        g.addColorStop(1,'rgba(216,208,192,0)');
+        ctx.fillStyle=g;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+      }
+      if(p.life>p.max||p.y<-40) smoke[i]=newSmoke(false);
+    }
+    for(i=0;i<embers.length;i++){
+      p=embers[i];
+      p.tw+=p.twSp; p.y-=p.vy; p.x+=p.vx+Math.sin(p.tw)*0.14;
+      a=0.34+0.4*Math.abs(Math.sin(p.tw));
+      ctx.fillStyle='rgba(255,150,64,'+a.toFixed(3)+')';
+      ctx.shadowColor='rgba(255,122,42,.8)'; ctx.shadowBlur=7;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+      ctx.shadowBlur=0;
+      if(p.y<-8) embers[i]=newEmber(false);
+    }
+  }
+  resize(); initParticles(); tick();
+  var rzT=null;
+  window.addEventListener('resize',function(){
+    clearTimeout(rzT);
+    rzT=setTimeout(function(){ resize(); initParticles(); },180);
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ visible=es[0].isIntersecting; },{threshold:0.02})
+      .observe(document.getElementById('shrine'));
+  }
+  /* ── 法器：上香 ── */
+  var merit=0;
+  var censerBtn=document.getElementById('censerBtn');
+  censerBtn.addEventListener('click',function(){
+    boost=Math.min(1.6,boost+1.1);
+    merit++;
+    window.__floatWord(censerBtn,'功德 +1'+(merit>1?' · 累計 '+merit:''),false);
+    for(var i=0;i<7;i++){ var s=newSmoke(false); s.r=5+Math.random()*8; smoke.push(s); }
+    if(smoke.length>SMOKE_N+36) smoke.splice(0,smoke.length-(SMOKE_N+36));
+  });
+  /* ── 法器：搖鈴 ── */
+  var bellBtn=document.getElementById('bellBtn'), audioCtx=null;
+  function bellTone(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC) return;
+      if(!audioCtx) audioCtx=new AC();
+      if(audioCtx.state==='suspended') audioCtx.resume();
+      var t=audioCtx.currentTime;
+      [[1568,0.055],[2349,0.028],[3136,0.014]].forEach(function(pair){
+        var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+        o.type='sine'; o.frequency.value=pair[0];
+        g.gain.setValueAtTime(pair[1],t);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+2.4);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(t); o.stop(t+2.5);
+      });
+    }catch(e){}
+  }
+  bellBtn.addEventListener('click',function(){
+    bellBtn.classList.remove('ringing'); void bellBtn.offsetWidth; bellBtn.classList.add('ringing');
+    bellTone();
+    for(var i=0;i<3;i++){
+      (function(i){
+        setTimeout(function(){
+          var r=document.createElement('span'); r.className='bell-ripple';
+          altar.appendChild(r);
+          setTimeout(function(){ if(r.parentNode) r.parentNode.removeChild(r); },1800);
+        },i*260);
+      })(i);
+    }
+  });
+  /* ── 視差＋側邊香進度 ── */
+  var moon=document.getElementById('bloodMoon'),
+      mBack=document.getElementById('mountBack'),
+      mFront=document.getElementById('mountFront'),
+      scene=document.getElementById('shrine'),
+      incense=document.querySelector('.incense-progress'),
+      ticking=false;
+  function onScroll(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){
+      ticking=false;
+      var y=window.scrollY||0, sh=scene.offsetHeight||1;
+      if(y<sh*1.2){
+        moon.style.transform='translateX(-50%) translateY('+(y*0.26)+'px)';
+        mBack.style.transform='translateY('+(y*0.13)+'px)';
+        mFront.style.transform='translateY('+(y*0.05)+'px)';
+      }
+      var max=document.documentElement.scrollHeight-window.innerHeight;
+      var p=max>0?Math.min(1,Math.max(0,y/max)):0;
+      incense.style.setProperty('--burn',p.toFixed(4));
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  /* ── 區塊從霧中浮現 ── */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{threshold:0.05,rootMargin:'0px 0px 15% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ document.querySelectorAll('.reveal:not(.in)').forEach(function(el){
+      if(el.getBoundingClientRect().top<window.innerHeight*1.25) el.classList.add('in'); }); },2600);
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+  /* ── 時辰＋月相 ── */
+  (function(){
+    var el=document.getElementById('clock');
+    if(!el) return;
+    var now=new Date(), h=now.getHours();
+    var names=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+    var shichen=names[Math.floor(((h+1)%24)/2)]+'時';
+    var synodic=29.53058867;
+    var known=Date.UTC(2000,0,6,18,14)/86400000;
+    var age=((now.getTime()/86400000-known)%synodic+synodic)%synodic;
+    var phaseName;
+    if(age<1.84||age>27.68) phaseName='朔月';
+    else if(age<5.53) phaseName='娥眉月';
+    else if(age<9.22) phaseName='上弦月';
+    else if(age<12.91) phaseName='盈凸月';
+    else if(age<16.61) phaseName='望月';
+    else if(age<20.30) phaseName='虧凸月';
+    else if(age<23.99) phaseName='下弦月';
+    else phaseName='殘月';
+    var frac=age/synodic, rx=Math.abs(Math.cos(frac*Math.PI*2))*9;
+    var waxing=frac<0.5;
+    var outerSweep=waxing?1:0;
+    var innerSweep=(waxing?(frac<0.25?0:1):(frac<0.75?0:1));
+    var d='M10 1 A9 9 0 0 '+outerSweep+' 10 19 A'+rx.toFixed(2)+' 9 0 0 '+innerSweep+' 10 1 Z';
+    el.innerHTML='<span class="shichen">'+shichen+'</span>'+
+      '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">'+
+      '<circle cx="10" cy="10" r="9" fill="none" stroke="rgba(230,220,196,.4)" stroke-width="1"/>'+
+      '<path d="'+d+'" fill="#e8c86a"/></svg><span>'+phaseName+'</span>';
+  })();
+  /* ── chips 跳段展開 ── */
   function openFold(id){
     var el=document.getElementById(id);
     if(!el) return null;
@@ -1041,7 +1471,6 @@ footer .foot-mantra{font-family:"Noto Serif TC",serif;font-weight:900;letter-spa
       try{history.replaceState(null,'','#'+id)}catch(e){}
     });
   });
-  // QR 掃入 #verify-ywz-00X：展開驗證摺疊並定位
   if(/^#verify-ywz-00[123]$/.test(location.hash)){
     var t=openFold(location.hash.slice(1));
     if(t) setTimeout(function(){t.scrollIntoView({block:'center'})},60);
