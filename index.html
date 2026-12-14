@@ -30,7 +30,7 @@ html,body{overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 16px 56px;position:relative;z-index:1}
 section{margin-top:38px}
-section[id],details[id],header[id]{scroll-margin-top:76px}
+section[id],details[id],header[id]{scroll-margin-top:96px}
 .btn{border-radius:999px;padding:11px 18px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;font-size:14px;cursor:pointer;background:transparent;color:var(--ink)}
 .btn.primary{background:var(--action);color:var(--action-ink);border-color:transparent;box-shadow:0 0 18px rgba(179,18,42,.35)}
 .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
@@ -417,20 +417,66 @@ body.gate-lock{overflow:hidden}
   animation:sealStamp .55s ease-out both}
 .gate-note{margin:16px 0 0;color:var(--muted);font-size:14px;font-weight:500;letter-spacing:.08em}
 @media(max-width:560px){.gate-btns{flex-direction:column;align-items:stretch}.gate-btn{flex:0 0 auto;max-width:none;width:100%;height:54px}}
-/* 桌機版面（2026-12-14）：資訊區放寬＋雙欄，祭壇背景與手機版不動 */
+/* ══ 每日靈籤 ══ */
+.fortune-btn{margin-top:12px;border:1.5px solid var(--action);border-radius:999px;padding:11px 30px;min-height:48px;
+  background:var(--action);color:var(--action-ink);font-family:"Noto Serif TC",serif;font-weight:900;
+  font-size:16px;letter-spacing:.24em;text-indent:.24em;cursor:pointer;box-shadow:0 0 20px rgba(179,18,42,.45)}
+.fortune-btn:active{transform:scale(.97)}
+.fortune-modal{position:fixed;inset:0;z-index:180;display:none;place-items:center;padding:20px;
+  background:rgba(3,2,2,.84);backdrop-filter:blur(5px)}
+.fortune-modal.show{display:grid}
+.fortune-card{position:relative;width:min(92vw,350px);max-height:calc(100svh - 40px);overflow-y:auto;text-align:center;
+  padding:38px 26px 28px;border-radius:4px;color:var(--paper-text);
+  background:linear-gradient(180deg,#eec96a,var(--paper) 55%,#d9ae45);
+  box-shadow:0 30px 70px rgba(0,0,0,.7),inset 0 0 0 2px rgba(143,15,34,.65),inset 0 0 34px rgba(143,15,34,.14);
+  animation:talismanDrop .7s cubic-bezier(.2,.9,.3,1.15)}
+.fortune-card::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,#7a5a2e,#3d2c1e 70%);box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.fortune-date{font-size:13.5px;font-weight:900;letter-spacing:.2em;color:rgba(58,36,16,.7)}
+.fortune-no{margin-top:6px;font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;letter-spacing:.3em;text-indent:.3em;color:var(--paper-ink)}
+.fortune-poem{margin:22px 0 8px;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(25px,7vw,30px);
+  line-height:1.65;letter-spacing:.06em;color:var(--paper-text)}
+.fortune-seal{display:inline-block;margin-top:18px;padding:7px 12px;border:2.5px solid rgba(143,15,34,.85);border-radius:6px;
+  color:rgba(143,15,34,.92);font-family:"Noto Serif TC",serif;font-weight:900;font-size:16px;letter-spacing:.3em;text-indent:.3em;
+  transform:rotate(-6deg);animation:sealStamp .55s ease-out .35s both}
+.fortune-note{margin:18px 0 0;font-size:12.5px;font-weight:700;color:rgba(58,36,16,.62);letter-spacing:.08em}
+.fortune-close{margin-top:20px;border:1.5px solid var(--paper-ink);border-radius:999px;padding:10px 34px;min-height:48px;
+  background:transparent;color:var(--paper-ink);font-family:"Noto Serif TC",serif;font-weight:900;font-size:16px;
+  letter-spacing:.24em;text-indent:.24em;cursor:pointer}
+/* 桌機版面（2026-12-14 鐵律＋12-15 強化）：首屏滿版、內容 1180、多欄，手機版面不動 */
 @media(min-width:1024px){
-  .wrap{max-width:1240px;padding:0 32px 72px}
-  .hero-inner{max-width:880px}
-  .hero-info{max-width:640px}
-  .tool-row{max-width:640px}
+  .wrap{max-width:1180px;padding:0 32px 72px}
+  /* Hero 滿版場景＋寬版資訊面板置底 */
+  .hero{width:100vw;height:100svh}
+  .hero-img{background-position:center 36%}
+  .hero-inner{max-width:1180px;padding-left:48px;padding-right:48px}
+  .hero-emblem{width:64px;height:64px}
+  h1{font-size:76px}
+  .motto{font-size:24px;margin-top:12px}
+  .tool-row{max-width:680px}
+  .hero-info{max-width:680px;padding:20px 36px 22px;border-radius:18px;
+    background:linear-gradient(180deg,rgba(10,6,6,.42),rgba(10,6,6,.78));
+    border:1px solid rgba(179,18,42,.35);box-shadow:0 24px 60px rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+  .assets-line strong{font-size:72px}
   .progress{max-width:560px}
-  .lv-fold{width:calc(100% - 64px);max-width:1176px}
-  #board{display:grid;grid-template-columns:400px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:56px;align-items:start}
+  .upgrade-btn{min-width:300px;max-width:380px;font-size:18px}
+  .donate-line{max-width:560px;font-size:14.5px}
+  .lv-fold{width:calc(100% - 64px);max-width:1116px}
+  /* chips 上方全寬置中，時辰月相保留右端 */
+  .chips{justify-content:center;padding-left:140px;padding-right:150px}
+  .chip{font-size:16px;padding:8px 22px}
+  /* 留言板：表單左欄＋符牆三欄 */
+  #board{display:grid;grid-template-columns:360px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:52px;align-items:start}
   #board .sec-head,#board .board-intro,#board .board-form,#board .board-status{grid-column:1}
   #board .board-form{max-width:none}
-  #board .board-list{grid-column:2;grid-row:1/span 4;margin-top:8px}
+  #board .board-list{grid-column:2;grid-row:1/span 4;margin-top:8px;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px}
+  .sec-head h2{font-size:32px}
+  /* 摺疊寬版單欄，summary 加高 */
+  .sec-fold>summary{font-size:23px;min-height:66px;padding:14px 60px 14px 22px}
   .idshow{max-width:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
   .form,.membercard{margin-left:auto;margin-right:auto}
+  .articles{columns:2;column-gap:44px}
+  .articles p{break-inside:avoid}
 }
 </style>
 </head>
@@ -512,6 +558,7 @@ body.gate-lock{overflow:hidden}
           <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
         </div>
         <button class="upgrade-btn" id="upgradeBtn" type="button">升級 · 還差 400 元</button>
+        <div><button class="fortune-btn" id="fortuneBtn" type="button">每日靈籤</button></div>
         <p class="donate-line">有我在，不是口號，是有人在你最難的時候，<b>伸出一隻手</b>。你的每一份捐獻，都是讓這隻手一直都在的理由。多少不重要，重要的是你沒有讓兄弟一個人扛。</p>
         <p class="scroll-hint" aria-hidden="true">向下捲動 · 入壇</p>
       </div>
@@ -756,6 +803,17 @@ body.gate-lock{overflow:hidden}
     <div class="foot-mantra" aria-hidden="true">有我在 · 有我在 · 有我在</div>
     有我在共修會 · 會長 榮德 · 分會長 莊宜萱
   </footer>
+</div>
+
+<div class="fortune-modal" id="fortuneModal" role="dialog" aria-modal="true" aria-label="每日靈籤">
+  <div class="fortune-card">
+    <div class="fortune-date" id="fortuneDate"></div>
+    <div class="fortune-no" id="fortuneNo"></div>
+    <p class="fortune-poem" id="fortunePoem"></p>
+    <span class="fortune-seal">有我在</span>
+    <p class="fortune-note">靈籤好玩而已，不宣稱靈驗；日子還是自己過。</p>
+    <div><button class="fortune-close" id="fortuneClose" type="button">收籤</button></div>
+  </div>
 </div>
 
 <script>
@@ -1300,6 +1358,81 @@ body.gate-lock{overflow:hidden}
     var t=openFold(location.hash.slice(1));
     if(t) setTimeout(function(){t.scrollIntoView({block:'center'})},60);
   }
+})();
+</script>
+
+<script>
+/* ── 每日靈籤：日期種子 deterministic，同一天同一支 ── */
+(function(){
+  var POEMS=[
+    '香火雖微，心誠則靈。',
+    '有事一呼，八方來援。',
+    '共修百日，不如今日一念。',
+    '門前冷清，心裡熱鬧。',
+    '借錢先寫借據，情義才長久。',
+    '今日宜添香火，忌獨自硬扛。',
+    '有我在，你不在孤單。',
+    '屋漏偏逢連夜雨，傘在兄弟手裡。',
+    '心誠則靈，不誠也先吃飯。',
+    '百日之約，貴在明日開始。',
+    '風向如何？互助，風就順。',
+    '運勢如何？共修，命就順。',
+    '祠堂雖小，香火不滅。',
+    '難事說出口，就少一半。',
+    '今日宜搖鈴，忌裝沒事。',
+    '兄弟一場，先請吃飯再說。',
+    '香灰落定，心事放下。',
+    '升級之路，始於足下四百。',
+    '預約共修，勝過臨時抱佛腳。',
+    '燭火一支，照亮一屋子人。',
+    '功德不在多，在於有來。',
+    '今日宜留一張符，忌悶在心裡。',
+    '血月當空，宜結義，忌借錢不還。',
+    '有福同享，有難同當，有我在。'
+  ];
+  var btn=document.getElementById('fortuneBtn'),
+      modal=document.getElementById('fortuneModal'),
+      dateEl=document.getElementById('fortuneDate'),
+      noEl=document.getElementById('fortuneNo'),
+      poemEl=document.getElementById('fortunePoem'),
+      closeBtn=document.getElementById('fortuneClose');
+  if(!btn||!modal) return;
+  function todayKey(d){
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  }
+  function pickIndex(key){
+    var h=0;
+    for(var i=0;i<key.length;i++){ h=((h<<5)-h+key.charCodeAt(i))|0; }
+    return Math.abs(h)%POEMS.length;
+  }
+  function open(){
+    var now=new Date(), key=todayKey(now), idx=null;
+    try{
+      var saved=JSON.parse(localStorage.getItem('ywz-fortune')||'null');
+      if(saved&&saved.date===key&&typeof saved.idx==='number') idx=saved.idx;
+    }catch(e){}
+    if(idx===null){
+      idx=pickIndex(key);
+      try{ localStorage.setItem('ywz-fortune',JSON.stringify({date:key,idx:idx})); }catch(e){}
+    }
+    dateEl.textContent=now.getFullYear()+' 年 '+(now.getMonth()+1)+' 月 '+now.getDate()+' 日';
+    noEl.textContent='第 '+(idx+1)+' 籤';
+    poemEl.textContent=POEMS[idx];
+    modal.classList.add('show');
+    document.body.style.overflow='hidden';
+    closeBtn.focus();
+  }
+  function close(){
+    modal.classList.remove('show');
+    document.body.style.overflow='';
+    btn.focus();
+  }
+  btn.addEventListener('click',open);
+  closeBtn.addEventListener('click',close);
+  modal.addEventListener('click',function(ev){ if(ev.target===modal) close(); });
+  document.addEventListener('keydown',function(ev){
+    if(ev.key==='Escape'&&modal.classList.contains('show')) close();
+  });
 })();
 </script>
 </body>
