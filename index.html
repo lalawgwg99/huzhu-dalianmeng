@@ -323,6 +323,16 @@ input,select{width:100%;border-radius:12px;border:1px solid var(--line);backgrou
 label{font-size:14px;font-weight:700;color:var(--muted)}
 .join-note{color:var(--muted);font-size:15px;font-weight:500;margin:0 0 12px;line-height:1.7}
 .join-note b{color:var(--ink)}
+.join-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:4px 0 22px}
+.join-step{border-top:2px solid var(--gold-dim);padding-top:10px}
+.join-step .st-no{font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px;color:var(--gold-dim);line-height:1}
+.join-step h3{margin:6px 0 4px;font-size:16px;font-weight:900;color:var(--ink)}
+.join-step p{margin:0;font-size:14px;line-height:1.65;color:var(--muted);font-weight:500}
+.join-step .st-arrow{color:var(--action);font-weight:900}
+.rules-fig{margin:2px 0 18px}
+.rules-fig img{display:block;width:100%;height:auto;border-radius:6px}
+.rules-fig figcaption{margin-top:8px;font-size:13.5px;color:var(--faint);font-weight:500;text-align:center;letter-spacing:.06em}
+@media(min-width:1024px){.join-step h3{font-size:18px}.join-step p{font-size:15px}.rules-fig img{max-height:420px;object-fit:cover}}
 .membercard{display:none;margin-top:14px;border:1.5px solid var(--gold-dim);border-radius:16px;padding:18px;background:var(--hero-grad);position:relative;max-width:640px}
 .membercard.show{display:block}
 .membercard .mc-name{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900}
@@ -587,7 +597,7 @@ body.gate-lock{overflow:hidden}
   <!-- 留言板＝符牆 -->
   <section id="board" class="reveal">
     <div class="sec-head"><span class="no">參</span><h2>留言符牆</h2></div>
-    <p class="board-intro">來都來了，留一張符再走。</p>
+    <p class="board-intro">來都來了，留一張符再走。寫給兄弟的話，都貼在這面牆上。</p>
     <form class="board-form" id="boardForm">
       <div><label for="boardName">姓名</label><input id="boardName" type="text" maxlength="20" required placeholder="你的名字" autocomplete="name"></div>
       <div><label for="boardText">留言</label><textarea id="boardText" maxlength="300" required placeholder="想說的話……"></textarea></div>
@@ -653,6 +663,7 @@ body.gate-lock{overflow:hidden}
     <summary><span class="no">貳</span>信徒驗證查詢<small>查證號或姓名</small><i>＋</i></summary>
     <div class="sec-body">
     <div class="card">
+      <p class="join-note">拿到一張信徒證，不確定是真是假？打證號或姓名，查一下就知道。</p>
       <form class="vf-form" id="vfForm">
         <input id="vfInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="輸入證號（如 YWZ-001）或姓名" aria-label="證號或姓名">
         <button class="btn primary" type="submit">查詢驗證</button>
@@ -663,7 +674,7 @@ body.gate-lock{overflow:hidden}
         <button class="vf-chip" type="button" data-q="YWZ-003">YWZ-003 李瑜芳</button>
       </div>
       <div class="vf-result" id="vfResult" role="status" aria-live="polite"></div>
-      <p class="vf-note">信徒名冊共 <b>3</b> 人。查無即<b>未登錄、視同無效</b>。</p>
+      <p class="vf-note">名冊上就 <b>3</b> 個人。查不到名字，就是還沒登錄，<b>這張證不算數</b>。</p>
       <div class="vrow" id="verify-ywz-001"><b>YWZ-001</b><span>姓名 <b>榮德</b>　·　職位 <b>會長</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
       <div class="vrow" id="verify-ywz-002"><b>YWZ-002</b><span>姓名 <b>莊宜萱</b>　·　職位 <b>分會長</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
       <div class="vrow" id="verify-ywz-003"><b>YWZ-003</b><span>姓名 <b>李瑜芳</b>　·　職位 <b>軍師</b>　·　狀態 <b class="vok">有效（現任）</b></span></div>
@@ -671,10 +682,15 @@ body.gate-lock{overflow:hidden}
     </div>
   </details>
 <details class="sec-fold reveal" id="join">
-    <summary><span class="no">肆</span>申請入會<small>截圖制</small><i>＋</i></summary>
+    <summary><span class="no">肆</span>申請入會<small>三步就好</small><i>＋</i></summary>
     <div class="sec-body">
     <div class="card">
-      <p class="join-note">填表產生信徒證，<b>截圖傳會長榮德或分會長莊宜萱</b>，確認後登錄名冊。不線上收件。</p>
+      <p class="join-note">想入會？三步就好。這裡不收件，<b>截圖傳給人看才算</b>。</p>
+      <div class="join-steps" aria-label="入會三步驟">
+        <div class="join-step"><div class="st-no">壹</div><h3>填表</h3><p>寫下姓名，產生你的信徒證。</p></div>
+        <div class="join-step"><div class="st-no">貳</div><h3>截圖傳送 <span class="st-arrow">→</span></h3><p>把信徒證截圖，傳給會長榮德或分會長莊宜萱。</p></div>
+        <div class="join-step"><div class="st-no">參</div><h3>登錄名冊</h3><p>他們確認後登錄名冊，你就是正式信徒。</p></div>
+      </div>
       <form class="form" id="joinForm">
         <div><label for="jname">姓名</label><input id="jname" required placeholder="例：王小明" autocomplete="name"></div>
         <div><label for="jbranch">意屬單位</label>
@@ -690,7 +706,7 @@ body.gate-lock{overflow:hidden}
         <small>有我在共修會 · 信徒證</small>
         <div class="mc-name" id="mcName">—</div>
         <div id="mcInfo" style="color:var(--muted);font-size:14px;line-height:1.8"></div>
-        <div class="mc-shot"><b>請截圖</b>傳給會長榮德或分會長莊宜萱，確認後登錄名冊。</div>
+        <div class="mc-shot"><b>截圖傳給</b>會長榮德或分會長莊宜萱，他們點頭，你就正式入會了。</div>
         <div class="seal" style="position:absolute;right:14px;bottom:14px">有我在印</div>
       </div>
     </div>
@@ -700,6 +716,7 @@ body.gate-lock{overflow:hidden}
     <summary><span class="no">伍</span>規章與會規<small>想看再展開</small><i>＋</i></summary>
     <div class="sec-body">
 
+    <figure class="rules-fig"><img src="rules.webp" alt="祭壇桌上的香爐、紅燭、黃符紙與會印，旁邊攤開一本名冊" loading="lazy" width="900" height="506"><figcaption>香爐、符紙、會印、名冊——規矩都在這張桌上</figcaption></figure>
     <div class="top-rule" role="note" aria-label="最重要幫規">最重要幫規：與會長共修<b>需提早預約</b>，未預約者恕不接待</div>
     <details class="fold">
       <summary><span>組織規章<small>全八章 · 二十五條</small></span><i>＋</i></summary>
@@ -710,14 +727,14 @@ body.gate-lock{overflow:hidden}
         <p><span class="art-no">第一條</span><b>名稱</b>　本會定名「有我在共修會」，以下簡稱本會。</p>
         <p><span class="art-no">第二條</span><b>宗旨</b>　聯絡情誼、互助合作、守信重義。口號：互助同心，有難同當。</p>
         <p><span class="art-no">第三條</span><b>會址</b>　總會設於高雄市，分會依需要設立。無固定會館時，聚會地點以群組公告為準。</p>
-        <p><span class="art-no">第四條</span><b>會徽與會印</b>　會徽為金線蓮花托「修」字，象徵共修互助、清淨同心。會印由會長保管，蓋印文件始生效力。</p>
+        <p><span class="art-no">第四條</span><b>會徽與會印</b>　會徽為金線蓮花托「修」字。會印由會長保管，蓋了印才算數。</p>
       </div>
     </details>
 
     <details>
       <summary>第二章　任務 <i>＋</i></summary>
       <div class="articles">
-        <p><span class="art-no">第五條</span>任務：定期聚會；互助與急難聲援；節慶活動；傳承義氣文化。</p>
+        <p><span class="art-no">第五條</span><b>任務</b>　定期聚會；誰有難就聲援誰；節慶活動；把義氣傳下去。</p>
         <p><span class="art-no">第六條</span>每年至少舉辦年度大會一次，由會長召集、分會長協辦，報告會務並改選。會長得連任。</p>
       </div>
     </details>
@@ -754,8 +771,8 @@ body.gate-lock{overflow:hidden}
     <details>
       <summary>第六章　經費 <i>＋</i></summary>
       <div class="articles">
-        <p><span class="art-no">第十八條</span><b>經費來源</b>　香火錢、聚會分攤與贊助。香火錢即組織總財產，是祠堂升級的根本：添得越多，祠堂越莊嚴。贊助自願，不設下限、不附條件、不以金額論地位。收支由財庫長記帳，每月公開查核。</p>
-        <p><span class="art-no">第十九條</span>公款由財庫長保管，每月公開收支。單筆逾三千元經會長核准，逾一萬元經大會決議。</p>
+        <p><span class="art-no">第十八條</span><b>經費來源</b>　香火錢、聚會分攤與贊助。香火錢就是本會的總財產，也是升級的根本，添得越多越莊嚴。贊助全憑自願，不設下限、不附條件、不以金額論地位。財庫長記帳，每月公開，誰都能查。</p>
+        <p><span class="art-no">第十九條</span>公款由財庫長保管。單筆逾三千元經會長核准，逾一萬元經大會決議。</p>
       </div>
     </details>
 
@@ -764,7 +781,7 @@ body.gate-lock{overflow:hidden}
       <div class="articles">
         <p><span class="art-no">第二十條</span><b>三不戒律</b>　不出賣信徒、不內鬨拆台、不放鴿子。違者議處。</p>
         <p><span class="art-no">第二十一條</span><b>罰則</b>　違紀罰「三杯六請」：自請三杯飲料認錯，請全會吃一頓。屢犯者逐出會門、除名、踢出群組。</p>
-        <p><span class="art-no">第二十二條</span><b>獎勵</b>　熱心會務、急公好義者，頒榮譽狀，年度大會公開表揚。</p>
+        <p><span class="art-no">第二十二條</span><b>獎勵</b>　熱心幫忙的人，頒榮譽狀，年度大會當眾表揚。</p>
       </div>
     </details>
 
