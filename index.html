@@ -41,7 +41,7 @@ a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 16px 56px;position:relative;z-index:1}
 section{margin-top:38px}
 section[id],details[id],header[id]{scroll-margin-top:96px}
-.btn{border-radius:999px;padding:11px 18px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;font-size:14px;cursor:pointer;background:transparent;color:var(--ink)}
+.btn{border-radius:4px;padding:11px 18px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;font-size:14px;cursor:pointer;background:transparent;color:var(--ink)}
 .btn.primary{background:var(--action);color:var(--action-ink);border-color:transparent;box-shadow:0 0 18px rgba(179,18,42,.35)}
 .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
 .sec-head .no{font-family:"Noto Serif TC",serif;color:var(--action);font-weight:900}
@@ -56,7 +56,7 @@ section[id],details[id],header[id]{scroll-margin-top:96px}
   animation:kenBurns 42s ease-in-out infinite alternate;will-change:transform}
 @keyframes kenBurns{from{transform:scale(1.03)}to{transform:scale(1.12) translateY(-1.6%)}}
 .hero-shade{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(5,3,3,.62) 0%,rgba(5,3,3,.18) 26%,transparent 44%,rgba(10,9,8,.55) 72%,rgba(10,9,8,.92) 90%,#0a0908 100%)}
+  background:linear-gradient(180deg,rgba(5,3,3,.62) 0%,rgba(5,3,3,.18) 26%,transparent 42%,rgba(10,9,8,.66) 68%,rgba(10,9,8,.94) 88%,#0a0908 100%)}
 .hero-fog{position:absolute;left:-25%;width:150%;height:130px;pointer-events:none;
   background:radial-gradient(ellipse 42% 100% at 30% 50%,rgba(214,205,188,.14),transparent 70%),
              radial-gradient(ellipse 38% 100% at 68% 50%,rgba(214,205,188,.11),transparent 70%)}
@@ -90,7 +90,7 @@ h1{font-family:"Noto Serif TC",serif;font-size:clamp(34px,9vw,54px);line-height:
 .hero-spacer{flex:1;min-height:24px}
 /* 法器：圓形小按鈕，資訊區上方左右 */
 .tool-row{display:flex;justify-content:space-between;align-items:flex-end;max-width:520px;width:100%;margin:0 auto 10px}
-.tool-btn{position:relative;width:58px;height:58px;border-radius:50%;cursor:pointer;padding:0;
+.tool-btn{position:relative;width:58px;height:58px;border-radius:6px;cursor:pointer;padding:0;
   border:1.5px solid rgba(179,18,42,.75);background:rgba(8,5,5,.58);backdrop-filter:blur(3px);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
   color:var(--ink);font-family:"Noto Serif TC",serif;font-weight:900;font-size:12.5px;letter-spacing:.22em;text-indent:.22em;
@@ -113,20 +113,22 @@ h1{font-family:"Noto Serif TC",serif;font-size:clamp(34px,9vw,54px);line-height:
 /* 等級與升級（資訊區） */
 .hero-info{max-width:520px;width:100%;margin:0 auto}
 .lv-badge{display:inline-block;font-family:"Noto Serif TC",serif;font-weight:900;font-size:14.5px;letter-spacing:.22em;color:var(--gold2);
-  border:1px solid rgba(179,18,42,.65);border-radius:999px;padding:4px 15px 4px 17px;background:rgba(8,5,5,.55)}
+  border:1px solid rgba(179,18,42,.65);border-radius:3px;padding:4px 15px 4px 17px;background:rgba(8,5,5,.55)}
 .assets-line{margin:8px 0 0;font-size:15px;font-weight:700;color:#cfc2a4;letter-spacing:.14em;text-shadow:0 2px 8px rgba(0,0,0,.9)}
 .assets-line strong{font-family:"Noto Serif TC",serif;font-size:clamp(44px,11vw,58px);color:var(--gold2);letter-spacing:.02em;vertical-align:-6px;margin-left:6px;text-shadow:0 2px 24px rgba(201,162,39,.5),0 3px 10px rgba(0,0,0,.8)}
 .progress{max-width:460px;margin:10px auto 0}
 .progress-meta{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700;color:#cfc2a4;letter-spacing:.06em;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .progress-meta b{color:var(--ink)}
-.progress-bar{height:10px;border-radius:999px;background:rgba(186,180,164,.2);margin-top:6px;overflow:hidden}
-.progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1s ease;box-shadow:0 0 12px rgba(232,200,106,.55)}
-.upgrade-btn{position:relative;margin-top:13px;border:none;border-radius:999px;padding:13px 34px;font-size:17px;font-weight:900;letter-spacing:.1em;font-family:inherit;cursor:pointer;background:rgba(20,14,12,.72);color:#b7ae99;min-height:52px;border:1px solid rgba(230,220,196,.22)}
+.progress-bar{height:8px;border-radius:2px;background:rgba(186,180,164,.2);margin-top:6px;overflow:hidden}
+.progress-fill{height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1s ease;box-shadow:0 0 12px rgba(232,200,106,.55)}
+.upgrade-btn{position:relative;margin-top:13px;border-radius:4px;padding:13px 40px;font-size:17px;font-weight:900;letter-spacing:.1em;font-family:inherit;cursor:pointer;background:rgba(20,14,12,.72);color:#b7ae99;min-height:52px;border:1px solid rgba(230,220,196,.22)}
 .upgrade-btn.ready{background:var(--action);color:var(--action-ink);border-color:transparent;animation:pulseAction 1.8s ease-out infinite}
 @keyframes pulseAction{0%{box-shadow:0 0 0 0 rgba(216,64,28,.5)}100%{box-shadow:0 0 0 18px rgba(216,64,28,0)}}
 .upgrade-btn.shake{animation:btnShake .55s ease-in-out}
 @keyframes btnShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-.donate-line{max-width:400px;margin:13px auto 0;color:#c4b694;font-size:13.5px;font-weight:500;line-height:1.75;text-shadow:0 1px 8px rgba(0,0,0,.95)}
+.donate-line{max-width:400px;margin:13px auto 0;padding:10px 6px 2px;color:#ddd0b2;font-size:14px;font-weight:500;line-height:1.8;
+  background:radial-gradient(ellipse 165% 195% at 50% 55%,rgba(5,3,3,.42),rgba(5,3,3,.16) 55%,transparent 80%);
+  text-shadow:0 1px 3px rgba(0,0,0,1),0 2px 12px rgba(0,0,0,.95)}
 .donate-line b{color:var(--ink)}
 .scroll-hint{margin:10px 0 0;color:rgba(230,220,196,.62);font-family:"Noto Serif TC",serif;font-weight:900;
   font-size:12.5px;letter-spacing:.4em;text-indent:.4em;animation:hintBob 2.8s ease-in-out infinite}
@@ -138,24 +140,29 @@ h1{font-family:"Noto Serif TC",serif;font-size:clamp(34px,9vw,54px);line-height:
 </style>
 <style>
 /* ══ sticky chips＋時辰月相 ══ */
-.chips{position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;
-  padding:10px 122px 10px 16px;background:linear-gradient(180deg,rgba(10,9,8,.97),rgba(10,9,8,.9));backdrop-filter:blur(6px);
+.chips{position:sticky;top:0;z-index:60;display:flex;align-items:stretch;
+  background:linear-gradient(180deg,rgba(10,9,8,.97),rgba(10,9,8,.92));backdrop-filter:blur(6px);
   border-bottom:1px solid rgba(179,18,42,.4)}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;
-  border:1px solid rgba(230,220,196,.22);border-radius:999px;color:var(--muted);text-decoration:none;
-  font-family:"Noto Serif TC",serif;font-weight:900;font-size:15px;letter-spacing:.18em;white-space:nowrap}
+.chips-scroll{display:flex;gap:8px;align-items:center;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;
+  padding:10px 6px 10px 16px;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(90deg,#000 93%,transparent);mask-image:linear-gradient(90deg,#000 93%,transparent)}
+.chips-scroll::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;
+  border:1px solid rgba(230,220,196,.22);border-radius:4px;color:var(--muted);text-decoration:none;
+  background:rgba(230,220,196,.04);
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:15px;letter-spacing:.14em;white-space:nowrap}
 .chip:active,.chip.on{color:var(--action-ink);background:var(--action);border-color:var(--action)}
-.clock{position:absolute;right:0;top:0;bottom:0;display:inline-flex;align-items:center;gap:7px;color:var(--muted);
-  font-family:"Noto Serif TC",serif;font-weight:900;font-size:14px;letter-spacing:.14em;white-space:nowrap;
-  padding:0 14px 0 30px;background:linear-gradient(90deg,transparent,rgba(10,9,8,.97) 34%)}
+.clock{flex:0 0 auto;display:flex;align-items:center;gap:6px;color:var(--muted);min-width:0;
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:12.5px;letter-spacing:.04em;white-space:nowrap;
+  padding:0 12px 0 10px;border-left:1px solid var(--line);background:rgba(10,9,8,.6)}
 .clock .shichen{color:var(--ink)}
 .clock svg{display:block}
+@media(max-width:640px){.clock .phase{display:none}.clock svg{width:18px;height:18px}}
 /* ══ 經文跑馬燈橫帶 ══ */
-.mantra-band{overflow:hidden;border-top:1px solid rgba(179,18,42,.35);border-bottom:1px solid rgba(179,18,42,.35);
+.mantra-band{overflow:hidden;position:relative;z-index:1;border-top:1px solid rgba(179,18,42,.35);border-bottom:1px solid rgba(179,18,42,.35);
   padding:12px 0;background:rgba(12,8,8,.6);margin-top:34px}
-.mantra-track{display:flex;width:max-content;animation:mantraMove 36s linear infinite;
-  font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;letter-spacing:.42em;color:rgba(230,220,196,.34);white-space:nowrap}
+.mantra-track{display:flex;width:max-content;animation:mantraMove 36s linear infinite;padding:0 8px;
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:17px;letter-spacing:.34em;color:rgba(230,220,196,.4);white-space:nowrap}
 .mantra-track b{color:rgba(255,93,115,.72);font-weight:900}
 @keyframes mantraMove{to{transform:translateX(-50%)}}
 /* ══ 捲動浮現 ══ */
@@ -181,10 +188,10 @@ h1{font-family:"Noto Serif TC",serif;font-size:clamp(34px,9vw,54px);line-height:
 /* 背景經文兩側 */
 .mantra{position:fixed;top:0;bottom:0;width:44px;z-index:0;pointer-events:none;overflow:hidden;
   writing-mode:vertical-rl;font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;
-  letter-spacing:.55em;line-height:1.9;color:rgba(230,220,196,.04);user-select:none}
+  letter-spacing:.55em;line-height:1.9;color:rgba(230,220,196,.016);user-select:none}
 .mantra.l{left:2px}.mantra.r{right:2px}
-.mantra b{color:rgba(179,18,42,.09);font-weight:900}
-@media(max-width:640px){.mantra{font-size:20px;width:32px}}
+.mantra b{color:rgba(179,18,42,.035);font-weight:900}
+@media(max-width:640px){.mantra{display:none}}
 .chant{position:fixed;top:50%;transform:translateY(-50%);z-index:0;pointer-events:none;
   writing-mode:vertical-rl;font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px;
   letter-spacing:.5em;color:rgba(230,220,196,.3);user-select:none;display:none}
@@ -194,17 +201,21 @@ h1{font-family:"Noto Serif TC",serif;font-size:clamp(34px,9vw,54px);line-height:
 /* ══ 摺疊：符紙橫列 summary ══ */
 .sec-fold{border-top:1px solid var(--line)}
 .sec-fold:last-of-type{border-bottom:1px solid var(--line)}
-.sec-fold>summary{list-style:none;cursor:pointer;position:relative;margin:14px 0;min-height:58px;
-  display:flex;align-items:center;gap:12px;padding:12px 52px 12px 18px;border-radius:3px;
-  background:linear-gradient(180deg,var(--paper),var(--paper2));color:var(--paper-ink);
-  font-family:"Noto Serif TC",serif;font-weight:900;font-size:21px;letter-spacing:.16em;
-  box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 0 0 2px rgba(143,15,34,.55)}
+.sec-fold>summary{list-style:none;cursor:pointer;position:relative;margin:10px 0;min-height:58px;
+  display:flex;align-items:center;gap:12px;padding:12px 52px 12px 16px;border-radius:4px;
+  background:linear-gradient(180deg,#171210,#100c0a);color:var(--ink);
+  border:1px solid rgba(230,220,196,.16);border-left:3px solid rgba(179,18,42,.65);
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:20px;letter-spacing:.14em;
+  box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.sec-fold[open]>summary{border-color:rgba(179,18,42,.5);border-left-color:var(--action);background:linear-gradient(180deg,#1b1210,#120d0b)}
+.sec-fold[open]>summary i{color:var(--action)}
 .sec-fold>summary::-webkit-details-marker{display:none}
-.sec-fold>summary .no{display:grid;place-items:center;width:34px;height:34px;flex:0 0 auto;border:2.5px solid var(--paper-ink);
-  border-radius:50%;font-size:17px;letter-spacing:0}
-.sec-fold>summary small{font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:700;color:rgba(58,36,16,.72);letter-spacing:.1em;white-space:nowrap}
+.sec-fold>summary .no{display:grid;place-items:center;width:32px;height:32px;flex:0 0 auto;
+  border:1.5px solid rgba(185,138,46,.55);color:var(--gold-dim);
+  border-radius:3px;font-size:16px;letter-spacing:0}
+.sec-fold>summary small{font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
 .sec-fold>summary i{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;
-  font-size:24px;line-height:1;color:var(--paper-ink)}
+  font-size:24px;line-height:1;color:var(--gold-dim);transition:transform .35s ease}
 .sec-body{padding:4px 0 26px}
 @media(max-width:560px){.sec-fold>summary{font-size:19px;letter-spacing:.1em;padding:12px 44px 12px 14px}.sec-fold>summary small{font-size:12px;margin-left:2px}}
 .lv-fold{max-width:460px;margin:18px auto 0;text-align:left;border:none}
@@ -267,7 +278,7 @@ summary:focus-visible,.btn:focus-visible,.upgrade-btn:focus-visible,.chip:focus-
 @keyframes sealStamp{0%{opacity:0;transform:rotate(-6deg) scale(2.6)}60%{opacity:1;transform:rotate(-6deg) scale(.92)}100%{opacity:1;transform:rotate(-6deg) scale(1)}}
 /* ══ 會證 ══ */
 .idshow{max-width:580px;margin:6px auto 0;display:flex;flex-direction:column;gap:18px}
-.idcard{border-radius:16px;padding:18px;position:relative;overflow:hidden}
+.idcard{border-radius:6px;padding:18px;position:relative;overflow:hidden}
 .idcard .id-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:900;letter-spacing:.22em;padding-bottom:10px;margin-bottom:14px}
 .idcard .id-main{display:flex;gap:14px;align-items:center}
 .idphoto{width:70px;height:70px;border-radius:12px;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;flex:0 0 auto}
@@ -305,8 +316,8 @@ summary:focus-visible,.btn:focus-visible,.upgrade-btn:focus-visible,.chip:focus-
 .vf-form .btn{flex:0 0 auto}
 .vf-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .vf-quick span{font-size:13.5px;font-weight:700;color:var(--muted)}
-.vf-chip{border:none;background:rgba(156,139,98,.14);color:var(--gold-dim);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:900;letter-spacing:.08em;cursor:pointer;min-height:44px}
-.vf-result{display:none;margin-top:16px;border-radius:16px;padding:18px;position:relative;overflow:hidden}
+.vf-chip{border:1px solid rgba(156,139,98,.4);background:rgba(156,139,98,.1);color:var(--gold-dim);border-radius:4px;padding:7px 14px;font-size:14px;font-weight:900;letter-spacing:.08em;cursor:pointer;min-height:44px}
+.vf-result{display:none;margin-top:16px;border-radius:6px;padding:18px;position:relative;overflow:hidden}
 .vf-result.show{display:block}
 .vf-result.ok{background:var(--hero-grad);border:1.5px solid #aebf8b;box-shadow:var(--shadow)}
 .vf-result.bad{background:rgba(150,101,93,.08);border:1.5px solid #96655d}
@@ -329,7 +340,7 @@ summary:focus-visible,.btn:focus-visible,.upgrade-btn:focus-visible,.chip:focus-
 .vf-note b{color:var(--ink)}
 /* ══ 入會表單 ══ */
 .form{display:grid;gap:10px;max-width:640px}
-input,select{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:11px 13px;font-size:16px}
+input,select{width:100%;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:11px 13px;font-size:16px}
 label{font-size:14px;font-weight:700;color:var(--muted)}
 .join-note{color:var(--muted);font-size:15px;font-weight:500;margin:0 0 12px;line-height:1.7}
 .join-note b{color:var(--ink)}
@@ -343,7 +354,7 @@ label{font-size:14px;font-weight:700;color:var(--muted)}
 .rules-fig img{display:block;width:100%;height:auto;border-radius:6px}
 .rules-fig figcaption{margin-top:8px;font-size:13.5px;color:var(--faint);font-weight:500;text-align:center;letter-spacing:.06em}
 @media(min-width:1024px){.join-step h3{font-size:18px}.join-step p{font-size:15px}.rules-fig img{max-height:420px;object-fit:cover}}
-.membercard{display:none;margin-top:14px;border:1.5px solid var(--gold-dim);border-radius:16px;padding:18px;background:var(--hero-grad);position:relative;max-width:640px}
+.membercard{display:none;margin-top:14px;border:1.5px solid var(--gold-dim);border-radius:6px;padding:18px;background:var(--hero-grad);position:relative;max-width:640px}
 .membercard.show{display:block}
 .membercard .mc-name{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900}
 .membercard small{color:var(--muted);letter-spacing:.2em}
@@ -426,7 +437,7 @@ body.gate-lock{overflow:hidden}
 .gate-q{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(26px,6.8vw,30px);line-height:1.45;letter-spacing:.04em;margin:8px 0 0;color:var(--ink)}
 .gate-q b{color:#ff5d73}
 .gate-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;width:100%}
-.gate-btn{flex:0 1 200px;max-width:250px;height:54px;border-radius:10px;font-size:19px;font-weight:900;letter-spacing:.12em;cursor:pointer;
+.gate-btn{flex:0 1 200px;max-width:250px;height:54px;border-radius:4px;font-size:19px;font-weight:900;letter-spacing:.12em;cursor:pointer;
   font-family:"Noto Sans TC",sans-serif;border:1.5px solid rgba(230,220,196,.4);background:transparent;color:var(--ink);padding:0 20px}
 .gate-btn.primary{background:var(--action);color:var(--action-ink);border-color:var(--action);box-shadow:0 0 26px rgba(179,18,42,.5)}
 .gate-btn:active{transform:scale(.98)}
@@ -438,7 +449,7 @@ body.gate-lock{overflow:hidden}
 .gate-note{margin:16px 0 0;color:var(--muted);font-size:14px;font-weight:500;letter-spacing:.08em}
 @media(max-width:560px){.gate-btns{flex-direction:column;align-items:stretch}.gate-btn{flex:0 0 auto;max-width:none;width:100%;height:54px}}
 /* ══ 每日靈籤 ══ */
-.fortune-btn{margin-top:12px;border:1.5px solid var(--action);border-radius:999px;padding:11px 30px;min-height:48px;
+.fortune-btn{margin-top:12px;border:1.5px solid var(--action);border-radius:4px;padding:11px 30px;min-height:48px;
   background:var(--action);color:var(--action-ink);font-family:"Noto Serif TC",serif;font-weight:900;
   font-size:16px;letter-spacing:.24em;text-indent:.24em;cursor:pointer;box-shadow:0 0 20px rgba(179,18,42,.45)}
 .fortune-btn:active{transform:scale(.97)}
@@ -460,7 +471,7 @@ body.gate-lock{overflow:hidden}
   color:rgba(143,15,34,.92);font-family:"Noto Serif TC",serif;font-weight:900;font-size:16px;letter-spacing:.3em;text-indent:.3em;
   transform:rotate(-6deg);animation:sealStamp .55s ease-out .35s both}
 .fortune-note{margin:18px 0 0;font-size:12.5px;font-weight:700;color:rgba(58,36,16,.62);letter-spacing:.08em}
-.fortune-close{margin-top:20px;border:1.5px solid var(--paper-ink);border-radius:999px;padding:10px 34px;min-height:48px;
+.fortune-close{margin-top:20px;border:1.5px solid var(--paper-ink);border-radius:4px;padding:10px 34px;min-height:48px;
   background:transparent;color:var(--paper-ink);font-family:"Noto Serif TC",serif;font-weight:900;font-size:16px;
   letter-spacing:.24em;text-indent:.24em;cursor:pointer}
 /* 桌機版面（2026-12-14 鐵律＋12-15 強化）：首屏滿版、內容 1180、多欄，手機版面不動 */
@@ -474,7 +485,7 @@ body.gate-lock{overflow:hidden}
   h1{font-size:76px}
   .motto{font-size:24px;margin-top:12px}
   .tool-row{max-width:680px}
-  .hero-info{max-width:680px;padding:20px 36px 22px;border-radius:18px;
+  .hero-info{max-width:680px;padding:20px 36px 22px;border-radius:6px;
     background:linear-gradient(180deg,rgba(10,6,6,.42),rgba(10,6,6,.78));
     border:1px solid rgba(179,18,42,.35);box-shadow:0 24px 60px rgba(0,0,0,.55);backdrop-filter:blur(4px)}
   .assets-line strong{font-size:72px}
@@ -483,7 +494,8 @@ body.gate-lock{overflow:hidden}
   .donate-line{max-width:560px;font-size:14.5px}
   .lv-fold{width:calc(100% - 64px);max-width:1116px}
   /* chips 上方全寬置中，時辰月相保留右端 */
-  .chips{justify-content:center;padding-left:140px;padding-right:150px}
+  .chips-scroll{justify-content:center;padding-left:150px}
+  .clock{padding-right:22px;font-size:14px}
   .chip{font-size:16px;padding:8px 22px}
   /* 留言板：表單左欄＋符牆三欄 */
   #board{display:grid;grid-template-columns:360px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:52px;align-items:start}
@@ -586,18 +598,20 @@ body.gate-lock{overflow:hidden}
   </header>
 
   <details class="sec-fold lv-fold">
-    <summary><span class="no">路</span>晉升之路<small>門檻</small><i>＋</i></summary>
+    <summary><span class="no">升</span>晉升之路<small>門檻</small><i>＋</i></summary>
     <div class="lv-track" id="lvTrack" aria-label="升級門檻"></div>
   </details>
 
 
   <nav class="chips" aria-label="分類導覽">
-    <a class="chip" href="#shrine">祠堂</a>
-    <a class="chip" href="#board">留言</a>
-    <a class="chip" href="#cards">信徒證</a>
-    <a class="chip" href="#verify">驗證</a>
-    <a class="chip" href="#join">入會</a>
-    <a class="chip" href="#charter">規章</a>
+    <div class="chips-scroll">
+      <a class="chip" href="#shrine">祠堂</a>
+      <a class="chip" href="#board">留言</a>
+      <a class="chip" href="#cards">信徒證</a>
+      <a class="chip" href="#verify">驗證</a>
+      <a class="chip" href="#join">入會</a>
+      <a class="chip" href="#charter">規章</a>
+    </div>
     <span class="clock" id="clock" aria-label="目前時辰與月相"></span>
   </nav>
 
@@ -606,7 +620,7 @@ body.gate-lock{overflow:hidden}
 <div class="wrap">
   <!-- 留言板＝符牆 -->
   <section id="board" class="reveal">
-    <div class="sec-head"><span class="no">參</span><h2>留言符牆</h2></div>
+    <div class="sec-head"><h2>留言符牆</h2></div>
     <p class="board-intro">來都來了，留一張符再走。寫給兄弟的話，都貼在這面牆上。</p>
     <form class="board-form" id="boardForm">
       <div><label for="boardName">姓名</label><input id="boardName" type="text" maxlength="20" required placeholder="你的名字" autocomplete="name"></div>
@@ -624,7 +638,7 @@ body.gate-lock{overflow:hidden}
   <div class="mantra-band reveal" aria-hidden="true" style="margin-left:-16px;margin-right:-16px"><div class="mantra-track"><span><b>有我在</b> · 香火不滅 · 共修百日 · <b>有我在</b> · 有事一呼 · 八方來援 · <b>有我在</b> · 香火不滅 · 共修百日 · <b>有我在</b> · 有事一呼 · 八方來援 · </span><span><b>有我在</b> · 香火不滅 · 共修百日 · <b>有我在</b> · 有事一呼 · 八方來援 · <b>有我在</b> · 香火不滅 · 共修百日 · <b>有我在</b> · 有事一呼 · 八方來援 · </span></div></div>
 
 <details class="sec-fold reveal" id="cards">
-    <summary><span class="no">壹</span>幹部會證<small>三張</small><i>＋</i></summary>
+    <summary><span class="no">證</span>幹部會證<small>三張</small><i>＋</i></summary>
     <div class="sec-body">
     <div class="idshow">
       <div class="idcard id-b">
@@ -670,7 +684,7 @@ body.gate-lock{overflow:hidden}
     </div>
   </details>
 <details class="sec-fold reveal" id="verify">
-    <summary><span class="no">貳</span>信徒驗證查詢<small>查證號或姓名</small><i>＋</i></summary>
+    <summary><span class="no">查</span>信徒驗證查詢<small>查證號或姓名</small><i>＋</i></summary>
     <div class="sec-body">
     <div class="card">
       <p class="join-note">拿到一張信徒證，不確定是真是假？打證號或姓名，查一下就知道。</p>
@@ -692,7 +706,7 @@ body.gate-lock{overflow:hidden}
     </div>
   </details>
 <details class="sec-fold reveal" id="join">
-    <summary><span class="no">肆</span>申請入會<small>三步就好</small><i>＋</i></summary>
+    <summary><span class="no">入</span>申請入會<small>三步就好</small><i>＋</i></summary>
     <div class="sec-body">
     <div class="card">
       <p class="join-note">想入會？三步就好。這裡不收件，<b>截圖傳給人看才算</b>。</p>
@@ -723,7 +737,7 @@ body.gate-lock{overflow:hidden}
     </div>
   </details>
 <details class="sec-fold reveal" id="charter">
-    <summary><span class="no">伍</span>規章與會規<small>想看再展開</small><i>＋</i></summary>
+    <summary><span class="no">規</span>規章與會規<small>想看再展開</small><i>＋</i></summary>
     <div class="sec-body">
 
     <figure class="rules-fig"><img src="rules.webp" alt="祭壇桌上的香爐、紅燭、黃符紙與會印，旁邊攤開一本名冊" loading="lazy" width="900" height="506"><figcaption>香爐、符紙、會印、名冊——規矩都在這張桌上</figcaption></figure>
@@ -1358,7 +1372,7 @@ body.gate-lock{overflow:hidden}
     el.innerHTML='<span class="shichen">'+shichen+'</span>'+
       '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">'+
       '<circle cx="10" cy="10" r="9" fill="none" stroke="rgba(230,220,196,.4)" stroke-width="1"/>'+
-      '<path d="'+d+'" fill="#e8c86a"/></svg><span>'+phaseName+'</span>';
+      '<path d="'+d+'" fill="#e8c86a"/></svg><span class="phase">'+phaseName+'</span>';
   })();
   /* ── chips 跳段展開 ── */
   function openFold(id){
